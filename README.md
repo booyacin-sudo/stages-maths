@@ -9,4 +9,4 @@ Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages
 - `CNAME` : nom de domaine pour GitHub Pages
 
 À compléter avant la mise en ligne : téléphone, e-mail et adresse (`[À COMPLÉTER]`),
-et l'adresse du formulaire (`https://formspree.io/f/A_CONFIGURER`).
+et l'adresse du formulaire (`https://formsubmit.co/ajax/stages.maths.lyon@gmail.com (à activer via le premier e-mail reçu)`).
