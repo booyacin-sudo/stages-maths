@@ -183,7 +183,7 @@
      "name": "Quelles sont les dates et les horaires du stage de Noël ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Du samedi 19 au mercredi 23 décembre 2026 : de 9h30 à 12h30 pour les collégiens, de 13h30 à 16h30 pour les lycéens, soit 15 heures de cours sur 5 jours. Une seconde semaine, du 26 au 30 décembre, ouvre aux mêmes horaires si la première est complète."
+      "text": "Du samedi 19 au mercredi 23 décembre 2026, dimanche compris : de 9h30 à 12h30 pour les collégiens, de 13h30 à 16h30 pour les lycéens, soit 15 heures de cours sur 5 jours. Une seconde semaine, du samedi 26 au mercredi 30 décembre, ouvre aux mêmes horaires si la première est complète."
      }
     },
     {
@@ -307,32 +307,48 @@ details[open]{background:#FBF8F2}
 .field label{font-weight:600;font-size:15px}
 .field input,.field select,.field textarea{font:inherit;font-size:16px;color:#141414;background:#FFFFFF;border:2px solid #141414;border-radius:12px;padding:12px 14px;min-height:52px;width:100%}
 .field input:focus,.field select:focus,.field textarea:focus{outline:4px solid #E8481E;outline-offset:0}
-.edt{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);border:2px solid #141414;border-radius:20px;overflow:hidden;background:#FFFFFF}
-.edt > div{border-right:1.5px solid #141414;border-bottom:1.5px solid #141414}
-.edt > div:nth-child(3n){border-right:0}
-.edt > div:nth-last-child(-n+3){border-bottom:0}
+.fiche-ligne{display:flex;align-items:center;gap:10px;height:40px}
+.fiche-niv{font-size:20px;width:68px;flex-shrink:0}
+.fiche-date{height:40px;display:flex;align-items:center;font-size:15px;font-weight:600}
+.prix{margin:22px 0 0;padding:2px 0 2px 14px;border-left:4px solid #E8481E;font-size:15px;color:#3A3631;line-height:1.45}
+.prix strong{display:block;font-size:clamp(1.15rem,2.4vw,1.4rem);color:#141414;line-height:1.3}
+.groupes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px}
+.groupe{border:2px solid #141414;border-radius:20px;background:#FFFFFF;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.groupe h3{margin:0;font-size:52px;line-height:1}
+.semaines{list-style:none;margin:0;padding:0;border-top:1.5px solid #141414}
+.semaines li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1.5px dashed #B8B0A3}
+.semaines li > div{min-width:0}
+.semaines strong{display:block;font-size:16px;line-height:1.3;white-space:nowrap}
+.semaines small{display:block;font-size:14px;color:#5A554C;line-height:1.35}
+.semaines a{flex-shrink:0;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.statut{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:10px;line-height:1.3;background:#E8481E;color:#141414;font-size:13px;font-weight:700}
+.btn-od{background:transparent;color:#FFFFFF;border:2px solid #FFFFFF}
+.btn-od:hover{background:#FFFFFF;color:#141414}
 .ruler{display:grid;grid-template-columns:minmax(118px,15fr) minmax(0,75fr) minmax(76px,10fr) minmax(0,60fr) minmax(112px,20fr);gap:0}
 .seg{display:flex;flex-direction:column;gap:10px;padding-right:12px}
 .seg-bar{height:16px;border-top:2px solid #FFFFFF;border-bottom:2px solid #FFFFFF;border-left:2px solid #FFFFFF;position:relative}
 .seg-time{font-size:14px;font-weight:600;color:#CFC9BE}
-.cell-label{display:none}
 .mob-only{display:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C43A12;outline-offset:3px;border-radius:8px}
 #inscription a:focus-visible,#inscription button:focus-visible,footer a:focus-visible{outline-color:#FFFFFF}
 .req{color:#5A554C;font-weight:500;font-size:14px}
 @media (max-width:860px){
+html{scroll-padding-bottom:84px}
 .nav-links{display:none !important}
 .mob-only{display:flex}
 .hide-sm{display:none}
-.edt{grid-template-columns:1fr;border:0;background:transparent;gap:16px;overflow:visible;border-radius:0}
-.edt > div{border:2px solid #141414 !important;border-radius:18px;background:#FFFFFF}
-.edt > .edt-head{display:none}
-.cell-label{display:block}
+.groupe h3{font-size:44px}
 .ruler{grid-template-columns:1fr;gap:0}
 .seg{flex-direction:row;gap:16px;padding:0 0 18px 0}
 .seg-bar{width:16px;height:auto;align-self:stretch;flex-shrink:0;border-right:2px solid #FFFFFF;border-bottom:0}
 .ruler-end{display:none}
 }
+@media (max-width:430px){
+.fiche{padding-left:56px !important;padding-right:14px !important}
+.fiche::before{left:42px}
+.fiche .hand{left:3px !important}
+}
+@media (max-width:385px){.barre-lbl{display:none}}
 [hidden]{display:none !important}
 </style>
 <script src="/js/mesure.js" defer></script>
@@ -376,8 +392,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 <span class="chip">Collège et lycée</span>
 </div>
 <h1 class="d" style="margin: 22px 0 0; font-size: clamp(2.3rem, 5.6vw, 4.2rem); line-height: 1.04; font-weight: 900; letter-spacing: 0.01em">Stage de Noël&#160;: rattraper le 1<sup style="font-size: 0.5em">er</sup> trimestre en <span class="mark">maths et physique-chimie</span>, à&#160;Bron.</h1>
-<p style="margin: 24px 0 0; font-size: clamp(1.1rem, 2.1vw, 1.3rem); max-width: 600px; color: #3A3631">Un stage de remise à niveau du 19 au 23 décembre : 5 matinées pour les collégiens, 5 après-midi pour les lycéens. On reprend les notions qui bloquent, en groupe de 10 élèves maximum, avec un professeur de maths et physique-chimie en poste.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px">
+<p style="margin: 24px 0 0; font-size: clamp(1.1rem, 2.1vw, 1.3rem); max-width: 600px; color: #3A3631">Un stage de remise à niveau du samedi 19 au mercredi 23 décembre, dimanche compris : 5 matinées pour les collégiens, 5 après-midi pour les lycéens. On reprend les notions qui bloquent, en groupe de 10 élèves maximum, avec un professeur de maths et physique-chimie en poste.</p>
+<p class="prix"><strong>270&#160;€ collège · 290&#160;€ lycée</strong>Les 15 h de stage, supports compris · acompte de 50&#160;€ pour réserver</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px">
 <a class="btn btn-y" href="#inscription">Réserver une place
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
 <a class="btn btn-o" href="#stages">Voir les dates</a>
@@ -388,12 +405,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 <div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; position: relative; padding: 18px 8px">
 <div class="fiche" style="width: 100%; max-width: 440px; border: 2px solid #141414; border-radius: 6px; padding: 22px 20px 26px 74px">
 <p class="d" style="margin: 0; font-size: 30px; line-height: 40px; color: #E8481E">Stages de Noël</p>
-<p style="margin: 0; line-height: 40px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5A554C">4 groupes · 10 élèves max</p>
+<p style="margin: 0; line-height: 40px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A554C; white-space: nowrap">10 élèves max par groupe</p>
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 12px; height: 40px"><span class="d" style="font-weight: 800; font-size: 20px; width: 96px">Collège</span><span style="font-weight: 600; flex: 1">matin</span><span style="font-size: 14px; color: #5A554C">19–23 déc.</span></div>
-<div style="display: flex; align-items: center; gap: 12px; height: 40px"><span class="d" style="font-weight: 800; font-size: 20px; width: 96px">Lycée</span><span style="font-weight: 600; flex: 1">après-midi</span><span style="font-size: 14px; color: #5A554C">19–23 déc.</span></div>
-<div style="display: flex; align-items: center; gap: 12px; height: 40px"><span class="d" style="font-weight: 800; font-size: 20px; width: 96px">Collège</span><span style="font-weight: 600; flex: 1">matin</span><span style="font-size: 14px; color: #5A554C">26–30 déc.</span></div>
-<div style="display: flex; align-items: center; gap: 12px; height: 40px"><span class="d" style="font-weight: 800; font-size: 20px; width: 96px">Lycée</span><span style="font-weight: 600; flex: 1">après-midi</span><span style="font-size: 14px; color: #5A554C">26–30 déc.</span></div>
+<div class="fiche-ligne"><span class="d fiche-niv">Collège</span><span style="font-weight: 600; font-size: 16px">matin · 270&#160;€</span></div>
+<div class="fiche-ligne"><span class="d fiche-niv">Lycée</span><span style="font-weight: 600; font-size: 16px">après-midi · 290&#160;€</span></div>
+<div class="fiche-date"><span>Sam. 19 → mer. 23 déc.</span></div>
+<div class="fiche-date" style="color: #5A554C"><span>puis sam. 26 → mer. 30 déc.</span></div>
 </div>
 <p class="hand" aria-hidden="true" style="position: absolute; left: 6px; top: 98px; margin: 0; font-size: 26px; color: #E8481E">✓</p>
 </div>
@@ -414,6 +431,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 <p style="margin: 16px 0 0; font-size: 15px; color: #5A554C">Stages de remise à niveau au 6 rue Edison, à Bron, pour les familles de Bron, Saint-Priest, Chassieu, Vaulx-en-Velin, Villeurbanne, Lyon 3e et Lyon 8e.</p>
 </div>
 
+<section id="prof" class="wrap" aria-labelledby="prof-titre" style="padding-bottom: 64px">
+<div style="border: 2px solid #141414; border-radius: 22px; background: #FFFFFF; padding: clamp(22px, 4vw, 34px); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="eyebrow">qui anime le stage</p>
+<h2 id="prof-titre" class="d" style="margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.08">Yacin Boughanem, professeur de maths et physique-chimie en poste</h2>
+<p style="margin: 12px 0 0; color: #3A3631; max-width: 640px">J'anime moi-même les stages. Une question avant de réserver&#160;? Je vous réponds personnellement, par téléphone ou par e-mail.</p>
+</div>
+<a class="btn btn-o" href="tel:+33661357800" style="flex: 0 0 auto"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>06 61 35 78 00</a>
+</div>
+</section>
+
 <div class="wrap" style="padding-bottom: 80px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 36px 28px; padding: 10px 6px">
 <figure style="margin: 0; position: relative; background: #FFFFFF; border: 2px solid #141414; padding: 12px 12px 14px">
@@ -433,61 +461,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 
 <section id="stages" style="padding: 80px 0; background: #FFFFFF; border-top: 2px solid #141414; border-bottom: 2px solid #141414">
 <div class="wrap">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px">
-<div>
+<div style="margin-bottom: 20px">
 <p class="eyebrow">l'emploi du temps</p>
 <h2 class="d" style="margin: 0; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; font-weight: 900; letter-spacing: 0.01em">Stages de maths de Noël à Bron : dates et groupes</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="chip">Matin 9h30 – 12h30</span>
-<span class="chip">Après-midi 13h30 – 16h30</span>
-</div>
-</div>
-<p style="margin: -16px 0 28px; color: #3A3631; max-width: 720px">La semaine du 19 au 23 décembre ouvre en priorité ; celle du 26 au 30 décembre ouvre si la première est complète. Même programme les deux semaines.</p>
+<p style="margin: 0 0 28px; color: #3A3631; max-width: 720px">La semaine du samedi 19 au mercredi 23 décembre (dimanche compris) ouvre en priorité ; celle du samedi 26 au mercredi 30 décembre ouvre si la première est complète. Même programme les deux semaines.</p>
 
-<div class="edt">
-<div class="edt-head" style="background: #141414"></div>
-<div class="edt-head" style="background: #141414; color: #FFFFFF; padding: 18px 22px">
-<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E8481E">Stage 1</div>
-<div class="d" style="font-size: 21px; font-weight: 800">Sam. 19 → mer. 23 décembre</div>
+<div class="groupes">
+<div class="groupe">
+<div style="display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap"><h3 class="d mark">Collège</h3><span style="font-weight: 700; font-size: 18px">Le matin · 9h30 – 12h30</span></div>
+<p style="margin: 0; color: #3A3631"><strong style="color: #141414">270&#160;€</strong> les 15 h de maths et physique-chimie · acompte 50&#160;€</p>
+<ul class="semaines">
+<li><div><strong>Sam. 19 → mer. 23 déc.</strong><small>5 matinées, dimanche compris</small><span class="statut" data-statut="s1-college" hidden></span></div><a href="#inscription" data-stage="s1-college" aria-label="Réserver en collège, du samedi 19 au mercredi 23 décembre">Réserver <span aria-hidden="true">→</span></a></li>
+<li><div><strong>Sam. 26 → mer. 30 déc.</strong><small>ouvre si la 1<sup>re</sup> semaine est complète</small><span class="statut" data-statut="s2-college" hidden></span></div><a href="#inscription" data-stage="s2-college" aria-label="Réserver en collège, du samedi 26 au mercredi 30 décembre">Réserver <span aria-hidden="true">→</span></a></li>
+</ul>
+<a href="/stage-maths-college-bron/" style="font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Programme du stage collège</a>
 </div>
-<div class="edt-head" style="background: #141414; color: #FFFFFF; padding: 18px 22px">
-<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E8481E">Stage 2</div>
-<div class="d" style="font-size: 21px; font-weight: 800">Sam. 26 → mer. 30 décembre</div>
-</div>
-
-<div class="edt-head" style="padding: 22px; background: #F6F2EA">
-<div class="d" style="font-size: 22px; font-weight: 800">Matin</div>
-<div style="font-size: 15px; color: #5A554C">9h30 – 12h30</div>
-</div>
-<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 14px">
-<div class="cell-label" style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A554C">Stage 1 · 19–23 déc. · matin 9h30–12h30</div>
-<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="d mark" style="font-size: 52px; font-weight: 900; line-height: 1; animation: none">Collège</span><span style="font-weight: 700; font-size: 19px">Maths &amp; physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Calcul &amp; fractions</span><span class="chip">Calcul littéral</span><span class="chip">Fonctions</span><span class="chip">Géométrie</span><span class="chip">Physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center"><a href="#inscription" data-stage="s1-college" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px">Réserver dans ce groupe <span aria-hidden="true">→</span></a><a href="/stage-maths-college-bron/" style="font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px">Programme du stage collège</a></div>
-</div>
-<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 14px">
-<div class="cell-label" style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A554C">Stage 2 · 26–30 déc. · matin 9h30–12h30</div>
-<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="d mark" style="font-size: 52px; font-weight: 900; line-height: 1; animation: none">Collège</span><span style="font-weight: 700; font-size: 19px">Maths &amp; physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Calcul &amp; fractions</span><span class="chip">Calcul littéral</span><span class="chip">Fonctions</span><span class="chip">Géométrie</span><span class="chip">Physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center"><a href="#inscription" data-stage="s2-college" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px">Réserver dans ce groupe <span aria-hidden="true">→</span></a><a href="/stage-maths-college-bron/" style="font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px">Programme du stage collège</a></div>
-</div>
-
-<div class="edt-head" style="padding: 22px; background: #F6F2EA">
-<div class="d" style="font-size: 22px; font-weight: 800">Après-midi</div>
-<div style="font-size: 15px; color: #5A554C">13h30 – 16h30</div>
-</div>
-<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 14px">
-<div class="cell-label" style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A554C">Stage 1 · 19–23 déc. · après-midi 13h30–16h30</div>
-<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="d mark" style="font-size: 52px; font-weight: 900; line-height: 1; animation: none">Lycée</span><span style="font-weight: 700; font-size: 19px">Maths &amp; physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Automatismes</span><span class="chip">Second degré</span><span class="chip">Dérivation</span><span class="chip">Suites</span><span class="chip">Physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center"><a href="#inscription" data-stage="s1-lycee" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px">Réserver dans ce groupe <span aria-hidden="true">→</span></a><a href="/stage-maths-lycee-bron/" style="font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px">Programme du stage lycée</a></div>
-</div>
-<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 14px">
-<div class="cell-label" style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A554C">Stage 2 · 26–30 déc. · après-midi 13h30–16h30</div>
-<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="d mark" style="font-size: 52px; font-weight: 900; line-height: 1; animation: none">Lycée</span><span style="font-weight: 700; font-size: 19px">Maths &amp; physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Automatismes</span><span class="chip">Second degré</span><span class="chip">Dérivation</span><span class="chip">Suites</span><span class="chip">Physique-chimie</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center"><a href="#inscription" data-stage="s2-lycee" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px">Réserver dans ce groupe <span aria-hidden="true">→</span></a><a href="/stage-maths-lycee-bron/" style="font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px">Programme du stage lycée</a></div>
+<div class="groupe">
+<div style="display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap"><h3 class="d mark">Lycée</h3><span style="font-weight: 700; font-size: 18px">L'après-midi · 13h30 – 16h30</span></div>
+<p style="margin: 0; color: #3A3631"><strong style="color: #141414">290&#160;€</strong> les 15 h de maths et physique-chimie · acompte 50&#160;€</p>
+<ul class="semaines">
+<li><div><strong>Sam. 19 → mer. 23 déc.</strong><small>5 après-midi, dimanche compris</small><span class="statut" data-statut="s1-lycee" hidden></span></div><a href="#inscription" data-stage="s1-lycee" aria-label="Réserver en lycée, du samedi 19 au mercredi 23 décembre">Réserver <span aria-hidden="true">→</span></a></li>
+<li><div><strong>Sam. 26 → mer. 30 déc.</strong><small>ouvre si la 1<sup>re</sup> semaine est complète</small><span class="statut" data-statut="s2-lycee" hidden></span></div><a href="#inscription" data-stage="s2-lycee" aria-label="Réserver en lycée, du samedi 26 au mercredi 30 décembre">Réserver <span aria-hidden="true">→</span></a></li>
+</ul>
+<a href="/stage-maths-lycee-bron/" style="font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Programme du stage lycée</a>
 </div>
 </div>
 
@@ -549,11 +546,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 <p style="margin: 0; color: #3A3631">Automatismes, second degré, dérivation, suites et physique-chimie. 5 après-midi de 13h30 à 16h30, avant l'épreuve anticipée de maths et les spécialités du bac.</p>
 <a href="/stage-maths-lycee-bron/" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto">Voir le stage lycée <span aria-hidden="true">→</span></a>
 </div>
-<div style="border: 2px solid #141414; border-radius: 22px; padding: 28px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
-<h3 class="d" style="margin: 0; font-size: 26px; line-height: 1.1">Stage de Pâques 2027</h3>
-<p style="margin: 0; color: #3A3631">Prochain rendez-vous du 12 au 18 avril 2027, à deux mois des examens. Vous pouvez dès maintenant demander à être prévenu de l'ouverture des inscriptions.</p>
-<a href="/stage-paques-bron/" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto">Voir le stage de Pâques <span aria-hidden="true">→</span></a>
-</div>
 </div>
 </section>
 
@@ -612,7 +604,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 </details>
 <details style="background: #FFFFFF; border: 2px solid #141414; border-radius: 16px">
 <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 60px; font-weight: 700; font-size: 18px">Quelles sont les dates et les horaires du stage de Noël ?<span aria-hidden="true" class="chev d" style="font-size: 30px; line-height: 1; flex-shrink: 0; font-weight: 600">+</span></summary>
-<p style="margin: 0; padding: 0 22px 20px; color: #3A3631">Du samedi 19 au mercredi 23 décembre 2026 : de 9h30 à 12h30 pour les collégiens, de 13h30 à 16h30 pour les lycéens, soit 15 heures de cours sur 5 jours. Une seconde semaine, du 26 au 30 décembre, ouvre aux mêmes horaires si la première est complète.</p>
+<p style="margin: 0; padding: 0 22px 20px; color: #3A3631">Du samedi 19 au mercredi 23 décembre 2026, dimanche compris : de 9h30 à 12h30 pour les collégiens, de 13h30 à 16h30 pour les lycéens, soit 15 heures de cours sur 5 jours. Une seconde semaine, du samedi 26 au mercredi 30 décembre, ouvre aux mêmes horaires si la première est complète.</p>
 </details>
 <details style="background: #FFFFFF; border: 2px solid #141414; border-radius: 16px">
 <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 60px; font-weight: 700; font-size: 18px">Combien coûte un stage de maths et physique-chimie ?<span aria-hidden="true" class="chev d" style="font-size: 30px; line-height: 1; flex-shrink: 0; font-weight: 600">+</span></summary>
@@ -694,13 +686,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 <div class="field" style="grid-column: 1 / -1"><label for="f-stage">Groupe choisi</label>
 <select id="f-stage" name="stage" required="required">
 <option value="">Choisir un groupe…</option>
-<option value="s1-college">Collège · 19–23 déc. · matin</option>
-<option value="s1-lycee">Lycée · 19–23 déc. · après-midi</option>
-<option value="s2-college">Collège · 26–30 déc. · matin</option>
-<option value="s2-lycee">Lycée · 26–30 déc. · après-midi</option>
+<option value="s1-college">Collège · sam. 19 → mer. 23 déc. · matin</option>
+<option value="s1-lycee">Lycée · sam. 19 → mer. 23 déc. · après-midi</option>
+<option value="s2-college">Collège · sam. 26 → mer. 30 déc. · matin</option>
+<option value="s2-lycee">Lycée · sam. 26 → mer. 30 déc. · après-midi</option>
 <option value="paques-2027">Stage de Pâques · 12–18 avril 2027 · être prévenu de l'ouverture</option>
 </select></div>
 <div class="field" style="grid-column: 1 / -1"><label for="f-etab">Établissement <span class="req">(facultatif)</span></label><input id="f-etab" name="etablissement" type="text" placeholder="Ex. : collège ou lycée de Bron"></div>
+<div class="field" style="grid-column: 1 / -1"><label for="f-source">Comment avez-vous connu le stage ? <span class="req">(facultatif)</span></label>
+<select id="f-source" name="source">
+<option value="">Choisir…</option>
+<option value="facebook-instagram">Facebook ou Instagram</option>
+<option value="google">Google</option>
+<option value="bouche-a-oreille">Bouche-à-oreille</option>
+<option value="etablissement">Établissement scolaire</option>
+<option value="autre">Autre</option>
+</select></div>
 <div class="field" style="grid-column: 1 / -1"><label for="f-diff">Ce qui bloque en ce moment <span class="req">(facultatif)</span></label><textarea id="f-diff" name="difficultes" rows="4" placeholder="Ex. : les fonctions, les équations, la méthode en physique…"></textarea></div>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; align-items: center"><button type="submit" class="btn btn-y" style="cursor: pointer; font-family: inherit">Demander une place</button><span style="font-size: 14px; color: #5A554C">Aucun paiement à cette étape.</span></div>
 <p id="form-erreur" hidden role="alert" style="grid-column: 1 / -1; margin: 0; color: #B3261E; font-weight: 600">L'envoi n'a pas fonctionné. Réessayez, ou écrivez-moi à stages.maths.lyon@gmail.com.</p>
@@ -713,20 +714,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 </section>
 </main>
 
-<footer style="background: #E8481E; border-top: 2px solid #141414; padding: 56px 0 28px">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
-<div>
-<p class="eyebrow eyebrow-k">à noter dans l'agenda</p>
-<p class="d" style="margin: 0; font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 900; line-height: 1.1"><a href="/stage-paques-bron/" style="text-decoration: none">Stage de Pâques : du 12 au 18 avril 2027</a></p>
-</div>
-<a class="btn" href="#inscription" style="background: #141414; color: #FFFFFF; border: 2px solid #141414">Réserver une place</a>
-</div>
-<div class="wrap" style="margin-top: 40px; padding-top: 22px; border-top: 1.5px solid #141414; font-size: 15px; display: flex; flex-wrap: wrap; gap: 20px 48px; justify-content: space-between">
+<footer style="background: #E8481E; border-top: 2px solid #141414; padding: 36px 0 28px">
+<div class="wrap" style="font-size: 15px; display: flex; flex-wrap: wrap; gap: 20px 48px; justify-content: space-between">
 <address style="font-style: normal; line-height: 1.7"><strong>Stages Maths &amp; Physique Bron</strong><br>Remise à niveau collège et lycée<br>6 rue Edison, 69500 Bron<br><a href="tel:+33661357800">06 61 35 78 00</a> · <a href="mailto:stages.maths.lyon@gmail.com">stages.maths.lyon@gmail.com</a></address>
 <nav aria-label="Pied de page" style="display: flex; flex-wrap: wrap; gap: 0 22px; align-content: flex-start; max-width: 520px">
 <a href="/stage-maths-college-bron/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Stage collège</a>
 <a href="/stage-maths-lycee-bron/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Stage lycée</a>
-<a href="/stage-paques-bron/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Stage de Pâques</a>
+<a href="/stage-paques-bron/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Stage de Pâques · 12–18 avril 2027</a>
 <a href="/mentions-legales/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Mentions légales</a>
 <a href="https://www.facebook.com/profile.php?id=61597347890513" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Facebook</a>
 <a href="https://www.instagram.com/stages.maths.bron/" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Instagram</a>
@@ -735,14 +729,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 <div class="mob-only" style="height: 76px"></div>
 </footer>
 
-<div class="mob-only" style="position: sticky; bottom: 0; z-index: 30; padding: 10px 16px; background: #141414; align-items: center; gap: 12px; justify-content: space-between">
-<span style="color: #FFFFFF; font-weight: 700; font-size: 15px; line-height: 1.25">Stages de Noël<br><span style="font-weight: 500; color: #CFC9BE">10 élèves max par groupe</span></span>
-<a class="btn btn-yd" href="#inscription" style="min-height: 48px; padding: 0 20px">Réserver</a>
+<div class="mob-only" style="position: sticky; bottom: 0; z-index: 30; padding: 10px 12px; background: #141414; align-items: center; gap: 10px; justify-content: space-between">
+<span style="color: #FFFFFF; font-weight: 700; font-size: 14px; line-height: 1.25; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis">270&#160;€ · 290&#160;€<br><span style="font-weight: 500; color: #CFC9BE">collège · lycée</span></span>
+<span style="display: flex; gap: 8px; flex-shrink: 0">
+<a class="btn btn-od" href="tel:+33661357800" aria-label="Appeler le 06 61 35 78 00" style="min-height: 48px; min-width: 48px; padding: 0 12px; gap: 6px; font-size: 16px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><span class="barre-lbl">Appeler</span></a>
+<a class="btn btn-yd" href="#inscription" style="min-height: 48px; padding: 0 16px; font-size: 16px">Réserver</a>
+</span>
 </div>
 
 </div>
 <script>
+/* ÉTAT DES GROUPES — le seul endroit à modifier.
+   Écrire le texte à afficher entre les guillemets, par exemple 'Groupe confirmé' ou '4 places restantes'.
+   Laisser '' pour ne rien afficher.
+   s1 = semaine du 19 au 23 décembre, s2 = semaine du 26 au 30 décembre. */
+var STATUTS = {
+  's1-college': '',
+  's1-lycee': '',
+  's2-college': '',
+  's2-lycee': ''
+};
 (function () {
+  document.querySelectorAll('[data-statut]').forEach(function (el) {
+    var t = STATUTS[el.getAttribute('data-statut')];
+    if (t) { el.textContent = t; el.hidden = false; }
+  });
   var form = document.getElementById('form-inscription');
   var select = document.getElementById('f-stage');
   var merci = document.getElementById('merci');

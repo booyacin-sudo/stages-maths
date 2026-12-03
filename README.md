@@ -24,3 +24,28 @@ La même information apparaît à plusieurs endroits. À mettre à jour ensemble
 
 Nom, adresse et téléphone doivent rester identiques partout (site, Google, Facebook) :
 Stages Maths & Physique Bron — 6 rue Edison, 69500 Bron — 06 61 35 78 00.
+
+## État des groupes (places restantes, groupe confirmé)
+
+Un seul endroit à modifier : l'objet `STATUTS`, au début du `<script>` en bas de `index.html`.
+
+```js
+var STATUTS = {
+  's1-college': 'Groupe confirmé',      // collège, 19–23 décembre
+  's1-lycee': '4 places restantes',     // lycée, 19–23 décembre
+  's2-college': '',                     // collège, 26–30 décembre
+  's2-lycee': ''                        // lycée, 26–30 décembre
+};
+```
+
+Le texte s'affiche en étiquette orange sous la semaine concernée, dans les cartes « Collège » et « Lycée » de la section des dates.
+Une valeur vide (`''`) n'affiche rien. Par défaut tout est vide.
+
+## Repères ajoutés le 3 décembre 2026
+
+- Prix sous le titre de l'accueil (classe `prix`) et dans la barre fixe du bas sur mobile : à changer en même temps que les tarifs.
+- Bloc « Qui anime le stage » (`#prof`) sur l'accueil.
+- Barre fixe mobile : bouton « Appeler » (`tel:+33661357800`) sur l'accueil et sur les pages collège, lycée et Pâques (`.sticky-btns` dans `css/site.css`).
+- Formulaire : champ facultatif « Comment avez-vous connu le stage ? » (`name="source"`), reçu dans l'e-mail FormSubmit.
+- Version précédente : étiquette git `avant-ameliorations-2026-12-03` (commit 74eb560).
+

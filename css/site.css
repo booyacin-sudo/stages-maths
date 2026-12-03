@@ -92,10 +92,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #C43A12;outline-offset:3p
 .foot-nav{display:flex;flex-wrap:wrap;gap:0 22px;align-content:flex-start;max-width:520px}
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .foot a:focus-visible{outline-color:#FFF}
-.sticky{display:none;position:sticky;bottom:0;z-index:30;padding:10px 16px;background:#141414;align-items:center;gap:12px;justify-content:space-between}
-.sticky span{color:#FFF;font-weight:700;font-size:15px;line-height:1.25}
-.sticky small{display:block;font-size:15px;font-weight:500;color:#CFC9BE}
-.sticky .btn{min-height:48px;padding:0 20px}
+.sticky{display:none;position:sticky;bottom:0;z-index:30;padding:10px 12px;background:#141414;align-items:center;gap:10px;justify-content:space-between}
+.sticky > span:first-child{color:#FFF;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sticky small{display:block;font-size:14px;font-weight:500;color:#CFC9BE}
+.sticky .btn{min-height:48px;padding:0 16px;font-size:16px}
+.sticky-btns{display:flex;gap:8px;flex-shrink:0}
+.sticky .btn-od{min-width:48px;padding:0 12px;gap:6px}
+.btn-od{background:transparent;color:#FFF;border:2px solid #FFF}
+.btn-od:hover{background:#FFF;color:#141414}
 
 @media (max-width:860px){
 .nav-links{display:none}
@@ -103,3 +107,4 @@ a:focus-visible,button:focus-visible{outline:3px solid #C43A12;outline-offset:3p
 .sticky{display:flex}
 .sec{padding-top:56px;padding-bottom:56px}
 }
+@media (max-width:385px){.sticky-lbl{display:none}}
