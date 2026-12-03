@@ -7,6 +7,7 @@ Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages
 - `stage-maths-college-bron/`, `stage-maths-lycee-bron/`, `stage-paques-bron/` : pages par niveau et par période
 - `404.html` : page d'erreur
 - `css/site.css` : styles des pages intérieures (la page d'accueil garde ses styles dans `index.html`)
+- `js/mesure.js` : compteur de visites GoatCounter (sans cookie) et pixel Meta, chargé seulement après accord dans le bandeau cookies ; identifiants en haut du fichier
 - `images/` : photos (JPEG + WebP), favicon, logo, image de partage
 - `fonts/` : polices Anton et Poppins hébergées sur le site
 - `sitemap.xml`, `robots.txt` : pour les moteurs de recherche

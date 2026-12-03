@@ -1,0 +1,114 @@
+/* Mesure d'audience et pixel Meta de stages-maths.fr
+   - Compteur de visites GoatCounter : sans cookie, chargé pour tout le monde.
+   - Pixel Meta : chargé uniquement si le visiteur clique sur « Accepter ».
+   Pour couper l'un des deux, vider la valeur correspondante ci-dessous. */
+(function () {
+  'use strict';
+
+  var COMPTEUR = 'stages-maths';        // code du compte GoatCounter (stages-maths.goatcounter.com)
+  var PIXEL_META = '1635588041096589';  // identifiant du pixel Meta
+  var CLE = 'sm-cookies';               // choix du visiteur, gardé 6 mois dans le navigateur
+  var DUREE = 182 * 24 * 60 * 60 * 1000;
+
+  /* ---------- Compteur de visites (sans cookie, sans bandeau) ---------- */
+  if (COMPTEUR) {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://' + COMPTEUR + '.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+
+  /* ---------- Choix du visiteur ---------- */
+  function lireChoix() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CLE) || 'null');
+      if (c && (c.v === 'oui' || c.v === 'non') && Date.now() - c.t < DUREE) return c.v;
+    } catch (e) {}
+    return null;
+  }
+  function ecrireChoix(v) {
+    try { localStorage.setItem(CLE, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+  }
+
+  /* ---------- Pixel Meta (après accord uniquement) ---------- */
+  var pixelCharge = false;
+  function chargerPixel() {
+    if (pixelCharge || !PIXEL_META) return;
+    pixelCharge = true;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/fr_FR/fbevents.js');
+    window.fbq('init', PIXEL_META);
+    window.fbq('track', 'PageView');
+  }
+
+  /* ---------- Bandeau ---------- */
+  var bandeau = null;
+  function fermerBandeau() {
+    if (bandeau) { bandeau.parentNode.removeChild(bandeau); bandeau = null; }
+  }
+  function ouvrirBandeau() {
+    if (bandeau || !PIXEL_META) return;
+    bandeau = document.createElement('div');
+    bandeau.setAttribute('role', 'dialog');
+    bandeau.setAttribute('aria-label', 'Cookies publicitaires');
+    bandeau.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:100;max-width:640px;margin:0 auto;' +
+      'padding:16px 18px;background:#FFFFFF;color:#141414;border:2px solid #141414;border-radius:16px;' +
+      'box-shadow:0 8px 28px rgba(20,20,20,.22);font-family:Poppins,system-ui,sans-serif;font-size:15px;line-height:1.45';
+    var styleBtn = 'flex:1 1 140px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #141414;' +
+      'font:700 16px Poppins,system-ui,sans-serif;cursor:pointer;';
+    bandeau.innerHTML =
+      '<p style="margin:0 0 12px"><strong>Cookies publicitaires.</strong> Avec votre accord, le pixel Meta (Facebook, Instagram) ' +
+      'nous aide à mesurer l\'efficacité de nos publicités. Sans accord, aucun cookie n\'est déposé. ' +
+      '<a href="/mentions-legales/#cookies" style="color:#141414">En savoir plus</a></p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+      '<button type="button" data-choix="non" style="' + styleBtn + 'background:#FFFFFF;color:#141414">Refuser</button>' +
+      '<button type="button" data-choix="oui" style="' + styleBtn + 'background:#141414;color:#FFFFFF">Accepter</button>' +
+      '</div>';
+    bandeau.addEventListener('click', function (e) {
+      var v = e.target && e.target.getAttribute && e.target.getAttribute('data-choix');
+      if (!v) return;
+      ecrireChoix(v);
+      fermerBandeau();
+      if (v === 'oui') chargerPixel();
+    });
+    document.body.appendChild(bandeau);
+  }
+
+  /* ---------- Demande de place envoyée ---------- */
+  function suivreFormulaire() {
+    var merci = document.getElementById('merci');
+    if (!merci || !window.MutationObserver) return;
+    var fait = false;
+    new MutationObserver(function () {
+      if (fait || merci.hidden) return;
+      fait = true;
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'demande-envoyee', title: 'Demande de place envoyée', event: true });
+      }
+      if (window.fbq) window.fbq('track', 'Lead');
+    }).observe(merci, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  function demarrer() {
+    var choix = lireChoix();
+    if (choix === 'oui') chargerPixel();
+    else if (choix === null) ouvrirBandeau();
+    suivreFormulaire();
+    /* Lien « Gérer les cookies » (mentions légales) : rouvre le bandeau */
+    var liens = document.querySelectorAll('[data-cookies]');
+    for (var i = 0; i < liens.length; i++) {
+      liens[i].addEventListener('click', function (e) { e.preventDefault(); ouvrirBandeau(); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
