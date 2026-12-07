@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Inscription au stage de Noël – Stages Maths &amp; Physique Bron</title>
+<meta name="description" content="Inscrivez votre enfant au stage de maths et physique-chimie de Noël à Bron : formulaire en 2 minutes, paiement sécurisé par carte bancaire.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://stages-maths.fr/inscription/">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:#141414;background:#FFFFFF;border:2px solid #141414;border-radius:12px;padding:12px 14px;min-height:52px;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:4px solid #E8481E;outline-offset:0}
+.req{color:#5A554C;font-weight:500;font-size:14px}
+.etapes{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.etapes li{display:flex;gap:12px;align-items:center;font-weight:600}
+.etapes span{width:40px;height:40px;border-radius:50%;border:2px solid #141414;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:Anton,sans-serif;font-size:18px}
+.etapes li:first-child span{background:#E8481E}
+.carte-form{background:#FFFFFF;border:2px solid #141414;border-radius:22px;padding:clamp(22px,4vw,40px);max-width:860px}
+#form-inscription{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.plein{grid-column:1/-1}
+.recap{grid-column:1/-1;border-top:1.5px dashed #B8B0A3;padding-top:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.recap .total{font-size:18px}
+.recap .total strong{font-family:Anton,sans-serif;font-size:30px;font-weight:400;margin-left:6px}
+#btn-payer{cursor:pointer;font-family:inherit}
+#btn-payer[disabled]{opacity:.6;cursor:wait}
+.securite{grid-column:1/-1;margin:0;font-size:14px;color:#5A554C}
+</style>
+<script src="/js/mesure.js" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="/">
+<span class="brand-logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"></path><path d="M4 20V4"></path><path d="M4 17c4 0 5-11 9-11s4 7 7 7"></path></svg></span>
+<span class="brand-txt"><span class="d brand-name">Stages Maths &amp; Physique</span><span class="brand-sub">Bron · 69500</span></span>
+</a>
+<nav class="nav" aria-label="Menu principal">
+<div class="nav-links">
+<a class="navlink" href="/">Accueil</a>
+<a class="navlink" href="/stage-maths-college-bron/">Collège</a>
+<a class="navlink" href="/stage-maths-lycee-bron/">Lycée</a>
+<a class="navlink" href="/stage-paques-bron/">Pâques</a>
+</div>
+<a class="btn btn-y btn-sm" href="/inscription/">Réserver</a>
+</nav>
+</div>
+<nav class="nav-mob" aria-label="Pages">
+<a class="chip" href="/">Accueil</a>
+<a class="chip" href="/stage-maths-college-bron/">Collège</a>
+<a class="chip" href="/stage-maths-lycee-bron/">Lycée</a>
+<a class="chip" href="/stage-paques-bron/">Pâques</a>
+</nav>
+</header>
+
+<main>
+<div class="wrap hero">
+<p class="crumbs"><a href="/">Accueil</a> › Inscription</p>
+<h1 class="d">Inscrire mon enfant au <span class="mark">stage de Noël</span></h1>
+<p class="lead">Du samedi 19 au mercredi 23 décembre, à Bron : collège le matin (270&#160;€), lycée l'après-midi (290&#160;€). 10 élèves maximum par groupe.</p>
+<ol class="etapes">
+<li><span>1</span>Je remplis le formulaire</li>
+<li><span>2</span>Je paie en ligne par carte</li>
+<li><span>3</span>La place est réservée</li>
+</ol>
+</div>
+
+<section class="wrap sec" style="padding-top: 0">
+<div class="carte-form">
+<div id="merci" hidden tabindex="-1" role="status">
+<p class="eyebrow">c'est noté !</p>
+<p class="d" style="margin: 4px 0 0; font-size: 26px">Merci, votre demande est bien reçue.</p>
+<p style="margin: 10px 0 0; color: #3A3631">Je vous préviens dès l'ouverture des inscriptions du stage de Pâques.</p>
+</div>
+<form id="form-inscription" action="https://formsubmit.co/ajax/stages.maths.lyon@gmail.com" method="POST">
+<div class="field"><label for="f-parent">Nom du parent</label><input id="f-parent" name="parent" type="text" autocomplete="name" required="required"></div>
+<div class="field"><label for="f-eleve">Prénom de l'élève</label><input id="f-eleve" name="eleve" type="text" required="required"></div>
+<div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" required="required"></div>
+<div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required="required"></div>
+<div class="field plein"><label for="f-stage">Groupe choisi</label>
+<select id="f-stage" name="stage" required="required">
+<option value="">Choisir un groupe…</option>
+<option value="s1-college">Collège · sam. 19 → mer. 23 déc. · matin · 270 €</option>
+<option value="s1-lycee">Lycée · sam. 19 → mer. 23 déc. · après-midi · 290 €</option>
+<option value="paques-2027">Stage de Pâques · 12–18 avril 2027 · être prévenu de l'ouverture</option>
+</select></div>
+<div class="field"><label for="f-classe">Classe de l'élève</label>
+<select id="f-classe" name="classe" required="required">
+<option value="">Choisir…</option>
+<option>6e</option><option>5e</option><option>4e</option><option>3e</option>
+<option>2nde</option><option>1re</option><option>Terminale</option>
+</select></div>
+<div class="field"><label for="f-etab">Établissement <span class="req">(facultatif)</span></label><input id="f-etab" name="etablissement" type="text" placeholder="Ex. : collège ou lycée de Bron"></div>
+<div class="field plein"><label for="f-source">Comment avez-vous connu le stage ? <span class="req">(facultatif)</span></label>
+<select id="f-source" name="source">
+<option value="">Choisir…</option>
+<option value="facebook-instagram">Facebook ou Instagram</option>
+<option value="tiktok">TikTok</option>
+<option value="google">Google</option>
+<option value="affiche-flyer">Affiche ou flyer</option>
+<option value="bouche-a-oreille">Bouche-à-oreille</option>
+<option value="etablissement">Établissement scolaire</option>
+<option value="autre">Autre</option>
+</select></div>
+<div class="field plein"><label for="f-diff">Ce qui bloque en ce moment <span class="req">(facultatif)</span></label><textarea id="f-diff" name="difficultes" rows="4" placeholder="Ex. : les fonctions, les équations, la méthode en physique…"></textarea></div>
+<div class="recap">
+<p class="total" id="total" style="margin: 0">Total à régler :<strong id="montant">–</strong></p>
+<button type="submit" id="btn-payer" class="btn btn-y">Paiement <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
+</div>
+<p class="securite" id="securite">En cliquant sur « Paiement », vous êtes redirigé vers la page de paiement sécurisée SumUp (carte bancaire). Paiement en une fois ; la place est réservée dès le paiement.</p>
+<p id="form-erreur" class="plein" hidden role="alert" style="margin: 0; color: #B3261E; font-weight: 600">L'envoi n'a pas fonctionné. Réessayez, ou appelez le 06 61 35 78 00.</p>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
+<input type="hidden" name="_subject" id="f-sujet" value="Inscription – Stage de Noël">
+<input type="hidden" name="_template" value="table">
+</form>
+</div>
+<p class="note">Une question avant de vous inscrire ? Appelez le <a href="tel:+33661357800">06 61 35 78 00</a> ou écrivez à <a href="mailto:stages.maths.lyon@gmail.com">stages.maths.lyon@gmail.com</a>.</p>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-top">
+<div>
+<p class="eyebrow eyebrow-k">à noter dans l'agenda</p>
+<p class="d foot-title"><a href="/stage-paques-bron/">Stage de Pâques : du 12 au 18 avril 2027</a></p>
+</div>
+<a class="btn foot-k" href="/inscription/">Réserver une place</a>
+</div>
+<div class="wrap foot-bottom">
+<address><strong>Stages Maths &amp; Physique Bron</strong><br>Remise à niveau collège et lycée<br>6 rue Edison, 69500 Bron<br><a href="tel:+33661357800">06 61 35 78 00</a> · <a href="mailto:stages.maths.lyon@gmail.com">stages.maths.lyon@gmail.com</a></address>
+<nav class="foot-nav" aria-label="Pied de page">
+<a href="/">Accueil</a>
+<a href="/stage-maths-college-bron/">Stage collège</a>
+<a href="/stage-maths-lycee-bron/">Stage lycée</a>
+<a href="/stage-paques-bron/">Stage de Pâques</a>
+<a href="/mentions-legales/">Mentions légales</a>
+<a href="https://www.facebook.com/profile.php?id=61597347890513" rel="noopener">Facebook</a>
+<a href="https://www.instagram.com/stages.maths.bron/" rel="noopener">Instagram</a>
+</nav>
+</div>
+</footer>
+
+<script>
+/* PAIEMENT — liens SumUp permanents, un par niveau. */
+var GROUPES = {
+  's1-college': { nom: 'Collège · 19–23 déc.', prix: 270, lien: 'https://pay.sumup.com/r/s/QL979C39' },
+  's1-lycee':   { nom: 'Lycée · 19–23 déc.',   prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY' },
+  'paques-2027': { nom: 'Stage de Pâques', prix: 0, lien: '' }
+};
+(function () {
+  var form = document.getElementById('form-inscription');
+  var select = document.getElementById('f-stage');
+  var classe = document.getElementById('f-classe');
+  var btn = document.getElementById('btn-payer');
+  var montant = document.getElementById('montant');
+  var total = document.getElementById('total');
+  var securite = document.getElementById('securite');
+  var sujet = document.getElementById('f-sujet');
+  var merci = document.getElementById('merci');
+  var erreur = document.getElementById('form-erreur');
+  var libelleBtn = btn.innerHTML;
+
+  var g = new URLSearchParams(location.search).get('groupe');
+  if (g && GROUPES[g]) select.value = g;
+
+  function maj() {
+    var gr = GROUPES[select.value];
+    var paques = select.value === 'paques-2027';
+    total.hidden = paques; securite.hidden = paques;
+    classe.required = !paques;
+    montant.textContent = gr && gr.prix ? gr.prix + '\u00a0€' : '–';
+    btn.innerHTML = paques ? 'Être prévenu' : libelleBtn;
+  }
+  select.addEventListener('change', maj);
+  maj();
+
+  function aller(url) { window.location.href = url; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    erreur.hidden = true;
+    var gr = GROUPES[select.value];
+    if (!gr) return;
+    var paques = select.value === 'paques-2027';
+    sujet.value = paques ? 'Stage de Pâques – être prévenu' : 'Inscription en attente de paiement – ' + gr.nom + ' – ' + gr.prix + ' €';
+    btn.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d && String(d.success) === 'false') throw new Error(d.message);
+        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: paques ? 'inscription-paques' : 'inscription-' + select.value, title: 'Inscription envoyée', event: true }); } catch (x) {}
+        if (paques) {
+          try { if (window.fbq) window.fbq('track', 'Lead'); } catch (x) {}
+          form.hidden = true; merci.hidden = false; merci.focus(); btn.disabled = false;
+          return;
+        }
+        try { if (window.fbq) { window.fbq('track', 'Lead'); window.fbq('track', 'InitiateCheckout', { value: gr.prix, currency: 'EUR' }); } } catch (x) {}
+        setTimeout(function () { aller(gr.lien); }, 400);
+      })
+      .catch(function () { erreur.hidden = false; btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

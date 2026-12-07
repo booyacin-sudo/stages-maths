@@ -3,7 +3,8 @@
 Site des stages de remise à niveau en maths et physique-chimie à Bron (6 rue Edison, 69500 Bron).
 Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages-maths.fr.
 
-- `index.html` : page d'accueil (stages de Noël, tarifs, questions, formulaire FormSubmit)
+- `index.html` : page d'accueil (stages de Noël, tarifs, questions) ; les boutons « Réserver » mènent à `/inscription/`
+- `inscription/` : formulaire d'inscription (FormSubmit) puis redirection vers le paiement SumUp du niveau choisi
 - `stage-maths-college-bron/`, `stage-maths-lycee-bron/`, `stage-paques-bron/` : pages par niveau et par période
 - `404.html` : page d'erreur
 - `css/site.css` : styles des pages intérieures (la page d'accueil garde ses styles dans `index.html`)
@@ -49,3 +50,13 @@ Une valeur vide (`''`) n'affiche rien. Par défaut tout est vide.
 - Formulaire : champ facultatif « Comment avez-vous connu le stage ? » (`name="source"`), reçu dans l'e-mail FormSubmit.
 - Version précédente : étiquette git `avant-ameliorations-2026-12-03` (commit 74eb560).
 
+
+## Inscription et paiement (depuis le 7 décembre 2026)
+
+- Tous les boutons « Réserver » mènent à `/inscription/`. Depuis les pages collège et lycée, le groupe est présélectionné (`/inscription/?groupe=s1-college` ou `s1-lycee`) ; depuis la page de Pâques, `?groupe=paques-2027`.
+- Au clic sur « Paiement », la demande part d'abord par e-mail (FormSubmit, objet « Inscription en attente de paiement – … »), puis le parent est redirigé vers le lien SumUp de son niveau. Pâques : pas de paiement, simple message « Être prévenu ».
+- Liens et prix : objet `GROUPES` en bas de `inscription/index.html` (collège 270 € → https://pay.sumup.com/r/s/QL979C39, lycée 290 € → https://pay.sumup.com/r/s/QXNKAMEY).
+- Paiement en une fois ; plus d'acompte, plus de réduction fratrie ni de paiement en 2 fois ; le stage a lieu quel que soit le nombre d'inscrits.
+- Semaine du 26 au 30 décembre retirée du site pour l'instant. Pour la remettre : ajouter les options `s2-college` / `s2-lycee` dans `inscription/index.html` (liste et `GROUPES`) et les lignes correspondantes dans la section des dates de `index.html`.
+- Groupe complet (10 inscrits) : retirer l'option du groupe dans `inscription/index.html` et écrire « Complet » dans `STATUTS` de `index.html`.
+- Mesure : événements Meta `Lead` + `InitiateCheckout` (si les cookies sont acceptés) et événement GoatCounter `inscription-…` au clic sur « Paiement ». Le paiement lui-même n'est pas visible côté site (il se fait chez SumUp).
