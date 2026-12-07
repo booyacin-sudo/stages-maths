@@ -60,3 +60,10 @@ Une valeur vide (`''`) n'affiche rien. Par défaut tout est vide.
 - Semaine du 26 au 30 décembre retirée du site pour l'instant. Pour la remettre : ajouter les options `s2-college` / `s2-lycee` dans `inscription/index.html` (liste et `GROUPES`) et les lignes correspondantes dans la section des dates de `index.html`.
 - Groupe complet (10 inscrits) : retirer l'option du groupe dans `inscription/index.html` et écrire « Complet » dans `STATUTS` de `index.html`.
 - Mesure : événements Meta `Lead` + `InitiateCheckout` (si les cookies sont acceptés) et événement GoatCounter `inscription-…` au clic sur « Paiement ». Le paiement lui-même n'est pas visible côté site (il se fait chez SumUp).
+
+## Double envoi des inscriptions (depuis le 7 décembre 2026)
+
+- Chaque inscription part en même temps vers FormSubmit (e-mail détaillé) et vers un Google Form caché du compte stages.maths.lyon@gmail.com (« Inscriptions stages (site stages-maths.fr) »), relié à la Google Sheet « Inscriptions stages - liste ». Google envoie aussi un e-mail à chaque réponse.
+- Le parent est redirigé vers le paiement dès qu'au moins un des deux envois a réussi. Si les deux échouent : e-mail pré-rempli + bouton de paiement.
+- Identifiants des champs Google : objet `GOOGLE_CHAMPS` en bas de `inscription/index.html`. Si on modifie les questions du Google Form, il faut les mettre à jour.
+- Événement GoatCounter `formsubmit-en-panne` quand FormSubmit n'a pas répondu.
