@@ -59,16 +59,24 @@
     bandeau = document.createElement('div');
     bandeau.setAttribute('role', 'dialog');
     bandeau.setAttribute('aria-label', 'Cookies publicitaires');
-    bandeau.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:100;max-width:640px;margin:0 auto;' +
-      'padding:16px 18px;background:#FFFFFF;color:#141414;border:2px solid #141414;border-radius:16px;' +
-      'box-shadow:0 8px 28px rgba(20,20,20,.22);font-family:Poppins,system-ui,sans-serif;font-size:15px;line-height:1.45';
-    var styleBtn = 'flex:1 1 140px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #141414;' +
-      'font:700 16px Poppins,system-ui,sans-serif;cursor:pointer;';
+    /* Compact, et au-dessus de la barre « Appeler / Réserver » sur mobile
+       pour ne jamais cacher les boutons d'inscription. */
+    var barreMobile = null;
+    var barres = document.querySelectorAll('.sticky, .mob-only');
+    for (var i = 0; i < barres.length; i++) {
+      if (barres[i].querySelector('a[href^="tel:"]') && getComputedStyle(barres[i]).display !== 'none') { barreMobile = barres[i]; break; }
+    }
+    var basMobile = barreMobile ? Math.round(barreMobile.getBoundingClientRect().height) + 10 : 10;
+    bandeau.style.cssText = 'position:fixed;left:10px;right:10px;bottom:' + basMobile + 'px;z-index:100;max-width:640px;margin:0 auto;' +
+      'padding:10px 12px;background:#FFFFFF;color:#141414;border:2px solid #141414;border-radius:14px;' +
+      'box-shadow:0 6px 20px rgba(20,20,20,.2);font-family:Poppins,system-ui,sans-serif;font-size:13px;line-height:1.35;' +
+      'display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px';
+    var styleBtn = 'min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #141414;' +
+      'font:700 14px Poppins,system-ui,sans-serif;cursor:pointer;';
     bandeau.innerHTML =
-      '<p style="margin:0 0 12px"><strong>Cookies publicitaires.</strong> Avec votre accord, le pixel Meta (Facebook, Instagram) ' +
-      'nous aide à mesurer l\'efficacité de nos publicités. Sans accord, aucun cookie n\'est déposé. ' +
+      '<p style="margin:0;flex:1 1 200px">Cookie publicitaire Meta pour mesurer nos pubs ? ' +
       '<a href="/mentions-legales/#cookies" style="color:#141414">En savoir plus</a></p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+      '<div style="display:flex;gap:8px;flex:0 0 auto">' +
       '<button type="button" data-choix="non" style="' + styleBtn + 'background:#FFFFFF;color:#141414">Refuser</button>' +
       '<button type="button" data-choix="oui" style="' + styleBtn + 'background:#141414;color:#FFFFFF">Accepter</button>' +
       '</div>';
