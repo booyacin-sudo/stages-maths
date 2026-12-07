@@ -62,9 +62,9 @@
     /* Compact, et au-dessus de la barre « Appeler / Réserver » sur mobile
        pour ne jamais cacher les boutons d'inscription. */
     var barreMobile = null;
-    var barres = document.querySelectorAll('.sticky, .mob-only');
+    var barres = document.querySelectorAll('.sticky, .mob-only, [data-barre]');
     for (var i = 0; i < barres.length; i++) {
-      if (barres[i].querySelector('a[href^="tel:"]') && getComputedStyle(barres[i]).display !== 'none') { barreMobile = barres[i]; break; }
+      if ((barres[i].querySelector('a[href^="tel:"]') || barres[i].hasAttribute('data-barre')) && getComputedStyle(barres[i]).display !== 'none') { barreMobile = barres[i]; break; }
     }
     var basMobile = barreMobile ? Math.round(barreMobile.getBoundingClientRect().height) + 10 : 10;
     bandeau.style.cssText = 'position:fixed;left:10px;right:10px;bottom:' + basMobile + 'px;z-index:100;max-width:640px;margin:0 auto;' +

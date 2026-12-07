@@ -7,6 +7,7 @@ Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages
 - `inscription/` : formulaire d'inscription (FormSubmit) puis redirection vers le paiement SumUp du niveau choisi
 - `stage-maths-college-bron/`, `stage-maths-lycee-bron/`, `stage-paques-bron/` : pages par niveau et par période
 - `404.html` : page d'erreur
+- `revisions/` : rubrique Révisions (pages fabriquées, voir plus bas)
 - `css/site.css` : styles des pages intérieures (la page d'accueil garde ses styles dans `index.html`)
 - `js/mesure.js` : compteur de visites GoatCounter (sans cookie) et pixel Meta, chargé seulement après accord dans le bandeau cookies ; identifiants en haut du fichier
 - `images/` : photos (JPEG + WebP), favicon, logo, image de partage
@@ -67,3 +68,48 @@ Une valeur vide (`''`) n'affiche rien. Par défaut tout est vide.
 - Le parent est redirigé vers le paiement dès qu'au moins un des deux envois a réussi. Si les deux échouent : e-mail pré-rempli + bouton de paiement.
 - Identifiants des champs Google : objet `GOOGLE_CHAMPS` en bas de `inscription/index.html`. Si on modifie les questions du Google Form, il faut les mettre à jour.
 - Événement GoatCounter `formsubmit-en-panne` quand FormSubmit n'a pas répondu.
+
+## Rubrique Révisions (pilote, décembre 2026)
+
+Fiches de cours, exercices corrigés pas à pas et annales, en maths uniquement pour l'instant.
+Les pages de `/revisions/` sont **fabriquées** : on ne les modifie jamais à la main.
+
+- `_revisions/` : le contenu, un fichier Markdown par page (dossiers ignorés par GitHub Pages car ils commencent par `_`)
+- `_outils/construire.mjs` : le script qui fabrique les pages, le sitemap et les fichiers KaTeX
+- `revisions/` : les pages fabriquées (à valider dans git avec le reste)
+- `css/revisions.css`, `js/revisions.js` : mise en page mobile et correction étape par étape
+- `css/katex/` : KaTeX (formules) hébergé sur le site, sans appel à un autre serveur
+
+### Ajouter un exercice en 5 étapes
+
+1. Copier un exercice existant, par exemple `_revisions/brevet/maths/pourcentages/exercice-1-prix-solde.md`, dans le dossier du chapitre. Le nom du fichier devient l'adresse de la page.
+2. Remplir l'en-tête : `type` (fiche, exercice ou annale), `titre`, `description`, `niveau`, `difficulte` (1 à 3), `mots-cles`, `maj` (date).
+3. Écrire les parties `## Énoncé`, `## Indice`, `## Correction`. Dans la correction, chaque titre `### …` est une étape dévoilée au clic.
+4. Dans chaque étape, utiliser les blocs de couleur (voir ci-dessous). Formules entre `$…$` (dans une phrase) ou `$$…$$` (sur une ligne). Garder les formules courtes : une égalité par ligne.
+5. Fabriquer les pages : `cd _outils && npm install && npm run construire`, vérifier sur téléphone, puis valider les fichiers.
+
+Un nouveau chapitre = un nouveau dossier avec un `fiche.md`. Une annale se pose à la racine de l'examen (`_revisions/brevet/maths/annale-….md`) ; chaque question s'écrit `## Q1 | Titre | points`, et l'en-tête `chapitres:` la relie aux fiches.
+Pour ajouter la physique-chimie plus tard : créer `_revisions/brevet/physique-chimie/` et déclarer l'examen dans `EXAMENS`, en haut de `construire.mjs`.
+
+### Convention de couleurs (la même partout)
+
+| Bloc | Couleur | Rôle | Libellé affiché |
+|---|---|---|---|
+| `::: donnee` | bleu | les données de l'énoncé | Ce qu'on sait |
+| `::: formule` | orange | la propriété ou la formule | Propriété utilisée |
+| `::: calcul` | vert | le calcul | Calcul |
+| `::: resultat` | vert, encadré | le résultat final | Résultat |
+| `::: piege` | rouge | l'erreur fréquente | Piège |
+| `::: conclusion` | gris foncé | la phrase à écrire sur la copie | Sur ta copie |
+
+Autres blocs : `::: retenir`, `::: exemple`, `::: attendu` (ce que le correcteur attend). Un bloc se ferme par `:::`. On peut changer le libellé : `::: formule Pourquoi ça marche`.
+La couleur n'est jamais seule : chaque bloc a une icône et un libellé.
+
+### Règles d'affichage sur téléphone
+
+Tout est conçu pour 360 à 390 px de large : texte de 16 px minimum, zones cliquables de 44 px minimum, aucun défilement horizontal de la page, bouton « Étape suivante » fixé en bas. Sans JavaScript, toute la correction s'affiche.
+
+### Sources et droits
+
+Les énoncés d'annales sont résumés avec un lien vers le sujet officiel ; les figures sont redessinées ; les corrections sont rédigées pour le site.
+Le bouton « Bloqué sur ce chapitre ? » mène à `/inscription/` (réglage `stage` dans `EXAMENS`) et envoie l'événement `revisions-vers-stage` au compteur de visites (et `RevisionsVersStage` au pixel si les cookies sont acceptés).

@@ -1,0 +1,14 @@
+{
+  "name": "stages-maths-revisions",
+  "private": true,
+  "type": "module",
+  "description": "Fabrique les pages /revisions/ à partir des fichiers Markdown de _revisions/",
+  "scripts": {
+    "construire": "node construire.mjs"
+  },
+  "dependencies": {
+    "katex": "0.16.11",
+    "markdown-it": "14.1.0",
+    "markdown-it-container": "4.0.0"
+  }
+}
