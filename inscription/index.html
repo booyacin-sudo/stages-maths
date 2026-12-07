@@ -115,7 +115,12 @@
 <button type="submit" id="btn-payer" class="btn btn-y">Paiement <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
 </div>
 <p class="securite" id="securite">En cliquant sur « Paiement », vous êtes redirigé vers la page de paiement sécurisée SumUp (carte bancaire). Paiement en une fois ; la place est réservée dès le paiement.</p>
-<p id="form-erreur" class="plein" hidden role="alert" style="margin: 0; color: #B3261E; font-weight: 600">L'envoi n'a pas fonctionné. Réessayez, ou appelez le 06 61 35 78 00.</p>
+<div id="form-erreur" class="plein" hidden role="alert" style="border: 2px solid #B3261E; border-radius: 14px; padding: 16px 18px; background: #FFF4F2">
+<p style="margin: 0; color: #B3261E; font-weight: 700">Notre formulaire est momentanément indisponible.</p>
+<p style="margin: 8px 0 0; color: #3A3631">Pas d'inquiétude : envoyez-nous vos informations par e-mail (le message est déjà rempli), puis réglez le stage.</p>
+<p style="margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 10px"><a id="err-mail" class="btn btn-o" href="mailto:stages.maths.lyon@gmail.com">1. Envoyer mes infos par e-mail</a><a id="err-payer" class="btn btn-y" href="#">2. Payer le stage</a></p>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5A554C">Ou appelez le <a href="tel:+33661357800">06 61 35 78 00</a>.</p>
+</div>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
 <input type="hidden" name="_subject" id="f-sujet" value="Inscription – Stage de Noël">
 <input type="hidden" name="_template" value="table">
@@ -204,7 +209,16 @@ var GROUPES = {
         try { if (window.fbq) { window.fbq('track', 'Lead'); window.fbq('track', 'InitiateCheckout', { value: gr.prix, currency: 'EUR' }); } } catch (x) {}
         setTimeout(function () { aller(gr.lien); }, 400);
       })
-      .catch(function () { erreur.hidden = false; btn.disabled = false; });
+      .catch(function () {
+        var champs = [['Nom du parent', 'parent'], ['Prénom de l\'élève', 'eleve'], ['Téléphone', 'telephone'], ['E-mail', 'email'], ['Classe', 'classe'], ['Établissement', 'etablissement'], ['Connu par', 'source'], ['Ce qui bloque', 'difficultes']];
+        var corps = 'Groupe : ' + gr.nom + (gr.prix ? ' – ' + gr.prix + ' €' : '') + '\n';
+        champs.forEach(function (c) { var el = form.elements[c[1]]; if (el && el.value) corps += c[0] + ' : ' + el.value + '\n'; });
+        document.getElementById('err-mail').href = 'mailto:stages.maths.lyon@gmail.com?subject=' + encodeURIComponent(sujet.value) + '&body=' + encodeURIComponent(corps);
+        var payer = document.getElementById('err-payer');
+        if (gr.lien) { payer.href = gr.lien; payer.hidden = false; } else { payer.hidden = true; }
+        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'inscription-erreur-envoi', title: 'Erreur formulaire', event: true }); } catch (x) {}
+        erreur.hidden = false; erreur.scrollIntoView({ block: 'center' }); btn.disabled = false;
+      });
   });
 })();
 </script>
