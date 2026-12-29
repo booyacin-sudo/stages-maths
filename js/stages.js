@@ -22,9 +22,9 @@ var STAGES = {
     nom: 'Stage de l\'Ascension · 6–9 mai 2027 · 9h–12h45',
     prix: 290, lien: 'https://pay.sumup.com/r/s/QU5VXKNP', statut: '', complet: false
   },
-  'premiere-juin-2027': {
-    nom: 'Stage Première · 3 week-ends du 5 au 20 juin 2027 · 9h30–12h30',
-    prix: 330, lien: 'https://pay.sumup.com/r/s/QBHDJIAZ', classe: '1re', statut: '', complet: false
+  'lycee-juin-2027': {
+    nom: 'Stage lycée de juin · 3 week-ends du 5 au 20 juin 2027 · 9h30–12h30',
+    prix: 330, lien: 'https://pay.sumup.com/r/s/QBHDJIAZ', statut: '', complet: false
   },
   'brevet-juin-2027': {
     nom: 'Stage Brevet (3e) · 3 week-ends du 12 au 27 juin 2027 · 13h30–16h30',

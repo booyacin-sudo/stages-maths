@@ -12,7 +12,7 @@
 <link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261229n">
+<link rel="stylesheet" href="/css/site.css?v=20261229o">
 <style>
 .form{background:#FFF;border:2px solid #141414;border-radius:20px;padding:18px;display:grid;gap:20px;max-width:640px}
 .form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
@@ -46,8 +46,8 @@
 .recu p{margin:0}
 @media (min-width:700px){.form{padding:32px}}
 </style>
-<script src="/js/stages.js?v=20261229n" defer></script>
-<script src="/js/mesure.js?v=20261229n" defer></script>
+<script src="/js/stages.js?v=20261229o" defer></script>
+<script src="/js/mesure.js?v=20261229o" defer></script>
 </head>
 <body>
 <header class="top">
@@ -92,7 +92,7 @@
 <label class="choix"><input type="radio" name="stage" value="printemps-2027-matin" required aria-describedby="e-stage"><span><strong>Printemps · 10 au 14 avril</strong>Groupe 1 · 9h30 – 12h30</span></label>
 <label class="choix"><input type="radio" name="stage" value="printemps-2027-apres-midi" required aria-describedby="e-stage"><span><strong>Printemps · 10 au 14 avril</strong>Groupe 2 · 13h30 – 16h30</span></label>
 <label class="choix"><input type="radio" name="stage" value="ascension-2027" required aria-describedby="e-stage"><span><strong>Ascension · 6 au 9 mai</strong>9h – 12h45</span></label>
-<label class="choix"><input type="radio" name="stage" value="premiere-juin-2027" required aria-describedby="e-stage"><span><strong>Première · 5 au 20 juin</strong>3 week-ends · 9h30 – 12h30 · 330&#160;€</span></label>
+<label class="choix"><input type="radio" name="stage" value="lycee-juin-2027" required aria-describedby="e-stage"><span><strong>Lycée · 5 au 20 juin</strong>3 week-ends · 9h30 – 12h30 · 330&#160;€</span></label>
 <label class="choix"><input type="radio" name="stage" value="brevet-juin-2027" required aria-describedby="e-stage"><span><strong>Brevet (3e) · 12 au 27 juin</strong>3 week-ends · 13h30 – 16h30 · 330&#160;€</span></label>
 <p class="err" id="e-stage" hidden>Choisissez un stage.</p>
 </fieldset>
@@ -209,8 +209,13 @@ document.addEventListener('DOMContentLoaded', function () {
     total.textContent = st.prix + '\u00a0€';
     btn.textContent = st.lien ? 'Continuer vers le paiement' : 'Envoyer ma demande';
     note.textContent = st.lien ? 'Paiement en une fois sur la page sécurisée SumUp.' : 'Vous recevez ensuite le lien de paiement par e-mail. Paiement en une fois, par carte.';
-    if (st.classe && (e || !form.elements.classe.value)) form.elements.classe.value = st.classe;
+    /* Classe cochée d'office pour un stage réservé à une classe ; retirée si on change pour un stage ouvert */
+    var cl = form.elements.classe;
+    if (st.classe && (e || !cl.value)) { cl.value = st.classe; classeAuto = true; }
+    else if (e && classeAuto) { cl.value = ''; classeAuto = false; }
   }
+  var classeAuto = false;
+  form.elements.classe.addEventListener('change', function () { classeAuto = false; });
   radios.forEach(function (r) { r.addEventListener('change', suivreStage); });
   suivreStage();
 
