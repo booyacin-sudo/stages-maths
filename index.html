@@ -22,7 +22,7 @@
 <link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261229b">
+<link rel="stylesheet" href="/css/site.css?v=20261229c">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -256,7 +256,7 @@
      "name": "Quel est le programme du stage ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Le programme complet de la classe, en maths et en physique-chimie : 3e, seconde, première et terminale (spécialités). La liste des chapitres est sur les pages Collège et Lycée. En 15 heures, on travaille en priorité ceux qui bloquent chez votre enfant : indiquez-les dans le formulaire."
+      "text": "Le programme complet de la classe, en maths et en physique-chimie : 3e, seconde, première et terminale (spécialités). On travaille en priorité les chapitres qui bloquent chez votre enfant : indiquez-les dans le formulaire."
      }
     },
     {
@@ -320,8 +320,8 @@
  ]
 }
 </script>
-<script src="/js/stages.js?v=20261229b" defer></script>
-<script src="/js/mesure.js?v=20261229b" defer></script>
+<script src="/js/stages.js?v=20261229c" defer></script>
+<script src="/js/mesure.js?v=20261229c" defer></script>
 </head>
 <body>
 <header class="top">
@@ -408,13 +408,42 @@
 
 <section class="band" id="niveaux">
 <div class="wrap sec">
-<h2 class="d">Le programme complet de chaque classe</h2>
-<ul class="classes">
-<li><a href="/stage-maths-college-bron/#programme"><span><strong class="d">3e</strong>Préparation du brevet<br>17 chapitres de maths, 9 de physique-chimie</span><span aria-hidden="true">→</span></a></li>
-<li><a href="/stage-maths-lycee-bron/#seconde"><span><strong class="d">Seconde</strong>Programme de l'année<br>16 chapitres de maths, 15 de physique-chimie</span><span aria-hidden="true">→</span></a></li>
-<li><a href="/stage-maths-lycee-bron/#premiere"><span><strong class="d">Première</strong>Spécialités et épreuve anticipée de maths<br>12 chapitres de maths, 17 de physique-chimie</span><span aria-hidden="true">→</span></a></li>
-<li><a href="/stage-maths-lycee-bron/#terminale"><span><strong class="d">Terminale</strong>Spécialités du bac<br>18 chapitres de maths, 21 de physique-chimie</span><span aria-hidden="true">→</span></a></li>
-</ul>
+<h2 class="d">Le programme de chaque classe</h2>
+<p class="intro">On travaille en priorité les chapitres qui bloquent chez votre enfant.</p>
+<div class="progs">
+<details class="prog" name="programme" id="troisieme">
+<summary><span><strong class="d">3e</strong>Brevet</span></summary>
+<div>
+<div class="onglets" role="radiogroup" aria-label="Matière"><label class="onglet"><input type="radio" name="matiere-troisieme" class="o-m" checked><span>Maths</span></label><label class="onglet"><input type="radio" name="matiere-troisieme" class="o-p"><span>Physique-chimie</span></label></div>
+<ol class="chapitres l-m"><li>Calcul numérique</li><li>Arithmétique</li><li>Calcul littéral</li><li>Équations</li><li>Proportionnalité et pourcentages</li><li>Notion de fonction</li><li>Fonctions linéaires et affines</li><li>Statistiques</li><li>Probabilités</li><li>Théorème de Pythagore</li><li>Théorème de Thalès</li><li>Trigonométrie</li><li>Transformations</li><li>Aires, volumes et grandeurs</li><li>Géométrie dans l'espace</li><li>Algorithmique</li><li>Angles, triangles, parallélogrammes</li></ol>
+<ol class="chapitres l-p"><li>Atomes et ions</li><li>États de la matière, masse volumique</li><li>Transformations chimiques et pH</li><li>Univers et matière</li><li>Mouvement et vitesse</li><li>Forces, poids et gravitation</li><li>Énergie</li><li>Électricité</li><li>Signaux</li></ol>
+</div>
+</details>
+<details class="prog" name="programme" id="seconde">
+<summary><span><strong class="d">Seconde</strong>Générale et technologique</span></summary>
+<div>
+<div class="onglets" role="radiogroup" aria-label="Matière"><label class="onglet"><input type="radio" name="matiere-seconde" class="o-m" checked><span>Maths</span></label><label class="onglet"><input type="radio" name="matiere-seconde" class="o-p"><span>Physique-chimie</span></label></div>
+<ol class="chapitres l-m"><li>Nombres, intervalles et valeur absolue</li><li>Arithmétique</li><li>Calcul algébrique</li><li>Équations et inéquations</li><li>Vecteurs et coordonnées</li><li>Droites du plan</li><li>Fonctions : généralités</li><li>Fonctions de référence</li><li>Variations et extremums</li><li>Signe d'une fonction</li><li>Proportions et évolutions</li><li>Statistiques descriptives</li><li>Probabilités</li><li>Algorithmique en Python</li><li>Logique et ensembles</li><li>Automatismes</li></ol>
+<ol class="chapitres l-p"><li>Corps purs et mélanges</li><li>Solutions aqueuses et concentration</li><li>Atome et tableau périodique</li><li>Ions, molécules et schémas de Lewis</li><li>La mole</li><li>Transformations physiques</li><li>Transformations chimiques</li><li>Transformations nucléaires</li><li>Décrire un mouvement</li><li>Forces et principe d'inertie</li><li>Le son</li><li>Lumière, spectres et réfraction</li><li>Lentilles et œil</li><li>Signaux électriques et capteurs</li><li>Mesure et incertitudes</li></ol>
+</div>
+</details>
+<details class="prog" name="programme" id="premiere">
+<summary><span><strong class="d">Première</strong>Spécialités et épreuve anticipée</span></summary>
+<div>
+<div class="onglets" role="radiogroup" aria-label="Matière"><label class="onglet"><input type="radio" name="matiere-premiere" class="o-m" checked><span>Maths</span></label><label class="onglet"><input type="radio" name="matiere-premiere" class="o-p"><span>Physique-chimie</span></label></div>
+<ol class="chapitres l-m"><li>Suites</li><li>Second degré</li><li>Dérivation</li><li>Variations et extremums</li><li>Fonction exponentielle</li><li>Trigonométrie</li><li>Produit scalaire</li><li>Géométrie repérée</li><li>Probabilités conditionnelles</li><li>Variables aléatoires</li><li>Automatismes (épreuve anticipée)</li><li>Python, listes et logique</li></ol>
+<ol class="chapitres l-p"><li>Composition d'un système chimique</li><li>Oxydoréduction</li><li>Tableau d'avancement</li><li>Titrages colorimétriques</li><li>Lewis, géométrie et polarité</li><li>Cohésion, solubilité et extraction</li><li>Molécules organiques et spectroscopie</li><li>Synthèses et combustions</li><li>Interactions et champs</li><li>Fluide au repos</li><li>Mouvement et deuxième loi de Newton</li><li>Énergie électrique</li><li>Énergie mécanique</li><li>Ondes mécaniques</li><li>Lentilles et couleurs</li><li>Lumière : ondes et photons</li><li>Mesures et incertitudes</li></ol>
+</div>
+</details>
+<details class="prog" name="programme" id="terminale">
+<summary><span><strong class="d">Terminale</strong>Spécialités du bac</span></summary>
+<div>
+<div class="onglets" role="radiogroup" aria-label="Matière"><label class="onglet"><input type="radio" name="matiere-terminale" class="o-m" checked><span>Maths</span></label><label class="onglet"><input type="radio" name="matiere-terminale" class="o-p"><span>Physique-chimie</span></label></div>
+<ol class="chapitres l-m"><li>Suites</li><li>Limites de fonctions</li><li>Dérivation et convexité</li><li>Continuité</li><li>Logarithme népérien</li><li>Fonctions sinus et cosinus</li><li>Primitives, équations différentielles</li><li>Calcul intégral</li><li>Combinatoire et dénombrement</li><li>Droites et plans de l'espace</li><li>Produit scalaire et orthogonalité</li><li>Équations de droites et de plans</li><li>Loi binomiale</li><li>Sommes de variables aléatoires</li><li>Loi des grands nombres</li><li>Algorithmique en Python</li><li>Probabilités conditionnelles</li><li>Logique et raisonnements</li></ol>
+<ol class="chapitres l-p"><li>Transformations acide-base</li><li>Analyse physique d'un système</li><li>Titrages</li><li>Cinétique chimique</li><li>Transformations nucléaires</li><li>Équilibre chimique et sens d'évolution</li><li>Piles et électrolyse</li><li>Force des acides et des bases</li><li>Synthèse organique</li><li>Décrire un mouvement</li><li>Deuxième loi de Newton</li><li>Mouvement dans un champ uniforme</li><li>Satellites et planètes</li><li>Écoulement d'un fluide</li><li>Gaz parfait et premier principe</li><li>Transferts thermiques</li><li>Ondes</li><li>Lunette astronomique</li><li>Lumière et photons</li><li>Condensateur et circuit RC</li><li>Mesure et incertitudes</li></ol>
+</div>
+</details>
+</div>
 </div>
 </section>
 
@@ -442,7 +471,7 @@
 <details><summary>Combien coûte un stage ?</summary><p>290 €, au collège comme au lycée, supports compris. Le paiement se fait en une fois, par carte bancaire, au moment de l'inscription.</p></details>
 <details><summary>Combien d'élèves y a-t-il par groupe ?</summary><p>7 élèves maximum par groupe.</p></details>
 <details><summary>Collégiens et lycéens sont-ils ensemble ?</summary><p>Oui, les groupes réunissent des collégiens et des lycéens. Avec 7 élèves maximum, chacun travaille sur des exercices adaptés à sa classe et à son point de départ.</p></details>
-<details><summary>Quel est le programme du stage ?</summary><p>Le programme complet de la classe, en maths et en physique-chimie : 3e, seconde, première et terminale (spécialités). La liste des chapitres est sur les pages Collège et Lycée. En 15 heures, on travaille en priorité ceux qui bloquent chez votre enfant : indiquez-les dans le formulaire.</p></details>
+<details><summary>Quel est le programme du stage ?</summary><p>Le programme complet de la classe, en maths et en physique-chimie : 3e, seconde, première et terminale (spécialités). On travaille en priorité les chapitres qui bloquent chez votre enfant : indiquez-les dans le formulaire.</p></details>
 <details><summary>Mon enfant a de grosses lacunes : c'est adapté ?</summary><p>Oui. Le test de positionnement du premier jour permet de savoir d'où il part, et les exercices sont proposés en 3 niveaux : chacun progresse depuis son point de départ.</p></details>
 <details><summary>Et s'il a déjà un bon niveau ?</summary><p>Il avance sur des exercices d'approfondissement et des sujets d'examen exigeants, pour consolider ses acquis et viser plus haut.</p></details>
 <details><summary>Comment réserver une place ?</summary><p>Touchez « Réserver », remplissez le formulaire, puis réglez le stage en ligne par carte bancaire. La place est réservée dès le paiement.</p></details>

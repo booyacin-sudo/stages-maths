@@ -34,6 +34,14 @@ var STAGES = {
     }
     ouvrirClasse();
     window.addEventListener('hashchange', ouvrirClasse);
+    /* Une seule classe ouverte à la fois : son titre reste visible à l'écran */
+    document.querySelectorAll('details.prog').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        document.querySelectorAll('details.prog[open]').forEach(function (a) { if (a !== d) a.open = false; });
+        if (d.getBoundingClientRect().top < 0) d.scrollIntoView();
+      });
+    });
     /* Le menu du téléphone se referme après un choix */
     var menu = document.querySelector('.menu');
     if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('nav a')) menu.open = false; });
