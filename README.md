@@ -21,6 +21,7 @@ Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 - `js/stages.js` : état des groupes, prix envoyé et liens de paiement
 - `js/mesure.js` : compteur de visites GoatCounter (sans cookie) et pixel Meta, chargé seulement après accord dans le bandeau cookies
 - `css/site.css` : styles de toutes les pages
+- `images/stage-*.jpg|webp` : vraies photos d'un stage. Règle de Yacin : aucun visage visible. `stage-salle` est la seule photo large : les visages y sont masqués par le logo rond et l'enseigne du local est hors cadre. Les trois autres sont des recadrages sans visage.
 - `images/partage-stages-2027.png` : image affichée quand on partage un lien
 - `google37cadc1bf99c4c43.html` : validation Google Search Console, ne pas supprimer
 - `CNAME`, `sitemap.xml`, `robots.txt`, `fonts/`

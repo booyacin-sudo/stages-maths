@@ -98,7 +98,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .etapes li::before{content:counter(e);position:absolute;left:0;top:2px;width:40px;height:40px;border:2px solid #141414;border-radius:50%;background:#FFF;color:#141414;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:18px}
 .etapes li:last-child::before{background:#E8481E}
 .etapes strong{display:block;color:#141414}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.galerie{display:grid;gap:8px;margin-top:24px}
+.grande{display:block}
+.grande img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:2px solid #141414;border-radius:12px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid #141414;border-radius:12px}
 .legende{margin-top:10px}
 .carte{border:2px solid #141414;border-radius:20px;background:#FFF;padding:18px;display:flex;flex-direction:column;gap:8px}
@@ -168,7 +171,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .deux{grid-template-columns:1fr 1fr;gap:24px}
 .etapes{grid-template-columns:1fr 1fr;gap:24px 40px}
 .chapitres{columns:2;column-gap:32px}
-.photos{gap:20px}
+.galerie{grid-template-columns:3fr 1fr;gap:16px;max-width:980px}
+.grande{position:relative}
+.grande img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:0 50%;border-radius:16px}
+.photos{grid-template-columns:1fr;gap:16px}
 .photos img{aspect-ratio:4/3;border-radius:16px}
 .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}
 .dates li{border-bottom:0}
