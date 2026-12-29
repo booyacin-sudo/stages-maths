@@ -1,8 +1,8 @@
 /* LES GROUPES — le seul fichier à modifier pour l'état des groupes et les liens de paiement.
    statut  : texte affiché en étiquette orange, par exemple 'Groupe confirmé' ('' = rien).
    complet : true quand le groupe est plein : le bouton « Réserver » devient « Complet » et le choix est bloqué dans le formulaire.
-   lien    : lien de paiement SumUp au prix du stage. '' = pas encore de lien : le formulaire enregistre la demande
-             et annonce que le lien de paiement arrive par e-mail (cas des deux stages de juin à 330 €, à créer dans SumUp).
+   lien    : lien de paiement SumUp au prix du stage : « Stage Math » 290 € (QU5VXKNP) ou « Stage Math juin » 330 € (QBHDJIAZ).
+             '' = pas de lien : le formulaire enregistre la demande et annonce que le lien de paiement arrive par e-mail.
    classe  : classe cochée d'office dans le formulaire (stages réservés à une classe).
    Le prix, les dates et les horaires sont aussi écrits en clair dans les pages (voir README). */
 var STAGES = {
@@ -23,12 +23,12 @@ var STAGES = {
     prix: 290, lien: 'https://pay.sumup.com/r/s/QU5VXKNP', statut: '', complet: false
   },
   'premiere-juin-2027': {
-    nom: 'Stage Première (épreuve de maths) · 3 week-ends du 5 au 20 juin 2027 · 9h30–12h30',
-    prix: 330, lien: '', classe: '1re', statut: '', complet: false
+    nom: 'Stage Première · 3 week-ends du 5 au 20 juin 2027 · 9h30–12h30',
+    prix: 330, lien: 'https://pay.sumup.com/r/s/QBHDJIAZ', classe: '1re', statut: '', complet: false
   },
   'brevet-juin-2027': {
     nom: 'Stage Brevet (3e) · 3 week-ends du 12 au 27 juin 2027 · 13h30–16h30',
-    prix: 330, lien: '', classe: '3e', statut: '', complet: false
+    prix: 330, lien: 'https://pay.sumup.com/r/s/QBHDJIAZ', classe: '3e', statut: '', complet: false
   }
 };
 (function () {

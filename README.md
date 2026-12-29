@@ -14,7 +14,7 @@ Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages
 | Brevet (juin) | sam.-dim. 12-13, 19-20, 26-27 juin 2027 | 13h30–16h30 (6 séances, 18 h) | 7 max, élèves de 3e | 330 € |
 
 Les trois stages de mai et juin sont dans la section « En mai et en juin, avant les examens » de l'accueil (`#stage-ascension`, `#stage-premiere`, `#stage-brevet`).
-**Stages de juin à 330 €** : pas encore de lien SumUp à ce prix. Dans `js/stages.js`, leur `lien` est vide : le formulaire enregistre la demande et annonce que le lien de paiement arrive par e-mail. Dès que le lien à 330 € existe, le coller dans `lien` pour les deux stages : le formulaire redirige alors vers le paiement, comme pour les autres.
+**Stages de juin à 330 €** : ils ont leur propre lien SumUp, « Stage Math juin » (`https://pay.sumup.com/r/s/QBHDJIAZ`, créé le 29 décembre 2026), commun aux deux stages. Un stage dont le `lien` est vide dans `js/stages.js` n'envoie pas vers le paiement : le formulaire enregistre la demande et annonce que le lien arrive par e-mail.
 
 Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 
