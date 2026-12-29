@@ -231,10 +231,10 @@
 (function () {
   var CLE = 'sm-python';
   var ENVOI = 'https://formsubmit.co/ajax/stages.maths.lyon@gmail.com';
-  /* Copie de secours : le Google Form caché du site (celui des inscriptions), relié à la Google Sheet
-     « Inscriptions stages - liste ». La colonne « Groupe » dit qu'il s'agit de Python, pas d'une inscription. */
-  var GOOGLE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSep0qEcr_LdkozvnhPNc5qZhskLgijOhR9XgXmaXOZd1uI-OQ/formResponse';
-  var GOOGLE_CHAMPS = { email: 'entry.1442879995', groupe: 'entry.2080101291', classe: 'entry.170384264', source: 'entry.1892484310' };
+  /* Liste des adresses : Google Form caché « Adresses Python (site stages-maths.fr) » du compte
+     stages.maths.lyon, relié à la Google Sheet « Adresses Python - liste ». C'est la liste qui fait foi. */
+  var GOOGLE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfq9nhD9_YMut9mz2kO6atSkbw8VFdiBmdiy8EASbTDC6a9YQ/formResponse';
+  var GOOGLE_CHAMPS = { email: 'entry.148287435', profil: 'entry.1054357111', source: 'entry.1240009114' };
   var form = document.getElementById('form-python');
   var liens = document.getElementById('liens');
   var bouton = document.getElementById('btn-acces');
@@ -284,7 +284,7 @@
       try { localStorage.setItem(CLE, '1'); } catch (x) {}
       ouvrir(true);
     };
-    /* Deux envois en parallèle : le Google Form (liste dans Google Sheets) et FormSubmit (e-mail).
+    /* Deux envois en parallèle : le Google Form (la liste, dans Google Sheets) et FormSubmit (e-mail d'alerte).
        Ils continuent en arrière-plan (keepalive), même si la page est quittée : FormSubmit met
        parfois plus d'une minute à répondre. L'élève n'attend jamais plus de 2,5 s, et une panne
        d'envoi ne le bloque pas. */
@@ -300,8 +300,7 @@
     try {
       var g = new FormData();
       g.append(GOOGLE_CHAMPS.email, mail.value.trim());
-      g.append(GOOGLE_CHAMPS.groupe, 'PYTHON · cours et éditeur (pas une inscription)');
-      g.append(GOOGLE_CHAMPS.classe, classe.value);
+      g.append(GOOGLE_CHAMPS.profil, classe.value);
       g.append(GOOGLE_CHAMPS.source, 'Page Python du site');
       fetch(GOOGLE_FORM, { method: 'POST', mode: 'no-cors', body: g, keepalive: true }).then(fin, function () { compter('python-google-echec', 'Python : copie Google en échec'); });
     } catch (x) {}
