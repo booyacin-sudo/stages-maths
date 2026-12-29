@@ -16,7 +16,7 @@ Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 
 - `index.html` : accueil (stage d'hiver en premier écran, puis stage de printemps, programme, examens, questions, tarif, lieu)
 - `stage-printemps-bron/` : page du stage de printemps. `stage-paques-bron/` ne contient plus qu'une redirection vers elle (ancienne adresse déjà indexée et partagée) : ne pas la supprimer.
-- `stage-maths-college-bron/`, `stage-maths-lycee-bron/` : programme par niveau
+- `stage-maths-college-bron/`, `stage-maths-lycee-bron/` : programme complet par classe (3e ; 2nde, 1re, terminale), tiré des fascicules de cours et, pour la physique-chimie de terminale, du programme officiel 2019. Lien direct vers une classe : `/stage-maths-lycee-bron/#seconde`, `#premiere`, `#terminale`. Ne jamais afficher de programme partiel. Si un chapitre est ajouté ou retiré, corriger aussi le nombre de chapitres (titres, accueil)
 - `inscription/` : formulaire, puis redirection vers le paiement SumUp
 - `js/stages.js` : état des groupes, prix envoyé et liens de paiement
 - `js/mesure.js` : compteur de visites GoatCounter (sans cookie) et pixel Meta, chargé seulement après accord dans le bandeau cookies

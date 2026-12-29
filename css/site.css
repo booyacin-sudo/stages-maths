@@ -110,6 +110,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .dark a:focus-visible{outline-color:#FFF}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
+/* programmes */
+.sec h3 .nb-ch{font-family:Poppins,system-ui,sans-serif;font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;color:#5A554C;margin-left:6px}
+.chapitres{list-style:none;counter-reset:c;margin:10px 0 26px;padding:0;border-top:2px solid #141414}
+.chapitres li{counter-increment:c;position:relative;padding:9px 0 9px 38px;border-bottom:1.5px dashed #B8B0A3;line-height:1.35;break-inside:avoid}
+.chapitres li::before{content:counter(c);position:absolute;left:0;top:9px;font-weight:700;color:#C43A12}
+.chapitres strong{display:block}
+.chapitres span{display:block;font-size:16px;color:#3A3631}
+.prog{border:2px solid #141414;border-radius:18px;background:#F6F2EA;margin-bottom:12px}
+.prog summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;min-height:72px;font-size:16px;line-height:1.35}
+.prog summary::-webkit-details-marker{display:none}
+.prog summary strong{display:block;font-size:26px;line-height:1.2}
+.prog summary::after{content:"+";font-weight:500;font-size:34px;line-height:1;flex-shrink:0;transition:transform .2s ease}
+.prog[open] summary::after{transform:rotate(45deg)}
+.prog > div{padding:8px 18px 18px}
+.classes{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid #141414}
+.classes a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;min-height:72px;border-bottom:1.5px dashed #B8B0A3;text-decoration:none;font-size:16px;line-height:1.4;color:#3A3631}
+.classes strong{display:block;font-size:24px;line-height:1.2;color:#141414}
+.classes a > span:last-child{font-size:24px;font-weight:700;color:#C43A12}
+
 /* questions */
 .faq{margin-top:20px;display:grid;gap:10px}
 .faq details{background:#FFF;border:2px solid #141414;border-radius:16px}
@@ -140,6 +159,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 @media (min-width:700px){
 .deux{grid-template-columns:1fr 1fr;gap:24px}
 .points.trois{grid-template-columns:repeat(3,1fr);gap:24px}
+.chapitres{columns:2;column-gap:40px}
+.classes{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .photos{gap:20px}
 .photos img{aspect-ratio:4/3;border-radius:16px}
 .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}

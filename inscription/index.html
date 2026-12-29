@@ -12,7 +12,7 @@
 <link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261229">
+<link rel="stylesheet" href="/css/site.css?v=20261229b">
 <style>
 .form{background:#FFF;border:2px solid #141414;border-radius:20px;padding:18px;display:grid;gap:20px;max-width:640px}
 .form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
@@ -44,8 +44,8 @@
 .panne p{margin:0}
 @media (min-width:700px){.form{padding:32px}}
 </style>
-<script src="/js/stages.js?v=20261229" defer></script>
-<script src="/js/mesure.js?v=20261229" defer></script>
+<script src="/js/stages.js?v=20261229b" defer></script>
+<script src="/js/mesure.js?v=20261229b" defer></script>
 </head>
 <body>
 <header class="top">
@@ -100,7 +100,7 @@
 <div class="champ"><label for="f-parent">Nom du parent</label><input id="f-parent" name="parent" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required aria-describedby="e-parent"><p class="err" id="e-parent" hidden>Indiquez votre nom.</p></div>
 <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required aria-describedby="e-tel"><p class="err" id="e-tel" hidden>Vérifiez le numéro : il doit contenir 10 chiffres, par exemple 06 12 34 56 78.</p></div>
 <div class="champ"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="done" required aria-describedby="e-mail"><p class="err" id="e-mail" hidden>Vérifiez l'adresse e-mail, par exemple nom@exemple.fr.</p></div>
-<details class="plus"><summary>Ajouter une précision (facultatif)</summary>
+<details class="plus"><summary>Préciser les chapitres qui bloquent (facultatif)</summary>
 <div>
 <div class="champ"><label for="f-diff">Ce qui bloque en ce moment</label><textarea id="f-diff" name="difficultes" rows="3" placeholder="Ex. : les fonctions, les équations…"></textarea></div>
 <div class="champ"><label for="f-etab">Établissement</label><input id="f-etab" name="etablissement" type="text" autocomplete="off"></div>

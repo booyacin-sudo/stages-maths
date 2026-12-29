@@ -27,6 +27,13 @@ var STAGES = {
       var s = STAGES[el.getAttribute('data-groupe')];
       if (s && s.complet) { el.textContent = 'Complet'; el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.style.opacity = '.6'; }
     });
+    /* Lien direct vers une classe (page lycée) : la liste des chapitres s'ouvre */
+    function ouvrirClasse() {
+      var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (d && d.matches('details.prog')) { d.open = true; d.scrollIntoView(); }
+    }
+    ouvrirClasse();
+    window.addEventListener('hashchange', ouvrirClasse);
     /* Le menu du téléphone se referme après un choix */
     var menu = document.querySelector('.menu');
     if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('nav a')) menu.open = false; });
