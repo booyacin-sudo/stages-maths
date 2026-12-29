@@ -218,3 +218,17 @@ section,[id]{scroll-margin-top:88px}
 .menu{display:none}
 }
 @media (min-width:861px) and (max-width:1059px){.top .btn-sm{margin-left:auto}}
+/* téléphone et tablette : en-tête fin, qui reste collé en haut pendant le défilement (demande de Yacin, 29 déc. 2026).
+   Le bouton Menu paraît plus petit, mais sa zone d'appui garde 50 px de haut. */
+@media (max-width:1059px){
+.top{position:sticky;top:0}
+section,[id]{scroll-margin-top:68px}
+.top-in{min-height:50px}
+.brand{gap:8px}
+.brand-logo{width:32px;height:32px;border-radius:8px}
+.brand-logo svg{width:19px;height:19px}
+.brand-sub{display:none}
+.menu summary{position:relative;min-height:38px;padding:0 14px}
+.menu summary::before{content:"";position:absolute;inset:-6px -4px}
+}
+
