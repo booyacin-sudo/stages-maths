@@ -138,6 +138,11 @@
 <p class="err" id="e-mail" hidden>Cette adresse ne semble pas complète. Exemple&#160;: prenom@exemple.fr</p>
 </div>
 <div class="champ">
+<label for="f-cp">Code postal</label>
+<input id="f-cp" name="code_postal" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" pattern="[0-9]{5}" required aria-describedby="e-cp">
+<p class="err" id="e-cp" hidden>Indique ton code postal, 5 chiffres. Exemple&#160;: 69500</p>
+</div>
+<div class="champ">
 <label for="f-classe">Tu es…</label>
 <select id="f-classe" name="classe" required aria-describedby="e-classe">
 <option value="">Choisir</option>
@@ -151,7 +156,7 @@
 </div>
 <div class="piege" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn btn-y btn-plein" id="btn-acces" type="submit">Accéder au cours et à l'éditeur</button>
-<p class="petit">Ton adresse sert à t'envoyer, de temps en temps, nos nouvelles fiches gratuites et les dates des stages. Elle n'est jamais donnée à personne et un simple message suffit pour ne plus rien recevoir. Moins de 15&#160;ans&#160;? Demande à un parent de remplir le formulaire. <a href="/mentions-legales/">Mentions légales</a></p>
+<p class="petit">Ton adresse sert à t'envoyer, de temps en temps, nos nouvelles fiches gratuites et les dates des stages&#160;; ton code postal, à savoir si nos stages de Bron sont près de chez toi. Rien n'est donné à personne et un simple message suffit pour ne plus rien recevoir. Moins de 15&#160;ans&#160;? Demande à un parent de remplir le formulaire. <a href="/mentions-legales/">Mentions légales</a></p>
 </form>
 
 <div class="form acces" id="liens" hidden tabindex="-1">
@@ -234,12 +239,13 @@
   /* Liste des adresses : Google Form caché « Adresses Python (site stages-maths.fr) » du compte
      stages.maths.lyon, relié à la Google Sheet « Adresses Python - liste ». C'est la liste qui fait foi. */
   var GOOGLE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfq9nhD9_YMut9mz2kO6atSkbw8VFdiBmdiy8EASbTDC6a9YQ/formResponse';
-  var GOOGLE_CHAMPS = { email: 'entry.148287435', profil: 'entry.1054357111', source: 'entry.1240009114' };
+  var GOOGLE_CHAMPS = { email: 'entry.148287435', profil: 'entry.1054357111', source: 'entry.1240009114', cp: 'entry.1539441869' };
   var form = document.getElementById('form-python');
   var liens = document.getElementById('liens');
   var bouton = document.getElementById('btn-acces');
   var mail = document.getElementById('f-mail');
   var classe = document.getElementById('f-classe');
+  var cp = document.getElementById('f-cp');
 
   function compter(chemin, titre) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: chemin, title: titre, event: true }); } catch (x) {}
@@ -252,8 +258,12 @@
   /* Déjà venu sur cet appareil : les liens sont affichés directement. */
   try { if (localStorage.getItem(CLE)) ouvrir(false); } catch (x) {}
 
+  /* Code postal : on ne garde que les chiffres, 5 au plus (« 69 500 » devient « 69500 »). */
+  cp.addEventListener('input', function () { var v = cp.value.replace(/\D/g, '').slice(0, 5); if (v !== cp.value) cp.value = v; });
+
   var CONTROLES = [
     [mail, 'e-mail', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }],
+    [cp, 'e-cp', function (v) { return /^\d{5}$/.test(v); }],
     [classe, 'e-classe', function (v) { return !!v; }]
   ];
   function verifier(c) {
@@ -292,6 +302,7 @@
     donnees.append('_subject', 'Python : nouvelle adresse (' + classe.value + ')');
     donnees.append('_template', 'table');
     donnees.append('email', mail.value.trim());
+    donnees.append('code_postal', cp.value);
     donnees.append('profil', classe.value);
     donnees.append('demande', 'Cours et éditeur Python (page /python/)');
     donnees.append('accord', 'Accepte de recevoir les fiches gratuites et les dates des stages');
@@ -300,6 +311,7 @@
     try {
       var g = new FormData();
       g.append(GOOGLE_CHAMPS.email, mail.value.trim());
+      g.append(GOOGLE_CHAMPS.cp, cp.value);
       g.append(GOOGLE_CHAMPS.profil, classe.value);
       g.append(GOOGLE_CHAMPS.source, 'Page Python du site');
       fetch(GOOGLE_FORM, { method: 'POST', mode: 'no-cors', body: g, keepalive: true }).then(fin, function () { compter('python-google-echec', 'Python : copie Google en échec'); });
