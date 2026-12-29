@@ -158,7 +158,7 @@
 <h2 class="d">C'est à toi</h2>
 <p>Garde cette page&#160;: les deux liens restent ouverts sur cet appareil.</p>
 <a class="btn btn-y btn-plein" id="lien-cours" href="/python/python-au-lycee-cours.pdf" target="_blank" rel="noopener">Ouvrir le cours <small>(PDF, 69&#160;pages)</small></a>
-<a class="btn btn-o btn-plein" id="lien-editeur" href="/editeur-python/">Ouvrir l'éditeur Python</a>
+<a class="btn btn-o btn-plein" id="lien-editeur" href="/editeur-python/" target="_blank" rel="noopener">Ouvrir l'éditeur Python</a>
 </div>
 </div>
 </div>
@@ -273,30 +273,32 @@
 
     bouton.disabled = true;
     bouton.textContent = 'Un instant…';
-    var fin = function (envoye) {
+    var fini = false;
+    var fin = function () {
+      if (fini) return;
+      fini = true;
       try { localStorage.setItem(CLE, '1'); } catch (x) {}
-      compter(envoye ? 'python-adresse-envoyee' : 'python-acces-sans-envoi', envoye ? 'Python : adresse envoyée' : 'Python : accès sans envoi');
-      try { if (envoye && window.fbq) window.fbq('trackCustom', 'AccesPython'); } catch (x) {}
       ouvrir(true);
     };
-    var arret = window.AbortController ? new AbortController() : null;
-    var minuteur = setTimeout(function () { if (arret) arret.abort(); }, 10000);
-    fetch(ENVOI, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      signal: arret ? arret.signal : undefined,
-      body: JSON.stringify({
-        _subject: 'Python : nouvelle adresse (' + classe.value + ')',
-        _template: 'table',
-        _captcha: 'false',
-        email: mail.value.trim(),
-        profil: classe.value,
-        demande: 'Cours et éditeur Python (page /python/)',
-        accord: 'Accepte de recevoir les fiches gratuites et les dates des stages'
-      })
-    }).then(function (r) { return r.ok; }, function () { return false; })
-      .then(function (ok) { clearTimeout(minuteur); fin(ok); });
-    /* Une panne d'envoi ne bloque jamais l'élève : les liens s'ouvrent quand même. */
+    /* L'envoi continue en arrière-plan (keepalive), même si la page est quittée : le service
+       d'envoi met parfois plus d'une minute à répondre. L'élève n'attend jamais plus de 2,5 s,
+       et une panne d'envoi ne le bloque pas. */
+    var donnees = new FormData();
+    donnees.append('_subject', 'Python : nouvelle adresse (' + classe.value + ')');
+    donnees.append('_template', 'table');
+    donnees.append('email', mail.value.trim());
+    donnees.append('profil', classe.value);
+    donnees.append('demande', 'Cours et éditeur Python (page /python/)');
+    donnees.append('accord', 'Accepte de recevoir les fiches gratuites et les dates des stages');
+    compter('python-adresse-envoyee', 'Python : adresse envoyée');
+    try { if (window.fbq) window.fbq('trackCustom', 'AccesPython'); } catch (x) {}
+    var envoi;
+    try { envoi = fetch(ENVOI, { method: 'POST', body: donnees, headers: { 'Accept': 'application/json' }, keepalive: true }); }
+    catch (x) { envoi = Promise.reject(x); }
+    envoi.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); fin(); })
+      .catch(function () { compter('python-envoi-echec', 'Python : envoi en échec'); fin(); });
+    setTimeout(fin, 2500);
   });
 
   document.getElementById('lien-cours').addEventListener('click', function () { compter('python-cours-ouvert', 'Python : cours ouvert'); });
