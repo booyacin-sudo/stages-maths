@@ -12,7 +12,7 @@
 <link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261229k">
+<link rel="stylesheet" href="/css/site.css?v=20261229l">
 <style>
 .form{background:#FFF;border:2px solid #141414;border-radius:20px;padding:18px;display:grid;gap:20px;max-width:640px}
 .form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
@@ -44,8 +44,8 @@
 .panne p{margin:0}
 @media (min-width:700px){.form{padding:32px}}
 </style>
-<script src="/js/stages.js?v=20261229k" defer></script>
-<script src="/js/mesure.js?v=20261229k" defer></script>
+<script src="/js/stages.js?v=20261229l" defer></script>
+<script src="/js/mesure.js?v=20261229l" defer></script>
 </head>
 <body>
 <header class="top">
@@ -172,6 +172,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* Groupe complet : choix bloqué. Lien « Réserver » d'une carte : choix déjà coché. */
   var voulu = new URLSearchParams(location.search).get('groupe');
+  /* Bouton « Réserver pour avril » de l'accueil : seuls les deux groupes du printemps sont proposés */
+  var saison = new URLSearchParams(location.search).get('stage');
+  if (saison === 'printemps') {
+    var garde = [].filter.call(radios, function (r) { return r.value.indexOf(saison) === 0; });
+    if (garde.length > 1) {
+      radios.forEach(function (r) { if (garde.indexOf(r) < 0) { r.disabled = true; r.parentNode.hidden = true; } });
+      form.querySelector('#f-stage legend').textContent = 'Quel groupe ?';
+      document.getElementById('e-stage').textContent = 'Choisissez un groupe.';
+    }
+  }
   radios.forEach(function (r) {
     if (STAGES[r.value].complet) {
       r.disabled = true;

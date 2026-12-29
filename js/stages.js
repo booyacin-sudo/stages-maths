@@ -27,6 +27,11 @@ var STAGES = {
       var s = STAGES[el.getAttribute('data-groupe')];
       if (s && s.complet) { el.textContent = 'Complet'; el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.style.opacity = '.6'; }
     });
+    /* Bouton commun à plusieurs groupes (printemps sur l'accueil) : « Complet » seulement si tous le sont */
+    document.querySelectorAll('a[data-groupes]').forEach(function (el) {
+      var tous = el.getAttribute('data-groupes').split(' ').every(function (g) { return STAGES[g] && STAGES[g].complet; });
+      if (tous) { el.textContent = 'Complet'; el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.style.opacity = '.6'; }
+    });
     /* Lien direct vers une classe (page lycée) : la liste des chapitres s'ouvre */
     function ouvrirClasse() {
       var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

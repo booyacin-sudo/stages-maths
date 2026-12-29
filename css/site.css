@@ -99,9 +99,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli summary > *{grid-column:1}
 .pli .stage-nom{margin:0;font-weight:700;color:#C43A12}
 .pli h2{margin:0;font-size:27px;line-height:1.12}
-.pli .prix{margin:0;font-weight:700}
-.pli .grp{margin:0;color:#3A3631}
-.pli .plus{grid-column:2;grid-row:1 / span 4;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;font-weight:600;color:#3A3631}
+.pli .prix,.pli .grp{white-space:nowrap}
+@media (max-width:359px){.pli{padding:14px 12px}.pli .prix,.pli .grp{font-size:16px}}
+@media (min-width:700px){.pli h2 br{display:none}}
+@media (min-width:861px) and (max-width:1099px){.pli h2 br{display:inline}}
+.pli .prix{margin:0;font-weight:700;grid-column:1 / -1}
+.pli .grp{margin:0;color:#3A3631;grid-column:1 / -1}
+.pli .plus{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;font-weight:600;color:#3A3631}
 .pli .plus i{width:44px;height:44px;border:2px solid #141414;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .pli .plus i::before{content:"";width:11px;height:11px;border:solid #141414;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease}
 .pli details[open] .plus i{background:#141414}
@@ -109,7 +113,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli .infos{margin-top:12px}
 .pli details .petit{margin-top:10px}
 .pli .statut{margin-bottom:-4px}
-.pli .creneaux li:first-child{border-top:0;padding-top:0}
+.pli .infos .statut{display:inline-block;margin-left:6px;font-size:16px}
 .deux{display:grid;gap:20px}
 
 /* sections */
