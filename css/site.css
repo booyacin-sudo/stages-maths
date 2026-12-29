@@ -91,6 +91,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .creneaux strong{display:block;font-size:18px}
 .creneaux .btn{padding:0 20px}
 .petit{margin:0;font-size:16px;color:#3A3631}
+/* accueil : une carte repliable par stage. Nom, dates, prix, horaires, taille du groupe et Réserver restent visibles ; « Détails » déplie le reste. */
+.plis{display:grid;gap:14px;min-width:0}
+.pli{border:2px solid #141414;border-radius:20px;background:#FFF;padding:16px 18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pli summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;border-radius:12px}
+.pli summary::-webkit-details-marker{display:none}
+.pli summary > *{grid-column:1}
+.pli .stage-nom{margin:0;font-weight:700;color:#C43A12}
+.pli h2{margin:0;font-size:27px;line-height:1.12}
+.pli .prix{margin:0;font-weight:700}
+.pli .grp{margin:0;color:#3A3631}
+.pli .plus{grid-column:2;grid-row:1 / span 4;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;font-weight:600;color:#3A3631}
+.pli .plus i{width:44px;height:44px;border:2px solid #141414;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pli .plus i::before{content:"";width:11px;height:11px;border:solid #141414;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease}
+.pli details[open] .plus i{background:#141414}
+.pli details[open] .plus i::before{border-color:#FFF;transform:translateY(3px) rotate(225deg)}
+.pli .infos{margin-top:12px}
+.pli details .petit{margin-top:10px}
+.pli .statut{margin-bottom:-4px}
+.pli .creneaux li:first-child{border-top:0;padding-top:0}
 .deux{display:grid;gap:20px}
 
 /* sections */

@@ -31,6 +31,7 @@ var STAGES = {
     function ouvrirClasse() {
       var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
       if (d && d.matches('details.prog')) { d.open = true; d.scrollIntoView(); }
+      if (d && d.matches('.pli')) { var c = d.querySelector('details'); if (c) c.open = true; }
     }
     ouvrirClasse();
     window.addEventListener('hashchange', ouvrirClasse);
