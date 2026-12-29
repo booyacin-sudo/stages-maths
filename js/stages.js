@@ -85,6 +85,15 @@ var STAGES = {
         if (d.getBoundingClientRect().top < 0) d.scrollIntoView();
       });
     });
+    /* Programmes : cases « spécialités et options » de la terminale. Les maths expertes s'ajoutent à la spécialité maths,
+       les maths complémentaires la remplacent. L'affichage des listes suit les cases (règles :has de site.css). */
+    document.querySelectorAll('details.prog').forEach(function (p) {
+      var spe = p.querySelector('.k-spe'), exp = p.querySelector('.k-exp'), comp = p.querySelector('.k-comp');
+      if (!spe || !exp || !comp) return;
+      spe.addEventListener('change', function () { if (spe.checked) comp.checked = false; else exp.checked = false; });
+      exp.addEventListener('change', function () { if (exp.checked) { spe.checked = true; comp.checked = false; } });
+      comp.addEventListener('change', function () { if (comp.checked) { spe.checked = false; exp.checked = false; } });
+    });
     /* Le menu du téléphone se referme après un choix */
     var menu = document.querySelector('.menu');
     if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('nav a')) menu.open = false; });

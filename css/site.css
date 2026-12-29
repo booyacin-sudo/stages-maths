@@ -185,6 +185,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .chapitres li:last-child{border-bottom:0}
 .chapitres li::before{content:counter(c);flex:0 0 24px;font-weight:700;color:#C43A12}
 .prog:has(.o-m:checked) .l-p,.prog:has(.o-p:checked) .l-m{display:none}
+/* programmes de première et de terminale : cases à cocher (spécialités, options). Le programme affiché suit ce qui est coché */
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.choix-t{flex:0 0 100%;margin:0;font-size:16px;font-weight:700;line-height:1.3;color:#141414}
+.coche{position:relative;flex:1 1 auto;cursor:pointer}
+.coche input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.coche span{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 6px 10px;border:2px solid #141414;border-radius:12px;background:#FFF;font-size:16px;font-weight:700;line-height:1.25}
+.coche span::before{content:"";flex:0 0 24px;height:24px;border:2px solid #141414;border-radius:6px;background:#FFF}
+.coche input:checked + span{border-color:#C43A12;box-shadow:inset 0 0 0 1px #C43A12}
+.coche input:checked + span::before{border-color:#C43A12;background:#C43A12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23FFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.coche input:focus-visible + span{outline:3px solid #C43A12;outline-offset:2px}
+.liste-t{margin:16px 0 0;font-size:16px;font-weight:700;line-height:1.3;color:#C43A12}
+.sans-prog{margin:14px 0 0;padding:12px 14px;border:2px dashed #CFC7B9;border-radius:12px;background:#FFF;color:#3A3631;line-height:1.4}
+.prog:has(.k-spe:not(:checked)) .v-spe,.prog:has(.k-spe:checked) .v-sans,.prog:has(.k-exp:not(:checked)) .v-exp,.prog:has(.k-exp:not(:checked)) .v-duo,.prog:has(.k-comp:not(:checked)) .v-comp,.prog:has(.k-spe:checked) .v-rien,.prog:has(.k-comp:checked) .v-rien,.prog:has(.k-spc:not(:checked)) .v-spc,.prog:has(.k-spc:checked) .v-nopc{display:none}
 
 /* questions */
 .faq{margin-top:20px;display:grid;gap:10px}
