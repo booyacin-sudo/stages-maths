@@ -69,10 +69,10 @@
     var basMobile = barreMobile ? Math.round(barreMobile.getBoundingClientRect().height) + 10 : 10;
     bandeau.style.cssText = 'position:fixed;left:10px;right:10px;bottom:' + basMobile + 'px;z-index:100;max-width:640px;margin:0 auto;' +
       'padding:10px 12px;background:#FFFFFF;color:#141414;border:2px solid #141414;border-radius:14px;' +
-      'box-shadow:0 6px 20px rgba(20,20,20,.2);font-family:Poppins,system-ui,sans-serif;font-size:13px;line-height:1.35;' +
+      'box-shadow:0 6px 20px rgba(20,20,20,.2);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.35;' +
       'display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px';
-    var styleBtn = 'min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #141414;' +
-      'font:700 14px Poppins,system-ui,sans-serif;cursor:pointer;';
+    var styleBtn = 'min-height:48px;padding:0 16px;border-radius:999px;border:2px solid #141414;' +
+      'font:700 16px Poppins,system-ui,sans-serif;cursor:pointer;';
     bandeau.innerHTML =
       '<p style="margin:0;flex:1 1 200px">Cookie publicitaire Meta pour mesurer nos pubs ? ' +
       '<a href="/mentions-legales/#cookies" style="color:#141414">En savoir plus</a></p>' +

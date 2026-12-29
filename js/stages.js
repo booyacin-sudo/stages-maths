@@ -1,0 +1,36 @@
+/* LES GROUPES — le seul fichier à modifier pour l'état des groupes et les liens de paiement.
+   statut  : texte affiché en étiquette orange, par exemple 'Groupe confirmé' ('' = rien).
+   complet : true quand le groupe est plein : le bouton « Réserver » devient « Complet » et le choix est bloqué dans le formulaire.
+   lien    : lien de paiement SumUp de 290 €.
+   Le prix, les dates et les horaires sont aussi écrits en clair dans les pages (voir README). */
+var STAGES = {
+  'hiver-2027': {
+    nom: 'Stage d\'hiver · 17–21 février 2027 · 9h–12h',
+    prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY', statut: '', complet: false
+  },
+  'printemps-2027-matin': {
+    nom: 'Stage de printemps · 10–14 avril 2027 · groupe 1 · 9h30–12h30',
+    prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY', statut: '', complet: false
+  },
+  'printemps-2027-apres-midi': {
+    nom: 'Stage de printemps · 10–14 avril 2027 · groupe 2 · 13h30–16h30',
+    prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY', statut: '', complet: false
+  }
+};
+(function () {
+  function appliquer() {
+    document.querySelectorAll('[data-statut]').forEach(function (el) {
+      var s = STAGES[el.getAttribute('data-statut')];
+      if (s && s.statut) { el.textContent = s.statut; el.hidden = false; }
+    });
+    document.querySelectorAll('a[data-groupe]').forEach(function (el) {
+      var s = STAGES[el.getAttribute('data-groupe')];
+      if (s && s.complet) { el.textContent = 'Complet'; el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.style.opacity = '.6'; }
+    });
+    /* Le menu du téléphone se referme après un choix */
+    var menu = document.querySelector('.menu');
+    if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('nav a')) menu.open = false; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', appliquer);
+  else appliquer();
+})();
