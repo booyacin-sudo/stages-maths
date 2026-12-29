@@ -75,6 +75,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .lead{margin:0;font-size:17px;color:#3A3631;max-width:640px}
 .hero-txt{display:contents}
 .hero-txt .lead{order:3}
+.lead strong{color:#141414;font-weight:700}
 
 /* carte d'un stage */
 .stage{border:2px solid #141414;border-radius:20px;background:#FFF;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
