@@ -117,6 +117,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli .infos{margin-top:12px}
 .sec.suite{padding-top:0;padding-bottom:0}
 .sec.suite .plis{margin-top:16px}
+.sec.suite > .plis:first-child{margin-top:0}
 @media (min-width:700px) and (max-width:1059px){.plis-3{grid-template-columns:1fr 1fr;align-items:start}}
 @media (min-width:1060px){.plis-3{grid-template-columns:repeat(3,1fr);align-items:start}}
 .pli details .petit{margin-top:10px}
