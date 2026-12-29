@@ -231,6 +231,10 @@
 (function () {
   var CLE = 'sm-python';
   var ENVOI = 'https://formsubmit.co/ajax/stages.maths.lyon@gmail.com';
+  /* Copie de secours : le Google Form caché du site (celui des inscriptions), relié à la Google Sheet
+     « Inscriptions stages - liste ». La colonne « Groupe » dit qu'il s'agit de Python, pas d'une inscription. */
+  var GOOGLE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSep0qEcr_LdkozvnhPNc5qZhskLgijOhR9XgXmaXOZd1uI-OQ/formResponse';
+  var GOOGLE_CHAMPS = { email: 'entry.1442879995', groupe: 'entry.2080101291', classe: 'entry.170384264', source: 'entry.1892484310' };
   var form = document.getElementById('form-python');
   var liens = document.getElementById('liens');
   var bouton = document.getElementById('btn-acces');
@@ -280,9 +284,10 @@
       try { localStorage.setItem(CLE, '1'); } catch (x) {}
       ouvrir(true);
     };
-    /* L'envoi continue en arrière-plan (keepalive), même si la page est quittée : le service
-       d'envoi met parfois plus d'une minute à répondre. L'élève n'attend jamais plus de 2,5 s,
-       et une panne d'envoi ne le bloque pas. */
+    /* Deux envois en parallèle : le Google Form (liste dans Google Sheets) et FormSubmit (e-mail).
+       Ils continuent en arrière-plan (keepalive), même si la page est quittée : FormSubmit met
+       parfois plus d'une minute à répondre. L'élève n'attend jamais plus de 2,5 s, et une panne
+       d'envoi ne le bloque pas. */
     var donnees = new FormData();
     donnees.append('_subject', 'Python : nouvelle adresse (' + classe.value + ')');
     donnees.append('_template', 'table');
@@ -292,12 +297,20 @@
     donnees.append('accord', 'Accepte de recevoir les fiches gratuites et les dates des stages');
     compter('python-adresse-envoyee', 'Python : adresse envoyée');
     try { if (window.fbq) window.fbq('trackCustom', 'AccesPython'); } catch (x) {}
+    try {
+      var g = new FormData();
+      g.append(GOOGLE_CHAMPS.email, mail.value.trim());
+      g.append(GOOGLE_CHAMPS.groupe, 'PYTHON · cours et éditeur (pas une inscription)');
+      g.append(GOOGLE_CHAMPS.classe, classe.value);
+      g.append(GOOGLE_CHAMPS.source, 'Page Python du site');
+      fetch(GOOGLE_FORM, { method: 'POST', mode: 'no-cors', body: g, keepalive: true }).then(fin, function () { compter('python-google-echec', 'Python : copie Google en échec'); });
+    } catch (x) {}
     var envoi;
     try { envoi = fetch(ENVOI, { method: 'POST', body: donnees, headers: { 'Accept': 'application/json' }, keepalive: true }); }
     catch (x) { envoi = Promise.reject(x); }
     envoi.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); fin(); })
-      .catch(function () { compter('python-envoi-echec', 'Python : envoi en échec'); fin(); });
+      .catch(function () { compter('python-envoi-echec', 'Python : envoi en échec'); });
     setTimeout(fin, 2500);
   });
 
