@@ -75,6 +75,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .lead{margin:0;font-size:17px;color:#3A3631;max-width:640px}
 .hero-txt{display:contents}
 .hero-txt .lead{order:3}
+.hero.seul .lead{order:0}
+.hero h1.l2{white-space:nowrap}
+@media (max-width:860px){.hero h1.l2{font-size:min(8.8vw,4rem)}.hero.seul{padding-bottom:30px}}
 .lead strong{color:#141414;font-weight:700}
 
 /* carte d'un stage */
@@ -114,6 +117,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli .infos{margin-top:12px}
 .sec.suite{padding-top:0;padding-bottom:0}
 .sec.suite .plis{margin-top:16px}
+@media (min-width:700px) and (max-width:1059px){.plis-3{grid-template-columns:1fr 1fr;align-items:start}}
 @media (min-width:1060px){.plis-3{grid-template-columns:repeat(3,1fr);align-items:start}}
 .pli details .petit{margin-top:10px}
 .pli .statut{margin-bottom:-4px}

@@ -13,14 +13,14 @@ Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages
 | Lycée (juin) | sam.-dim. 5-6, 12-13, 19-20 juin 2027 | 9h30–12h30 (6 séances, 18 h) | 7 max, seconde à terminale | 330 € |
 | Brevet (juin) | sam.-dim. 12-13, 19-20, 26-27 juin 2027 | 13h30–16h30 (6 séances, 18 h) | 7 max, élèves de 3e | 330 € |
 
-Les trois stages de mai et juin sont dans la section « En mai et en juin, avant les examens » de l'accueil (`#stage-ascension`, `#stage-lycee-juin`, `#stage-brevet`).
+Les cinq stages sont dans la section « Les stages 2027 » de l'accueil (`#hiver`, `#printemps`, `#stage-ascension`, `#stage-lycee-juin`, `#stage-brevet`).
 **Stages de juin à 330 €** : ils ont leur propre lien SumUp, « Stage Math juin » (`https://pay.sumup.com/r/s/QBHDJIAZ`, créé le 29 décembre 2026), commun aux deux stages. Un stage dont le `lien` est vide dans `js/stages.js` n'envoie pas vers le paiement : le formulaire enregistre la demande et annonce que le lien arrive par e-mail.
 
 Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 
 ## Les fichiers
 
-- `index.html` : accueil. En haut, une carte repliable par stage (hiver, printemps) : nom, dates, prix, horaires, « 7 élèves maximum » et Réserver toujours visibles, le bouton « Détails » déplie le reste ; les deux cartes sont repliées à l'arrivée (choix de Yacin, 29 déc. 2026) et un lien `/#hiver` ou `/#printemps` ouvre la carte. Les deux cartes ont la même taille et un seul bouton chacune : « Réserver pour avril » mène à `/inscription/?stage=printemps`, où le formulaire ne propose que les deux groupes du printemps (« Quel groupe ? ») ; ce bouton n'affiche « Complet » que si les deux groupes le sont (`data-groupes`). Puis programme, examens, questions, tarif, lieu
+- `index.html` : accueil, en trois blocs (structure choisie par Yacin le 29 déc. 2026) : 1. l'accroche (titre sur deux lignes sur téléphone, classe `l2`, et un texte court) ; 2. « Les stages 2027 » (`#stages`), une carte repliable par stage dans l'ordre des dates (hiver, printemps, Ascension, lycée de juin, brevet) : nom, dates, prix, effectif et Réserver toujours visibles, le bouton « Détails » déplie le reste, un lien `/#hiver`, `/#printemps`, `/#stage-ascension`… ouvre la carte ; 3. « Comment ça se passe » (tests et rapport). Puis les photos, le programme, les dates d'examens, les questions.
 - `stage-printemps-bron/` : page du stage de printemps. `stage-paques-bron/` ne contient plus qu'une redirection vers elle (ancienne adresse déjà indexée et partagée) : ne pas la supprimer.
 - `stage-maths-college-bron/`, `stage-maths-lycee-bron/` : programme par classe. Même composant sur l'accueil : un menu déroulant par classe, deux onglets (maths, physique-chimie), uniquement les titres des chapitres (choix de Yacin), jamais de liste partielle. Titres tirés des fascicules de cours et, pour la physique-chimie de terminale, du programme officiel 2019. Lien direct : `/stage-maths-lycee-bron/#seconde`, `#premiere`, `#terminale`
 - `inscription/` : formulaire, puis redirection vers le paiement SumUp
