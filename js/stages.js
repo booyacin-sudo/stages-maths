@@ -6,15 +6,15 @@
 var STAGES = {
   'hiver-2027': {
     nom: 'Stage d\'hiver · 17–21 février 2027 · 9h–12h',
-    prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY', statut: '', complet: false
+    prix: 290, lien: 'https://pay.sumup.com/r/s/QU5VXKNP', statut: '', complet: false
   },
   'printemps-2027-matin': {
     nom: 'Stage de printemps · 10–14 avril 2027 · groupe 1 · 9h30–12h30',
-    prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY', statut: '', complet: false
+    prix: 290, lien: 'https://pay.sumup.com/r/s/QU5VXKNP', statut: '', complet: false
   },
   'printemps-2027-apres-midi': {
     nom: 'Stage de printemps · 10–14 avril 2027 · groupe 2 · 13h30–16h30',
-    prix: 290, lien: 'https://pay.sumup.com/r/s/QXNKAMEY', statut: '', complet: false
+    prix: 290, lien: 'https://pay.sumup.com/r/s/QU5VXKNP', statut: '', complet: false
   }
 };
 (function () {

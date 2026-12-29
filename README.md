@@ -31,7 +31,7 @@ Tout se règle dans `js/stages.js` :
 
 - `complet: true` : le bouton « Réserver » devient « Complet » et le choix est bloqué dans le formulaire (à faire au 7e inscrit) ;
 - `statut: '3 places restantes'` : étiquette orange dans la carte du stage (uniquement un chiffre vrai) ;
-- `lien` : lien SumUp de 290 €.
+- `lien` : lien SumUp réutilisable « Stage Math » de 290 €, le même pour tous les stages (https://pay.sumup.com/r/s/QU5VXKNP).
 
 Après une modification de `css/site.css`, `js/stages.js` ou `js/mesure.js`, changer le numéro `?v=` dans toutes les pages, sinon les téléphones peuvent garder l'ancienne version quelques minutes.
 
