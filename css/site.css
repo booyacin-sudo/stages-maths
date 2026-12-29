@@ -98,7 +98,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli summary::-webkit-details-marker{display:none}
 .pli summary > *{grid-column:1}
 .pli .stage-nom{margin:0;font-weight:700;color:#C43A12}
-.pli h2{margin:0;font-size:27px;line-height:1.12}
+.pli h2,.plis .pli h3{margin:0;font-size:27px;line-height:1.12}
 .pli .prix,.pli .grp{white-space:nowrap}
 @media (max-width:359px){.pli{padding:14px 12px}.pli .prix,.pli .grp{font-size:16px}}
 @media (min-width:700px){.pli h2 br{display:none}}
@@ -111,6 +111,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli details[open] .plus i{background:#141414}
 .pli details[open] .plus i::before{border-color:#FFF;transform:translateY(3px) rotate(225deg)}
 .pli .infos{margin-top:12px}
+.sec.suite{padding-top:0;padding-bottom:0}
+.sec.suite .plis{margin-top:16px}
+@media (min-width:1060px){.plis-3{grid-template-columns:repeat(3,1fr);align-items:start}}
 .pli details .petit{margin-top:10px}
 .pli .statut{margin-bottom:-4px}
 .pli .infos .statut{display:inline-block;margin-left:6px;font-size:16px}

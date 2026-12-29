@@ -12,7 +12,7 @@
 <link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261229l">
+<link rel="stylesheet" href="/css/site.css?v=20261229m">
 <style>
 .form{background:#FFF;border:2px solid #141414;border-radius:20px;padding:18px;display:grid;gap:20px;max-width:640px}
 .form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
@@ -42,10 +42,12 @@
 #btn-payer[disabled]{opacity:.6;cursor:wait}
 .panne{border:2px solid #B3261E;border-radius:14px;padding:16px;background:#FFF4F2;display:grid;gap:12px}
 .panne p{margin:0}
+.recu{border:2px solid #141414;border-radius:14px;padding:16px;background:#FFF;display:grid;gap:12px}
+.recu p{margin:0}
 @media (min-width:700px){.form{padding:32px}}
 </style>
-<script src="/js/stages.js?v=20261229l" defer></script>
-<script src="/js/mesure.js?v=20261229l" defer></script>
+<script src="/js/stages.js?v=20261229m" defer></script>
+<script src="/js/mesure.js?v=20261229m" defer></script>
 </head>
 <body>
 <header class="top">
@@ -89,6 +91,9 @@
 <label class="choix"><input type="radio" name="stage" value="hiver-2027" required aria-describedby="e-stage"><span><strong>Hiver · 17 au 21 février</strong>9h – 12h</span></label>
 <label class="choix"><input type="radio" name="stage" value="printemps-2027-matin" required aria-describedby="e-stage"><span><strong>Printemps · 10 au 14 avril</strong>Groupe 1 · 9h30 – 12h30</span></label>
 <label class="choix"><input type="radio" name="stage" value="printemps-2027-apres-midi" required aria-describedby="e-stage"><span><strong>Printemps · 10 au 14 avril</strong>Groupe 2 · 13h30 – 16h30</span></label>
+<label class="choix"><input type="radio" name="stage" value="ascension-2027" required aria-describedby="e-stage"><span><strong>Ascension · 6 au 9 mai</strong>9h – 12h45</span></label>
+<label class="choix"><input type="radio" name="stage" value="premiere-juin-2027" required aria-describedby="e-stage"><span><strong>Première · 5 au 20 juin</strong>3 week-ends · 9h30 – 12h30 · 330&#160;€</span></label>
+<label class="choix"><input type="radio" name="stage" value="brevet-juin-2027" required aria-describedby="e-stage"><span><strong>Brevet (3e) · 12 au 27 juin</strong>3 week-ends · 13h30 – 16h30 · 330&#160;€</span></label>
 <p class="err" id="e-stage" hidden>Choisissez un stage.</p>
 </fieldset>
 <div class="champ"><label for="f-classe">Classe de l'élève</label>
@@ -121,11 +126,16 @@
 <div class="recap">
 <p class="total"><span>Total à régler</span><span class="d">290&#160;€</span></p>
 <button type="submit" id="btn-payer" class="btn btn-y btn-plein">Continuer vers le paiement</button>
-<p class="petit">Paiement en une fois sur la page sécurisée SumUp.</p>
+<p class="petit" id="note-paiement">Paiement en une fois sur la page sécurisée SumUp.</p>
+</div>
+<div id="form-recu" class="recu" hidden role="status" tabindex="-1">
+<p style="font-weight: 700">Votre demande est bien reçue.</p>
+<p>Nous vous envoyons par e-mail le lien pour régler le stage (<span id="recu-prix">330&#160;€</span>, en une fois, par carte). La place est réservée dès le paiement.</p>
+<p>Une question ? Appelez le <a href="tel:+33661357800">06 61 35 78 00</a>.</p>
 </div>
 <div id="form-erreur" class="panne" hidden role="alert">
 <p style="color: #B3261E; font-weight: 700">L'envoi du formulaire n'a pas fonctionné.</p>
-<p>Envoyez-nous vos informations par e-mail (le message est déjà rempli), puis réglez le stage.</p>
+<p id="err-texte">Envoyez-nous vos informations par e-mail (le message est déjà rempli), puis réglez le stage.</p>
 <a id="err-mail" class="btn btn-o" href="mailto:stages.maths.lyon@gmail.com">1. Envoyer l'e-mail</a>
 <a id="err-payer" class="btn btn-y" href="#">2. Payer le stage</a>
 <p>Ou appelez le <a href="tel:+33661357800">06 61 35 78 00</a>.</p>
@@ -189,6 +199,21 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (r.value === voulu) r.checked = true;
   });
 
+  /* Le total, le bouton et la note suivent le stage choisi. Sans lien de paiement (stages de juin) : simple demande. */
+  var total = form.querySelector('.total .d');
+  var note = document.getElementById('note-paiement');
+  var recu = document.getElementById('form-recu');
+  function suivreStage(e) {
+    var st = STAGES[form.elements.stage.value];
+    if (!st) return;
+    total.textContent = st.prix + '\u00a0€';
+    btn.textContent = st.lien ? 'Continuer vers le paiement' : 'Envoyer ma demande';
+    note.textContent = st.lien ? 'Paiement en une fois sur la page sécurisée SumUp.' : 'Vous recevez ensuite le lien de paiement par e-mail. Paiement en une fois, par carte.';
+    if (st.classe && (e || !form.elements.classe.value)) form.elements.classe.value = st.classe;
+  }
+  radios.forEach(function (r) { r.addEventListener('change', suivreStage); });
+  suivreStage();
+
   function compter(chemin, titre) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: chemin, title: titre, event: true }); } catch (x) {}
   }
@@ -220,11 +245,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* Retour depuis la page de paiement : le bouton redevient utilisable */
-  window.addEventListener('pageshow', function () { btn.disabled = false; });
+  window.addEventListener('pageshow', function () { btn.disabled = false; suivreStage(); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    erreur.hidden = true;
+    erreur.hidden = true; recu.hidden = true;
     var faux = CONTROLES.filter(function (c) { return !verifier(c); });
     if (faux.length) {
       var el = document.getElementById(faux[0][0]);
@@ -261,14 +286,24 @@ document.addEventListener('DOMContentLoaded', function () {
       if (res[0].status !== 'fulfilled' && res[1].status !== 'fulfilled') throw new Error('envoi');
       compter('inscription-' + cle, 'Inscription envoyée');
       if (res[1].status !== 'fulfilled') compter('formsubmit-en-panne', 'FormSubmit en panne');
-      try { if (window.fbq) { window.fbq('track', 'Lead'); window.fbq('track', 'InitiateCheckout', { value: st.prix, currency: 'EUR' }); } } catch (x) {}
+      try { if (window.fbq) { window.fbq('track', 'Lead'); if (st.lien) window.fbq('track', 'InitiateCheckout', { value: st.prix, currency: 'EUR' }); } } catch (x) {}
+      if (!st.lien) {
+        /* Pas encore de lien de paiement pour ce stage : on confirme la demande, le lien part par e-mail */
+        document.getElementById('recu-prix').textContent = st.prix + '\u00a0€';
+        btn.textContent = 'Demande envoyée';
+        recu.hidden = false; recu.scrollIntoView({ block: 'center' }); recu.focus({ preventScroll: true });
+        return;
+      }
       setTimeout(function () { window.location.href = st.lien; }, 400);
     }).catch(function () {
       var champs = [['Nom du parent', 'parent'], ['Prénom de l\'élève', 'eleve'], ['Téléphone', 'telephone'], ['E-mail', 'email'], ['Classe', 'classe'], ['Établissement', 'etablissement'], ['Connu par', 'source'], ['Ce qui bloque', 'difficultes']];
       var corps = 'Groupe : ' + libelle + '\n';
       champs.forEach(function (c) { var v = form.elements[c[1]].value; if (v) corps += c[0] + ' : ' + v + '\n'; });
       document.getElementById('err-mail').href = 'mailto:stages.maths.lyon@gmail.com?subject=' + encodeURIComponent(sujet.value) + '&body=' + encodeURIComponent(corps);
-      document.getElementById('err-payer').href = st.lien;
+      document.getElementById('err-payer').href = st.lien || '#';
+      document.getElementById('err-payer').hidden = !st.lien;
+      document.getElementById('err-mail').textContent = st.lien ? "1. Envoyer l'e-mail" : "Envoyer l'e-mail";
+      document.getElementById('err-texte').textContent = st.lien ? 'Envoyez-nous vos informations par e-mail (le message est déjà rempli), puis réglez le stage.' : 'Envoyez-nous vos informations par e-mail (le message est déjà rempli) : nous vous répondons avec le lien de paiement.';
       compter('inscription-erreur-envoi', 'Erreur formulaire');
       erreur.hidden = false; erreur.scrollIntoView({ block: 'center' }); btn.disabled = false;
     });

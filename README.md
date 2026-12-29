@@ -9,6 +9,12 @@ Site statique (HTML, CSS, JS), hébergé sur GitHub Pages avec le domaine stages
 |---|---|---|---|---|
 | Hiver | mer. 17 → dim. 21 février 2027 | 9h–12h, un seul groupe | 7 max | 290 €, collège et lycée |
 | Printemps | sam. 10 → mer. 14 avril 2027 | groupe 1 : 9h30–12h30, groupe 2 : 13h30–16h30 | 7 max par groupe | 290 €, collège et lycée |
+| Ascension | jeu. 6 → dim. 9 mai 2027 | 9h–12h45 (4 matinées, 15 h) | 7 max | 290 €, collège et lycée |
+| Premières (juin) | sam.-dim. 5-6, 12-13, 19-20 juin 2027 | 9h30–12h30 (6 séances, 18 h) | 7 max, élèves de première | 330 € |
+| Brevet (juin) | sam.-dim. 12-13, 19-20, 26-27 juin 2027 | 13h30–16h30 (6 séances, 18 h) | 7 max, élèves de 3e | 330 € |
+
+Les trois stages de mai et juin sont dans la section « En mai et en juin, avant les examens » de l'accueil (`#stage-ascension`, `#stage-premiere`, `#stage-brevet`).
+**Stages de juin à 330 €** : pas encore de lien SumUp à ce prix. Dans `js/stages.js`, leur `lien` est vide : le formulaire enregistre la demande et annonce que le lien de paiement arrive par e-mail. Dès que le lien à 330 € existe, le coller dans `lien` pour les deux stages : le formulaire redirige alors vers le paiement, comme pour les autres.
 
 Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 
@@ -55,7 +61,7 @@ Stages Maths & Physique Bron — 6 rue Edison, 69500 Bron — 06 61 35 78 00.
 
 ## Inscription et paiement
 
-- Liens préremplis : `/inscription/?groupe=hiver-2027`, `printemps-2027-matin`, `printemps-2027-apres-midi`.
+- Liens préremplis : `/inscription/?groupe=hiver-2027`, `printemps-2027-matin`, `printemps-2027-apres-midi`, `ascension-2027`, `premiere-juin-2027`, `brevet-juin-2027`. Le total, le bouton et la classe (1re ou 3e pour les stages de juin) suivent le stage choisi.
 - Chaque inscription part en même temps vers FormSubmit (e-mail) et vers le Google Form caché du compte stages.maths.lyon@gmail.com, relié à la Google Sheet « Inscriptions stages - liste ». Le parent est redirigé vers SumUp dès qu'un des deux envois a réussi. Si les deux échouent : e-mail prérempli et bouton de paiement.
 - Identifiants des champs Google : objet `GOOGLE_CHAMPS` en bas de `inscription/index.html`.
 - Mesure : événements Meta `Lead` et `InitiateCheckout` (si les cookies sont acceptés), événements GoatCounter `inscription-…`, `formsubmit-en-panne`, `inscription-erreur-envoi`. Le paiement lui-même n'est visible que chez SumUp.
