@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Python au lycée : cours gratuit (PDF) et éditeur en ligne</title>
+<meta name="description" content="Python au lycée, gratuit : le cours pas à pas de la seconde à la terminale avec 21 exercices corrigés, et un éditeur Python en ligne qui explique les erreurs en français.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://stages-maths.fr/python/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/python/">
+<meta property="og:title" content="Python au lycée : le cours et l'éditeur, gratuits">
+<meta property="og:description" content="Le cours pas à pas de la seconde à la terminale, 21 exercices corrigés, et un éditeur Python en ligne qui explique les erreurs en français.">
+<meta property="og:image" content="https://stages-maths.fr/images/partage-python.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python au lycée : le cours pas à pas et l'éditeur en ligne, gratuits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261229g">
+<style>
+.py-hero{padding-top:8px;padding-bottom:36px;display:grid;gap:22px}
+.py-hero h1{margin:0;font-size:clamp(2.15rem,9.6vw,4rem);line-height:1.13}
+.py-hero .lead{margin-top:14px}
+.gratuit{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:10px;background:#E8481E;font-weight:700;font-size:16px}
+.form{background:#FFF;border:2px solid #141414;border-radius:20px;padding:18px;display:grid;gap:16px;min-width:0}
+.form h2{margin:0;font-size:26px;line-height:1.15}
+.form p{margin:0}
+.champ{display:grid;gap:6px;min-width:0}
+.champ > label{font-weight:700;font-size:17px}
+.champ input,.champ select{font:inherit;font-size:17px;color:#141414;background:#FFF;border:2px solid #141414;border-radius:12px;padding:12px 14px;min-height:54px;width:100%}
+.champ input:focus,.champ select:focus{outline:3px solid #E8481E;outline-offset:0}
+.champ [aria-invalid=true]{border-color:#B3261E}
+.err{margin:0;color:#B3261E;font-weight:600;font-size:16px}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#btn-acces[disabled]{opacity:.6;cursor:wait}
+.acces{display:grid;gap:12px}
+.acces .btn{flex-direction:column;gap:0;padding:8px 24px}
+.acces .btn small{font-weight:500;font-size:16px}
+.vues{display:grid;gap:20px;margin-top:24px}
+.vue{margin:0;display:grid;gap:10px;align-content:start}
+.vue img{display:block;width:100%;height:auto;border:2px solid #141414;border-radius:14px;background:#FFF}
+.vue figcaption{font-size:16px;color:#3A3631}
+.livre{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:700px){.form{padding:28px}.vues{grid-template-columns:1fr 1.55fr;gap:32px;align-items:start}}
+@media (min-width:861px){.py-hero{padding-top:24px;padding-bottom:64px;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.py-hero h1{font-size:clamp(2.6rem,5vw,4rem)}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://stages-maths.fr/python/",
+   "url": "https://stages-maths.fr/python/",
+   "name": "Python au lycée : cours gratuit (PDF) et éditeur en ligne",
+   "description": "Python au lycée, gratuit : le cours pas à pas de la seconde à la terminale avec 21 exercices corrigés, et un éditeur Python en ligne qui explique les erreurs en français.",
+   "inLanguage": "fr-FR",
+   "isPartOf": {
+    "@id": "https://stages-maths.fr/#site"
+   },
+   "about": {
+    "@id": "https://stages-maths.fr/#organisation"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://stages-maths.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Python au lycée",
+     "item": "https://stages-maths.fr/python/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/js/mesure.js?v=20261229g" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="/">
+<span class="brand-logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"></path><path d="M4 20V4"></path><path d="M4 17c4 0 5-11 9-11s4 7 7 7"></path></svg></span>
+<span class="brand-txt"><span class="d brand-name">Stages Maths &amp; Physique</span><span class="brand-sub">Bron · 69500</span></span>
+</a>
+<nav class="nav-links" aria-label="Menu principal">
+<a class="navlink" href="/">Accueil</a>
+<a class="navlink" href="/#hiver">Stage d'hiver</a>
+<a class="navlink" href="/stage-printemps-bron/">Stage de printemps</a>
+<a class="navlink" href="/stage-maths-college-bron/">Collège</a>
+<a class="navlink" href="/stage-maths-lycee-bron/">Lycée</a>
+<a class="navlink" href="/#questions">Questions</a>
+</nav>
+<a class="btn btn-y btn-sm" href="/inscription/?groupe=hiver-2027">Réserver</a>
+<details class="menu"><summary>Menu</summary>
+<nav aria-label="Menu du téléphone">
+<a href="/">Accueil</a>
+<a href="/#hiver">Stage d'hiver</a>
+<a href="/stage-printemps-bron/">Stage de printemps</a>
+<a href="/stage-maths-college-bron/">Collège</a>
+<a href="/stage-maths-lycee-bron/">Lycée</a>
+<a href="/python/" aria-current="page">Python au lycée (gratuit)</a>
+<a href="/#questions">Questions</a>
+</nav></details>
+</div>
+</header>
+
+<main>
+<p class="wrap crumbs"><a href="/">Accueil</a> › Python au lycée</p>
+<div class="wrap py-hero">
+<div>
+<p class="gratuit">Gratuit</p>
+<h1 class="d">Python au lycée&#160;: le cours et l'<span class="mark">éditeur</span></h1>
+<p class="lead">Le cours pas à pas, de la seconde à la terminale, avec 21 exercices corrigés. Et un éditeur Python en ligne, sans rien installer.</p>
+</div>
+
+<div id="acces">
+<form class="form" id="form-python" novalidate>
+<h2 class="d">Recevoir les deux</h2>
+<p>Laisse ton adresse mail&#160;: le cours et l'éditeur s'ouvrent tout de suite après.</p>
+<div class="champ">
+<label for="f-mail">Adresse mail</label>
+<input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-mail">
+<p class="err" id="e-mail" hidden>Cette adresse ne semble pas complète. Exemple&#160;: prenom@exemple.fr</p>
+</div>
+<div class="champ">
+<label for="f-classe">Tu es…</label>
+<select id="f-classe" name="classe" required aria-describedby="e-classe">
+<option value="">Choisir</option>
+<option>En seconde</option>
+<option>En première</option>
+<option>En terminale</option>
+<option>Parent d'élève</option>
+<option>Autre</option>
+</select>
+<p class="err" id="e-classe" hidden>Choisis une ligne dans la liste.</p>
+</div>
+<div class="piege" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn btn-y btn-plein" id="btn-acces" type="submit">Accéder au cours et à l'éditeur</button>
+<p class="petit">Ton adresse sert à t'envoyer, de temps en temps, nos nouvelles fiches gratuites et les dates des stages. Elle n'est jamais donnée à personne et un simple message suffit pour ne plus rien recevoir. Moins de 15&#160;ans&#160;? Demande à un parent de remplir le formulaire. <a href="/mentions-legales/">Mentions légales</a></p>
+</form>
+
+<div class="form acces" id="liens" hidden tabindex="-1">
+<h2 class="d">C'est à toi</h2>
+<p>Garde cette page&#160;: les deux liens restent ouverts sur cet appareil.</p>
+<a class="btn btn-y btn-plein" id="lien-cours" href="/python/python-au-lycee-cours.pdf" target="_blank" rel="noopener">Ouvrir le cours <small>(PDF, 69&#160;pages)</small></a>
+<a class="btn btn-o btn-plein" id="lien-editeur" href="/editeur-python/">Ouvrir l'éditeur Python</a>
+</div>
+</div>
+</div>
+
+<section class="band">
+<div class="wrap sec">
+<h2 class="d">Ce qu'il y a dedans</h2>
+<div class="deux apres">
+<div class="carte">
+<h3 class="d">Le cours pas à pas</h3>
+<ul class="points" style="margin-top:8px">
+<li><strong>Seconde</strong>&#160;: variables, conditions, boucles, fonctions, simulation. <strong>Première</strong>&#160;: les listes. <strong>Terminale</strong>&#160;: la méthode pour les questions Python du bac.</li>
+<li><strong>21 exercices corrigés</strong>, avec le corrigé détaillé de chacun.</li>
+<li><strong>Mis en page pour l'écran</strong>&#160;: c'est le cours de 29&#160;pages du fascicule papier, en 69&#160;petites pages faciles à lire sur téléphone.</li>
+</ul>
+</div>
+<div class="carte">
+<h3 class="d">L'éditeur Python</h3>
+<ul class="points" style="margin-top:8px">
+<li><strong>Rien à installer</strong>&#160;: il s'ouvre dans le navigateur, sur téléphone, tablette ou ordinateur.</li>
+<li><strong>Le résultat en direct</strong>&#160;: il s'affiche pendant que tu écris, avec la valeur de chaque variable.</li>
+<li><strong>Les erreurs expliquées en français</strong>, avec la ligne à corriger.</li>
+<li><strong>Courbes et calcul</strong>&#160;: matplotlib, numpy et sympy sont déjà là.</li>
+</ul>
+</div>
+</div>
+<div class="vues">
+<figure class="vue">
+<div class="livre">
+<img src="/images/python-cours-couverture.webp" width="640" height="908" loading="lazy" alt="Couverture du cours « Python au lycée, le cours pas à pas »">
+<img src="/images/python-cours-page.webp" width="640" height="908" loading="lazy" alt="Une page du cours : une notion, un exemple de code et son résultat">
+</div>
+<figcaption>Le cours&#160;: la couverture et une page de seconde.</figcaption>
+</figure>
+<figure class="vue">
+<img src="/images/python-editeur.webp" width="1120" height="700" loading="lazy" alt="L'éditeur Python : le code à gauche, la courbe tracée et les variables à droite">
+<figcaption>L'éditeur&#160;: le code à gauche, la courbe et les variables à droite.</figcaption>
+</figure>
+</div>
+<p class="actions"><a class="btn btn-y" href="#acces">Accéder au cours et à l'éditeur</a></p>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap sec">
+<h2 class="d">Besoin d'un coup de pouce en maths&#160;?</h2>
+<p class="intro">Stage d'hiver à Bron, du 17 au 21 février 2027&#160;: 5 matinées de maths et physique-chimie, 7 élèves maximum, avec un professeur en poste.</p>
+<p class="actions"><a class="btn btn-yd" href="/stage-maths-lycee-bron/">Voir le stage lycée</a></p>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-in">
+<address><strong>Stages Maths &amp; Physique Bron</strong><br>Remise à niveau collège et lycée<br>6 rue Edison, 69500 Bron<br><a href="tel:+33661357800">06 61 35 78 00</a><br><a href="mailto:stages.maths.lyon@gmail.com">stages.maths.lyon@gmail.com</a></address>
+<nav class="foot-nav" aria-label="Pied de page">
+<a href="/">Stage d'hiver</a>
+<a href="/stage-printemps-bron/">Stage de printemps</a>
+<a href="/stage-maths-college-bron/">Collège</a>
+<a href="/stage-maths-lycee-bron/">Lycée</a>
+<a href="/python/">Python au lycée (gratuit)</a>
+<a href="https://www.facebook.com/profile.php?id=61597347890513" rel="noopener">Facebook</a>
+<a href="https://www.instagram.com/stages.maths.bron/" rel="noopener">Instagram</a>
+<a href="/mentions-legales/">Mentions légales</a>
+</nav>
+</div>
+</footer>
+
+<script>
+(function () {
+  var CLE = 'sm-python';
+  var ENVOI = 'https://formsubmit.co/ajax/stages.maths.lyon@gmail.com';
+  var form = document.getElementById('form-python');
+  var liens = document.getElementById('liens');
+  var bouton = document.getElementById('btn-acces');
+  var mail = document.getElementById('f-mail');
+  var classe = document.getElementById('f-classe');
+
+  function compter(chemin, titre) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: chemin, title: titre, event: true }); } catch (x) {}
+  }
+  function ouvrir(deplacer) {
+    form.hidden = true;
+    liens.hidden = false;
+    if (deplacer) { try { liens.focus({ preventScroll: true }); liens.scrollIntoView({ block: 'center' }); } catch (x) {} }
+  }
+  /* Déjà venu sur cet appareil : les liens sont affichés directement. */
+  try { if (localStorage.getItem(CLE)) ouvrir(false); } catch (x) {}
+
+  var CONTROLES = [
+    [mail, 'e-mail', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }],
+    [classe, 'e-classe', function (v) { return !!v; }]
+  ];
+  function verifier(c) {
+    var ok = c[2](c[0].value || '');
+    document.getElementById(c[1]).hidden = ok;
+    if (ok) c[0].removeAttribute('aria-invalid'); else c[0].setAttribute('aria-invalid', 'true');
+    return ok;
+  }
+  CONTROLES.forEach(function (c) {
+    /* Pendant la frappe, pas à la sortie du champ : sinon le message disparaît au moment
+       où l'on touche le bouton, le bouton remonte et l'appui tombe à côté. */
+    c[0].addEventListener('input', function () { if (c[0].hasAttribute('aria-invalid')) verifier(c); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var premier = null;
+    CONTROLES.forEach(function (c) { if (!verifier(c) && !premier) premier = c[0]; });
+    if (premier) { premier.focus(); return; }
+    if (form.elements._honey.value) { ouvrir(true); return; }   /* robot : rien n'est envoyé */
+
+    bouton.disabled = true;
+    bouton.textContent = 'Un instant…';
+    var fin = function (envoye) {
+      try { localStorage.setItem(CLE, '1'); } catch (x) {}
+      compter(envoye ? 'python-adresse-envoyee' : 'python-acces-sans-envoi', envoye ? 'Python : adresse envoyée' : 'Python : accès sans envoi');
+      try { if (envoye && window.fbq) window.fbq('trackCustom', 'AccesPython'); } catch (x) {}
+      ouvrir(true);
+    };
+    var arret = window.AbortController ? new AbortController() : null;
+    var minuteur = setTimeout(function () { if (arret) arret.abort(); }, 10000);
+    fetch(ENVOI, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      signal: arret ? arret.signal : undefined,
+      body: JSON.stringify({
+        _subject: 'Python : nouvelle adresse (' + classe.value + ')',
+        _template: 'table',
+        _captcha: 'false',
+        email: mail.value.trim(),
+        profil: classe.value,
+        demande: 'Cours et éditeur Python (page /python/)',
+        accord: 'Accepte de recevoir les fiches gratuites et les dates des stages'
+      })
+    }).then(function (r) { return r.ok; }, function () { return false; })
+      .then(function (ok) { clearTimeout(minuteur); fin(ok); });
+    /* Une panne d'envoi ne bloque jamais l'élève : les liens s'ouvrent quand même. */
+  });
+
+  document.getElementById('lien-cours').addEventListener('click', function () { compter('python-cours-ouvert', 'Python : cours ouvert'); });
+  document.getElementById('lien-editeur').addEventListener('click', function () { compter('python-editeur-ouvert', 'Python : éditeur ouvert'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éditeur Python en ligne, gratuit – Stages Maths</title>
+<meta name="description" content="Éditeur Python pour le lycée, dans le navigateur : rien à installer, le résultat s'affiche pendant la frappe, les erreurs sont expliquées en français.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://stages-maths.fr/editeur-python/">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Anton';src:url(/fonts/anton-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url(/fonts/poppins-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url(/fonts/poppins-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Poppins';src:url(/fonts/poppins-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Poppins';src:url(/fonts/poppins-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/fonts/jetbrains-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/fonts/jetbrains-mono-600.woff2) format('woff2');font-weight:600;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1b18);--ink:light-dark(#141414,#f6f2ea);--zone:light-dark(#f6f2ea,#141414);--line:light-dark(#141414,#5e574b);--soft:light-dark(#ddd5c6,#38342d);--dim:light-dark(#5a554c,#b9b1a2);--blue:light-dark(#c43a12,#ff7a50);--fill:#e8481e;--err:light-dark(#b00020,#ff8f9b);--errbg:light-dark(#fde7e4,#421a1c);--str:light-dark(#23683f,#8fd3a5);--num:light-dark(#1f5fa8,#8fc0f5);--fn:light-dark(#7a3d91,#d9a6ee);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--fs:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--zone);border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand svg{width:44px;height:44px;border:2px solid #141414;border-radius:10px;background:#e8481e;padding:8px;flex:none}
+h1{font:400 24px/1.15 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0}
+.brand span{display:block;font-size:14px;font-weight:600;line-height:1.2;color:var(--dim)}
+header button,header select,.sw{min-height:44px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:0 18px;font-weight:600;font-size:15px}
+header select{max-width:150px}header option{color:#141414;background:#fff}
+header button:hover,header select:hover{background:var(--bg)}
+#run{background:var(--fill);border-color:var(--fill);color:#141414;font-weight:700}
+#run:hover{background:#141414;border-color:var(--line);color:#fff}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer}
+.sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--dim);margin:0;position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--fill)}.sw input:checked::after{transform:translateX(16px)}
+</style>
+<header>
+  <a class="brand" href="/python/" title="Le cours Python gratuit de Stages Maths"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M4 20V4M4 17c4 0 5-11 9-11s4 7 7 7"/></svg><div><h1>Éditeur Python</h1><span>Stages Maths</span></div></a>
+  <button id="run" title="Ctrl + Entrée">Exécuter</button>
+  <button id="stop" hidden>Arrêter</button>
+  <label class="sw"><input type="checkbox" id="live" checked>En direct</label>
+  <select id="ex" aria-label="Ouvrir un exemple"><option value="">Exemples</option></select>
+  <button id="inst" hidden>Installer</button>
+</header>
+<style>
+main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr)}
+section{display:flex;flex-direction:column;min-height:0}
+#left{border-right:2px solid var(--line)}
+.top{display:flex;align-items:stretch;background:var(--zone);border-bottom:2px solid var(--line);min-height:46px}
+.top button{border:0;background:transparent;min-height:44px;min-width:44px;padding:0 12px;font-size:15px;font-weight:500;color:var(--dim);white-space:nowrap}
+.top button:hover{color:var(--ink)}
+#tabs{display:flex;overflow-x:auto;flex:1;scrollbar-width:thin}
+#tabs button{flex:none;border-right:1px solid var(--soft)}
+#tabs [aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:inset 0 4px var(--fill)}
+#ed{flex:1;min-height:0;position:relative}
+#ed>textarea{width:100%;height:100%;border:0;padding:12px;font:var(--fs)/1.55 var(--mono);background:var(--bg);color:var(--ink);resize:none}
+#ed .CodeMirror pre{font-variant-ligatures:none!important}
+#ed .CodeMirror{position:absolute;inset:0;height:100%;font-variant-ligatures:none!important;background:var(--bg)!important;color:var(--ink)!important;font:var(--fs)/1.55 var(--mono)!important}
+.CodeMirror-gutters{background:var(--bg)!important;border-right:1px solid var(--soft)!important}
+.CodeMirror-linenumber{color:var(--dim)!important}
+.CodeMirror-cursor{border-left:2px solid var(--blue)!important}
+.CodeMirror-selected{background:light-dark(#fbd0c2,#6e2d18)!important}
+.CodeMirror-activeline-background{background:var(--zone)!important}
+.bad{background:var(--errbg)!important}.bad-n .CodeMirror-linenumber{color:var(--err)!important;font-weight:600}
+.cm-s-py .cm-keyword{color:var(--blue);font-weight:600}.cm-s-py .cm-string{color:var(--str)}.cm-s-py .cm-number{color:var(--num)}.cm-s-py .cm-comment{color:var(--dim);font-style:italic}.cm-s-py .cm-builtin{color:var(--fn)}.cm-s-py .cm-def{color:var(--ink);font-weight:600}.cm-s-py .cm-meta{color:var(--num)}
+.cm-s-py .CodeMirror-matchingbracket{color:inherit!important;background:light-dark(#ffe08a,#6b5300)}
+.CodeMirror-dialog{background:var(--zone)!important;color:var(--ink)!important;border-color:var(--line)!important;padding:8px 12px!important}
+.CodeMirror-hints{font:15px/1.5 var(--mono)!important;background:var(--bg)!important;border-color:var(--line)!important}.CodeMirror-hint{color:var(--ink)!important}li.CodeMirror-hint-active{background:#e8481e!important;color:#141414!important}
+</style>
+<main>
+<section id="left">
+  <div class="top"><div id="tabs" role="tablist" aria-label="Fichiers"></div><button id="add" title="Nouveau fichier">+ Nouveau</button><button id="menu" title="Renommer, enregistrer, supprimer">Fichier</button></div>
+  <div id="ed"></div>
+</section>
+<style>
+#state{display:flex;align-items:center;gap:8px;padding:0 16px;flex:1;font-size:15px;font-weight:500}
+#state::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dim);flex:none}
+#state.ok::before{background:light-dark(#2a8a4a,#6cc98a)}#state.err::before{background:var(--err)}#state.busy::before{background:var(--fill);animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+#out{font-variant-ligatures:none;flex:1;min-height:0;overflow:auto;padding:14px 16px;font:var(--fs)/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#out.old{opacity:.5}
+#out .in{color:var(--blue);font-weight:600}#out .info{color:var(--dim);font-family:Poppins,sans-serif}
+#out img{display:block;max-width:100%;margin:10px 0;background:#fff;border:1px solid var(--line)}
+#out form{display:inline-flex;gap:6px;max-width:100%}
+#out form input{border:2px solid var(--blue);border-radius:12px;background:var(--bg);min-height:44px;padding:0 12px;width:200px;flex:1}
+#out form button{border:0;border-radius:999px;background:#e8481e;color:#141414;padding:0 18px;font:700 15px Poppins,sans-serif}
+#out .again{display:block;margin-top:12px;min-height:44px;border:2px solid var(--line);border-radius:999px;background:none;color:var(--ink);padding:0 18px;font:500 15px Poppins,sans-serif}
+#bug{background:var(--errbg);padding:12px 16px;font-size:15px;max-height:45%;overflow:auto;flex:none}
+#bug b{color:var(--err)}#bug p{margin:2px 0 0}#bug code{font:14px var(--mono);color:var(--dim);display:block;margin-top:4px;overflow-wrap:anywhere}
+#bug button{border:0;background:none;padding:0;color:var(--err);font-weight:600;text-decoration:underline;min-height:28px}
+#vars{flex:none;max-height:34%;overflow:auto;border-top:2px solid var(--line);background:var(--zone)}
+#vars summary{padding:10px 16px;font:400 17px/1.3 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:5px 8px;border-top:1px solid var(--soft);vertical-align:top}
+th{color:var(--dim);font-weight:500}td:first-child,th:first-child{padding-left:16px}td{font-family:var(--mono);overflow-wrap:anywhere}td:nth-child(2){white-space:nowrap;color:var(--dim)}
+@media(max-width:760px){main{grid-template:minmax(0,1.1fr) minmax(0,1fr)/minmax(0,1fr)}#left{border-right:0;border-bottom:2px solid var(--line)}}
+@media(max-width:560px){header{padding:8px;gap:6px}.brand{flex:1 0 0}#inst{order:-1}.brand{order:-2}.brand::after{content:none}#run{margin-left:0}.brand svg{width:38px;height:38px;padding:6px}h1{font-size:20px}header button,header select,.sw{padding:0 12px;font-size:14px}header select{flex:1}header::before{content:"";flex:1 0 100%;order:-1;height:0;margin-top:-6px}#inst{order:-2}#ed .CodeMirror{font-size:max(16px,var(--fs))!important}}
+</style>
+<section id="right">
+  <div class="top"><div id="state" class="busy" role="status">Chargement de Python…</div><button id="small" aria-label="Réduire le texte">A−</button><button id="big" aria-label="Agrandir le texte">A+</button></div>
+  <div id="out" tabindex="0" aria-label="Résultat"><span class="info">Python démarre. Le premier chargement prend quelques secondes.</span></div>
+  <div id="bug" hidden></div>
+  <details id="vars" open hidden><summary>Variables</summary><table><thead><tr><th>Nom</th><th>Type</th><th>Valeur</th></tr></thead><tbody id="vb"></tbody></table></details>
+</section>
+</main>
+<style>
+dialog{border:2px solid var(--line);border-radius:20px;padding:20px;width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 10px 50px #0008}
+dialog::backdrop{background:#141414aa}
+dialog label{font-weight:600;font-size:15px}
+dialog input{width:100%;min-height:44px;margin:6px 0 12px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-family:var(--mono)}
+dialog div{display:grid;gap:8px}dialog button{min-height:44px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600}
+dialog .main{background:#e8481e;color:#141414;border-color:#e8481e}dialog .del{color:var(--err)}
+dialog p{font-size:14px;color:var(--dim);margin:14px 0 0}
+</style>
+<dialog id="dlg"><form method="dialog" id="df">
+  <label for="fname">Nom du fichier</label><input id="fname" autocomplete="off" spellcheck="false">
+  <div><button class="main" value="ok">Valider le nom</button>
+  <button type="button" id="save" hidden>Enregistrer le .py</button>
+  <button type="button" id="copy">Copier le code</button>
+  <button type="button" id="open">Ouvrir un fichier .py</button>
+  <button type="button" id="del" class="del">Supprimer ce fichier</button>
+  <button type="button" id="close">Fermer</button></div>
+  <p>Raccourcis : Ctrl+Entrée exécuter, Ctrl+S enregistrer, Ctrl+/ commenter, Ctrl+Espace compléter, Ctrl+F chercher, Ctrl+Z annuler.</p>
+</form></dialog>
+<input type="file" id="file" accept=".py,.txt" hidden>
+
+<link rel="stylesheet" href="codemirror.css?v=1">
+<script src="codemirror.js?v=1"></script>
+
+<!-- Moteur Python : exécute le programme, dans un worker -->
+<script type="text/plain" id="harness">
+import sys, os, io, json, time, random, builtins, importlib, difflib, traceback, types, base64
+os.environ["MPLBACKEND"] = "AGG"
+class _Need(BaseException): pass
+class _Trop(BaseException): pass
+_S = types.SimpleNamespace(buf=[], kind="out", last=0.0, n=0, ans=[], dead=False)
+
+def _send(**k): _post(json.dumps(k))
+def _flush():
+    if _S.buf:
+        _send(t="out", k=_S.kind, s="".join(_S.buf)); _S.buf.clear()
+    _S.last = time.monotonic()
+def _write(kind, s):
+    if _S.dead or not s: return
+    if kind != _S.kind: _flush(); _S.kind = kind
+    _S.n += len(s)
+    _S.buf.append(s)
+    if _S.n > 100000: _flush(); _S.dead = True; raise _Trop()
+    if time.monotonic() - _S.last > .04: _flush()
+class _Out(io.TextIOBase):
+    def writable(self): return True
+    def write(self, s): _write("out", s); return len(s)
+    def flush(self): pass
+def _input(prompt=""):
+    if _S.dead:
+        _send(t="stuck")
+        while True: _sleep(1)
+    _write("out", str(prompt))
+    if _S.ans:
+        a = _S.ans.pop(0); _write("in", a + "\n"); return a
+    _flush(); _S.dead = True
+    raise _Need()
+_sleep = time.sleep
+def _nap(s):
+    _flush()
+    if not _S.ans: _sleep(s)
+time.sleep = _nap
+builtins.input = _input
+sys.stdout = sys.stderr = _Out()
+
+def _figs(*a, **k):
+    plt = sys.modules.get("matplotlib.pyplot")
+    if not plt or _S.dead: return
+    for i in plt.get_fignums():
+        b = io.BytesIO(); plt.figure(i).savefig(b, format="png", dpi=130, bbox_inches="tight")
+        _flush(); _send(t="img", s=base64.b64encode(b.getvalue()).decode())
+    plt.close("all")
+def _prepare(names):
+    if "matplotlib" in names:
+        import matplotlib.pyplot as plt
+        plt.show = _figs; plt.close("all")
+        plt.rcParams["axes.prop_cycle"] = plt.cycler(color=["#E8481E", "#141414", "#1F5FA8", "#23683F", "#7A3D91"])
+
+def _explain(e, ns):
+    n, m = type(e).__name__, str(e)
+    if isinstance(e, IndentationError):
+        return "Le décalage (indentation) n'est pas bon. Après une ligne qui finit par « : », décale les lignes de 4 espaces, toutes pareil."
+    if isinstance(e, SyntaxError):
+        x = e.msg or ""
+        for k, v in {"was never closed": "Une parenthèse, un crochet ou une accolade n'est pas refermé.", "unterminated": "Un texte n'est pas refermé : il manque un guillemet.", "expected ':'": "Il manque les deux-points « : » à la fin de la ligne.", "Maybe you meant '=='": "Pour comparer, écris == ; le signe = seul sert à donner une valeur.", "Missing parentheses": "print a besoin de parenthèses : print(...).", "forgot a comma": "Il manque sans doute une virgule ou un opérateur.", "unmatched": "Il y a une parenthèse ou un crochet fermant en trop.", "cannot assign": "La valeur doit être à droite du = et la variable à gauche."}.items():
+            if k in x: return v
+        return "Python ne comprend pas cette ligne. Regarde aussi la ligne juste au-dessus."
+    if isinstance(e, UnboundLocalError): return "Cette variable est utilisée dans la fonction avant d'y recevoir une valeur."
+    if isinstance(e, NameError):
+        w = getattr(e, "name", None) or "?"
+        c = difflib.get_close_matches(w, [k for k in list(ns) + dir(builtins) if not k.startswith("_")], 1)
+        return f"« {w} » n'existe pas." + (f" Voulais-tu écrire « {c[0]} » ?" if c else " Vérifie l'orthographe, ou donne-lui une valeur avant de l'utiliser.")
+    if isinstance(e, ModuleNotFoundError):
+        w = (e.name or "").split(".")[0]
+        if w in ("turtle", "tkinter", "pygame"): return f"« {w} » ouvre une fenêtre sur l'ordinateur : impossible dans un navigateur. Pour dessiner, utilise matplotlib."
+        return f"Le module « {w} » n'est pas disponible ici. Vérifie l'orthographe."
+    if isinstance(e, ZeroDivisionError): return "Division par zéro : le diviseur vaut 0 à ce moment-là."
+    if isinstance(e, IndexError): return "Cet indice dépasse la fin de la liste. Le premier élément porte le numéro 0."
+    if isinstance(e, KeyError): return f"La clé {m} n'est pas dans le dictionnaire."
+    if isinstance(e, AttributeError): return "Cet objet n'a pas cette méthode ou cette propriété."
+    if isinstance(e, RecursionError): return "La fonction s'appelle elle-même sans fin : il manque une condition d'arrêt."
+    if isinstance(e, ValueError):
+        if "invalid literal" in m or "could not convert" in m: return "Ce texte ne peut pas être converti en nombre."
+        return "La valeur donnée ne convient pas à cette opération."
+    if isinstance(e, TypeError):
+        if "concatenate" in m or "unsupported operand" in m: return "On mélange deux types incompatibles, par exemple un texte et un nombre. Utilise int(), float() ou str()."
+        if "argument" in m: return "La fonction ne reçoit pas le bon nombre d'arguments."
+        if "not callable" in m: return "On appelle avec des parenthèses une chose qui n'est pas une fonction."
+        return "Le type de cette valeur ne convient pas à cette opération."
+    return ""
+
+def _error(e, ns, main, files):
+    if isinstance(e, SyntaxError): f, line = e.filename, e.lineno
+    else:
+        f, line = main, None
+        for fr in traceback.extract_tb(e.__traceback__):
+            b = os.path.basename(fr.filename)
+            if b in files: f, line = b, fr.lineno
+    msg = e.msg if isinstance(e, SyntaxError) else str(e)
+    _flush()
+    return dict(file=os.path.basename(f or main), line=line, raw=f"{type(e).__name__}: {msg}", fr=_explain(e, ns))
+
+def _run(job):
+    j = json.loads(job); main, files = j["main"], j["files"]
+    _S.__dict__.update(buf=[], kind="out", n=0, ans=list(j["ans"]), dead=False, last=0.0)
+    ns = {"__name__": "__main__", "__file__": main}
+    try: code = compile(files[main], main, "exec")
+    except (SyntaxError, ValueError) as e:
+        return _send(t="done", syntax=True, err=_error(e, ns, main, files))
+    for n, c in files.items():
+        with open(n, "w") as f: f.write(c)
+        sys.modules.pop(n[:-3], None)
+    importlib.invalidate_caches(); sys.dont_write_bytecode = True
+    if os.getcwd() not in sys.path: sys.path.insert(0, os.getcwd())
+    random.seed(j["seed"])
+    if "numpy" in sys.modules: sys.modules["numpy"].random.seed(j["seed"])
+    _send(t="start")
+    r = dict(t="done")
+    try:
+        exec(code, ns); _figs()
+    except _Need: r["need"] = True
+    except _Trop: r["trop"] = True
+    except SystemExit: pass
+    except BaseException as e: r["err"] = _error(e, ns, main, files)
+    if _S.dead and not r.get("trop"): r["need"] = True; r.pop("err", None)
+    _flush()
+    _S.dead = True
+    vs = []
+    for k, v in list(ns.items()):
+        if k.startswith("_") or isinstance(v, (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, types.MethodType, type)) or getattr(v, "__module__", None) == "typing": continue
+        try: s = repr(v)
+        except BaseException: s = "?"
+        vs.append([k, type(v).__name__, s if len(s) < 160 else s[:157] + "…"])
+        if len(vs) >= 60: break
+    r["vars"] = vs
+    _send(**r)
+</script>
+<script type="text/plain" id="wk">
+let py,run,prep;
+const ready=(async()=>{
+  importScripts(BASE+'pyodide.js');
+  py=await loadPyodide({indexURL:BASE});
+  py.globals.set('_post',s=>postMessage(s));
+  py.runPython(HARNESS);
+  run=py.globals.get('_run');prep=py.globals.get('_prepare');
+  postMessage('{"t":"ready"}');
+})();
+ready.catch(e=>postMessage(JSON.stringify({t:'fail',s:String(e)})));
+onmessage=async({data})=>{
+  await ready;
+  const j=JSON.parse(data),loaded=Object.keys(py.loadedPackages).length;
+  try{
+    for(const c of Object.values(j.files))await py.loadPackagesFromImports(c,{messageCallback:m=>/^Loading/.test(m)&&postMessage(JSON.stringify({t:'pkg',s:m.replace(/^Loading /,'')})),errorCallback(){}});
+    if(j.files[j.main].includes('matplotlib')){if(!('matplotlib' in py.loadedPackages))await py.loadPackage('matplotlib');postMessage('{"t":"pkg","s":"matplotlib"}');prep(py.toPy(['matplotlib']))}
+  }catch(e){}
+  postMessage('{"t":"go"}');
+  try{run(data)}catch(e){postMessage(JSON.stringify({t:'crash',s:String(e.message||e).split('\n').slice(-3).join(' ')}))}
+};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='editeur-python-1';
+const EX=[
+['notes.py','Moyenne de notes',`# Modifie une note : le résultat change tout de suite
+notes = [12, 15.5, 8, 17, 11]
+
+moyenne = sum(notes) / len(notes)
+
+print("Nombre de notes :", len(notes))
+print("Meilleure note  :", max(notes))
+print("Moyenne         :", round(moyenne, 2))
+
+for note in notes:
+    print(f"{note:>5}", "█" * int(note))
+`],
+['table.py','Table de multiplication',`n = 7
+
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)
+`],
+['devinette.py','Deviner un nombre (input)',`from random import randint
+
+secret = randint(1, 20)
+essai = 0
+coups = 0
+
+while essai != secret:
+    essai = int(input("Un nombre entre 1 et 20 : "))
+    coups = coups + 1
+    if essai < secret:
+        print("Trop petit")
+    elif essai > secret:
+        print("Trop grand")
+
+print("Gagné en", coups, "coups !")
+`],
+['courbe.py','Tracer une fonction',`import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x):
+    return x**2 - 2*x - 3
+
+x = np.linspace(-3, 5, 200)
+
+plt.plot(x, f(x))
+plt.axhline(0, color="black", linewidth=1)
+plt.axvline(0, color="black", linewidth=1)
+plt.title("f(x) = x² - 2x - 3")
+plt.grid(True)
+plt.show()
+`],
+['second_degre.py','Équation du second degré',`from math import sqrt
+
+a, b, c = 1, -2, -3   # a x² + b x + c = 0
+
+delta = b**2 - 4*a*c
+print("Delta =", delta)
+
+if delta > 0:
+    x1 = (-b - sqrt(delta)) / (2*a)
+    x2 = (-b + sqrt(delta)) / (2*a)
+    print("Deux solutions :", x1, "et", x2)
+elif delta == 0:
+    print("Une solution :", -b / (2*a))
+else:
+    print("Pas de solution réelle")
+`],
+['des.py','Simuler des lancers de dé',`from random import randint
+import matplotlib.pyplot as plt
+
+lancers = 1000
+effectifs = [0] * 6
+
+for i in range(lancers):
+    face = randint(1, 6)
+    effectifs[face - 1] += 1
+
+for face in range(1, 7):
+    print("Face", face, ":", effectifs[face - 1] / lancers)
+
+plt.bar(range(1, 7), effectifs)
+plt.xlabel("Face")
+plt.ylabel("Effectif")
+plt.show()
+`]];
+let S={files:[{name:EX[0][0],code:EX[0][2]}],cur:0,live:true,fs:16};
+let cm,docs=[],swap=false,mark=null;
+const persist=()=>{S.files.forEach((f,i)=>{if(docs[i])f.code=docs[i].getValue()});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return S};
+const valid=d=>d&&Array.isArray(d.files)&&d.files.length&&d.files.every(f=>typeof f.name=='string'&&typeof f.code=='string');
+
+/* ---- Exécution ---- */
+let W,ready=false,busy=false,next=null,job=null,ans=[],seed=1,timer=0,deb=0,fresh=false,oldLive=null;
+const HAR=$('harness').textContent,WK=$('wk').textContent;
+function state(s,c){const e=$('state');e.textContent=s;e.className=c||''}
+function boot(){
+  ready=false;
+  const u=URL.createObjectURL(new Blob(['const BASE='+JSON.stringify(new URL('py/',document.baseURI).href)+',HARNESS='+JSON.stringify(HAR)+';'+WK],{type:'text/javascript'}));
+  W=new Worker(u);W.onmessage=e=>msg(JSON.parse(e.data));
+  W.onerror=e=>fail(e.message);
+}
+function fail(s){state('Python n’a pas pu démarrer','err');$('out').replaceChildren(info('Vérifie la connexion internet, puis recharge la page. '+(s||'')))}
+function kill(){clearTimeout(timer);W.terminate();busy=false;$('stop').hidden=true;boot()}
+const info=s=>{const e=document.createElement('span');e.className='info';e.textContent=s;return e};
+function run(live,replay){
+  clearTimeout(deb);
+  if(!replay&&!live)ans=[];
+  if(!replay&&!ans.length)seed=Math.random()*2**31|0;
+  persist();
+  next={live,replay};pump();
+}
+function pump(){
+  if(!next||!ready||busy)return;
+  job=next;next=null;busy=true;
+  const files={};S.files.forEach(f=>files[f.name]=f.code);
+  job.main=S.files[S.cur].name;
+  W.postMessage(JSON.stringify({main:job.main,files,ans,seed}));
+  timer=setTimeout(()=>{state('Exécution…','busy');$('stop').hidden=false},250);
+}
+function put(k,s){
+  const o=$('out');clean();
+  const end=o.scrollHeight-o.scrollTop-o.clientHeight<60,l=o.lastChild;
+  if(l&&l.nodeName=='SPAN'&&l.className==k)l.append(s);
+  else{const e=document.createElement('span');e.className=k;e.textContent=s;o.append(e)}
+  if(end)o.scrollTop=o.scrollHeight;
+}
+function clean(){if(fresh){fresh=false;$('out').replaceChildren();$('out').classList.remove('old')}}
+function msg(m){
+  if(m.t=='ready'){ready=true;if(next)pump();else if(!$('out').querySelector('form')&&$('state').className!='err')state('Prêt','ok')}
+  else if(m.t=='fail')fail(m.s);
+  else if(m.t=='pkg'){clearTimeout(timer);state('Chargement de '+m.s.split(',')[0]+'…','busy')}
+  else if(m.t=='go'){
+    clearTimeout(timer);const j=job,t0=Date.now();
+    timer=setTimeout(function tick(){
+      state('Exécution…','busy');$('stop').hidden=false;
+      if(j.live)timer=setTimeout(()=>{kill();clean();put('info','\nArrêté après 6 secondes : boucle sans fin ? Corrige le code, ou clique sur Exécuter pour le laisser tourner.');state('Arrêté','err')},Math.max(0,6000-(Date.now()-t0)));
+    },300);
+  }
+  else if(m.t=='start'){fresh=true;bug(null)}
+  else if(m.t=='out')put(m.k,m.s);
+  else if(m.t=='img'){clean();const i=new Image;i.alt='Graphique produit par le programme';i.src='data:image/png;base64,'+m.s;$('out').append(i)}
+  else if(m.t=='stuck'){const l=job.live;kill();ask(l)}
+  else if(m.t=='crash'){kill();clean();put('info','\nLe programme a dépassé la mémoire disponible. '+m.s);state('Arrêté','err')}
+  else if(m.t=='done')done(m);
+}
+function done(m){
+  clearTimeout(timer);busy=false;$('stop').hidden=true;
+  if(m.syntax){bug(m.err);$('out').classList.add('old');state(job.live?'Code incomplet':'Erreur','err')}
+  else{
+    clean();vars(m.need?[]:m.vars);
+    if(m.need)ask(job.live);
+    else{
+      if(m.trop)put('info','\nAffichage coupé : plus de 100 000 caractères.');
+      if(!$('out').childNodes.length&&!m.err)$('out').append(info('Programme terminé, rien à afficher. Utilise print(...) pour voir une valeur.'));
+      if($('out').querySelector('.in')){const b=document.createElement('button');b.className='again';b.textContent='Recommencer la saisie';b.onclick=()=>{refocus=true;run(false)};$('out').append(b)}
+      bug(m.err);state(m.err?'Erreur':m.trop?'Arrêté':'Terminé',m.err||m.trop?'err':'ok');
+    }
+  }
+  pump();
+}
+function ask(live){
+  clean();state('Le programme attend une réponse','busy');
+  const o=$('out');o.querySelector('form')?.remove();
+  const f=document.createElement('form');
+  f.innerHTML='<input id="rep" aria-label="Ta réponse" autocomplete="off"><button>Envoyer</button>';
+  f.onsubmit=e=>{e.preventDefault();ans.push(f.firstChild.value);refocus=true;run(live,true)};
+  o.append(f);o.scrollTop=o.scrollHeight;
+  if(!live||refocus)f.firstChild.focus();refocus=false;
+}
+let refocus=false;
+function vars(v){
+  $('vars').hidden=!v.length;
+  $('vb').replaceChildren(...v.map(r=>{const t=document.createElement('tr');r.forEach(c=>{const d=document.createElement('td');d.textContent=c;t.append(d)});return t}));
+}
+function bug(e){
+  if(mark){mark.d.removeLineClass(mark.h,'background','bad');mark.d.removeLineClass(mark.h,'gutter','bad-n');mark=null}
+  const b=$('bug');b.hidden=!e;if(!e)return;
+  const i=S.files.findIndex(f=>f.name==e.file),d=docs[i];b.replaceChildren();
+  if(e.line&&d){
+    const n=Math.min(e.line-1,d.lastLine()),h=d.getLineHandle(n);
+    d.addLineClass(h,'background','bad');d.addLineClass(h,'gutter','bad-n');mark={d,h};
+    const g=document.createElement('button');g.textContent='Ligne '+(n+1)+(i!=S.cur?' de '+e.file:'');
+    g.onclick=()=>{if(i!=S.cur)show(i);cm.setCursor(n,0);cm.focus()};b.append(g);
+  }
+  const p=document.createElement('p'),c=document.createElement('code');p.textContent=e.fr;c.textContent=e.raw;b.append(p,c);
+}
+
+/* ---- Fichiers ---- */
+function tabs(){
+  $('tabs').replaceChildren(...S.files.map((f,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=f.name;b.ariaSelected=String(i==S.cur);b.onclick=()=>i==S.cur?menu():show(i);return b}));
+  $('tabs').children[S.cur]?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function show(i){persist();S.cur=i;ans=[];swap=true;cm.swapDoc(docs[i]);swap=false;tabs();bug(null);if(S.live)run(true);else persist()}
+function free(n){
+  n=n.trim().replace(/\.py$/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'_')||'programme';
+  let r=n+'.py',k=2;while(S.files.some(f=>f.name==r))r=n+'_'+k+++'.py';return r;
+}
+function add(name,code){persist();S.files.push({name:free(name),code});docs.push(CodeMirror.Doc(code,'python'));show(S.files.length-1);cm.focus()}
+function menu(){$('fname').value=S.files[S.cur].name;$('del').textContent='Supprimer ce fichier';$('del').dataset.ok='';$('copy').textContent='Copier le code';$('dlg').showModal()}
+
+function start(saved){
+  let d=saved;if(!valid(d))try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(valid(d))S={files:d.files,cur:Math.min(d.cur|0,d.files.length-1),live:d.live!==false,fs:Math.min(30,Math.max(12,+d.fs||16))};
+  $('ex').insertAdjacentHTML('beforeend',EX.map((e,i)=>`<option value="${i}">${e[1]}</option>`).join(''));
+  $('live').checked=S.live;size(0);
+  if(!window.CodeMirror){fail('L’éditeur n’a pas pu être chargé.');return}
+  docs=S.files.map(f=>CodeMirror.Doc(f.code,'python'));
+  cm=CodeMirror($('ed'),{value:docs[S.cur],theme:'py',lineNumbers:true,indentUnit:4,matchBrackets:true,autoCloseBrackets:true,styleActiveLine:true,lineWrapping:innerWidth<560,inputStyle:'contenteditable',
+    screenReaderLabel:'Code Python',
+    extraKeys:{'Ctrl-Enter':()=>run(false),'Cmd-Enter':()=>run(false),'Ctrl-/':'toggleComment','Cmd-/':'toggleComment','Shift-Ctrl-;':'toggleComment','Shift-Ctrl-/':'toggleComment','Ctrl-Space':c=>c.showHint({hint:hint,completeSingle:false}),
+      Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection(' '.repeat(4-c.getCursor().ch%4),'end'),'Shift-Tab':'indentLess',Esc:c=>c.getInputField().blur()}});
+  cm.on('change',()=>{if(swap)return;clearTimeout(deb);deb=setTimeout(()=>S.live?run(true):persist(),450)});
+  document.fonts?.ready.then(()=>cm.refresh());
+  tabs();next={live:true};boot();
+}
+function hint(c){
+  const cur=c.getCursor(),t=c.getTokenAt(cur),w=/[\w]+$/.exec(t.string.slice(0,cur.ch-t.start))?.[0]||'';
+  const words=new Set([...(c.getValue().match(/[^\W\d]\w+/g)||[]),...CodeMirror.hintWords.python]);
+  return{list:[...words].filter(x=>x.startsWith(w)&&x!=w).sort().slice(0,60),from:CodeMirror.Pos(cur.line,cur.ch-w.length),to:cur};
+}
+function size(d){S.fs=Math.min(30,Math.max(12,S.fs+d));document.documentElement.style.setProperty('--fs',S.fs+'px');cm?.refresh();if(d)persist()}
+$('run').onclick=()=>run(false);
+$('stop').onclick=()=>{next=null;kill();clean();put('info','\nProgramme arrêté.');state('Arrêté','err')};
+$('live').onchange=e=>{S.live=e.target.checked;persist();if(S.live)run(true)};
+$('ex').onchange=e=>{const x=EX[e.target.value];e.target.value='';if(!x)return;persist();const i=S.files.findIndex(f=>f.code==x[2]);i<0?add(x[0],x[2]):show(i)};
+$('add').onclick=()=>add('programme','');
+$('menu').onclick=menu;$('small').onclick=()=>size(-2);$('big').onclick=()=>size(2);
+$('df').onsubmit=()=>{const f=S.files[S.cur],n=$('fname').value;if(n&&n!=f.name){f.name='';f.name=free(n);tabs();persist()}};
+$('close').onclick=()=>$('dlg').close();
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(cm.getValue())}catch(e){ok=false}$('copy').textContent=ok?'Code copié':'Copie refusée : sélectionne le code et Ctrl+C'};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f){const t=await f.text();$('dlg').close();add(f.name,t.replace(/\r\n?/g,'\n'))}};
+$('del').onclick=()=>{
+  if(!$('del').dataset.ok){$('del').dataset.ok=1;$('del').textContent='Confirmer la suppression';return}
+  $('dlg').close();persist();const i=S.cur;S.files.splice(i,1);docs.splice(i,1);
+  if(!S.files.length){S.files=[{name:'programme.py',code:''}];docs=[CodeMirror.Doc('','python')]}
+  show(Math.min(i,S.files.length-1));
+};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='Enter'&&!e.defaultPrevented){e.preventDefault();run(false)}});
+window.claude?.use?.('downloads').then(d=>{if(!d)return;$('save').hidden=false;const sv=$('save').onclick=async()=>{persist();const f=S.files[S.cur];try{await d.save({filename:f.name,data:f.code});$('dlg').close()}catch(e){}};addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='s'){e.preventDefault();sv()}})}).catch(()=>{});
+if(!window.claude){$('save').hidden=false;const sv=$('save').onclick=()=>{persist();const f=S.files[S.cur],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f.code],{type:'text/x-python'}));a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);if($('dlg').open)$('dlg').close()};addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='s'){e.preventDefault();sv()}})}
+/* ---- Application de bureau ---- */
+function icon(){
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.scale(4,4);x.fillStyle='#E8481E';x.beginPath();x.roundRect(0,0,64,64,14);x.fill();
+  x.strokeStyle='#141414';x.lineWidth=5;x.lineCap=x.lineJoin='round';
+  for(const d of['M12 52h40','M14 52V12','M14 44c10 0 12-26 22-26s10 16 16 16'])x.stroke(new Path2D(d));
+  return c.toDataURL('image/png');
+}
+window.claude?.use?.('desktop').then(async d=>{
+  if(!d)return;
+  if(d.fs){d.app.dock.setIcon(icon()).catch(()=>{});d.window.setOptions({width:1280,height:820,minWidth:420,minHeight:520}).catch(()=>{});return}
+  const b=$('inst'),offer=s=>{
+    if(s=='opened'||s=='cancelled')return;
+    const o=s=='installed'&&d.install.open;b.hidden=!(o||s=='available');
+    b.textContent=o?'Ouvrir l’application':'Installer';b.onclick=()=>d.install[o?'open':'request']().then(offer,()=>{});
+  };
+  offer(await d.install.state());
+}).catch(()=>{});
+const h=window.claude?.hot;h?.snapshot?.(()=>persist());
+if(h?.ready)h.ready(start);else start(h?.data);
+}
+</script>
+<script data-goatcounter="https://stages-maths.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

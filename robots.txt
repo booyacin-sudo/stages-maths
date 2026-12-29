@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /python/python-au-lycee-cours.pdf
 
 Sitemap: https://stages-maths.fr/sitemap.xml
