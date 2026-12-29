@@ -171,12 +171,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 
 /* barre fixe du téléphone (dans le flux : elle ne recouvre jamais la fin de la page) */
 .sticky{display:flex;position:sticky;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#141414;align-items:center;gap:10px;justify-content:space-between}
-.sticky > span:first-child{color:#FFF;font-weight:700;font-size:20px;line-height:1.2;white-space:nowrap}
-.sticky small{display:none;font-size:16px;font-weight:500;color:#CFC9BE}
+.sticky > span:first-child{display:flex;flex-direction:column;color:#FFF;font-weight:700;font-size:20px;line-height:1.15;white-space:nowrap}
+.sticky small{display:block;font-size:16px;font-weight:500;line-height:1.25;color:#CFC9BE}
+.sticky small span{display:none}
 .sticky .btn{min-height:48px;padding:0 16px;font-size:16px}
 .sticky-btns{display:flex;gap:8px;flex-shrink:0}
 .sticky .btn-od{padding:0 14px;gap:6px}
-@media (min-width:420px){.sticky small{display:block}}
+@media (min-width:480px){.sticky small span{display:inline}}
+@media (max-width:399px){.sticky{padding-left:12px;padding-right:12px}.sticky .btn-od{padding:0 12px}.sticky-btns{gap:6px}}
+@media (max-width:359px){.sticky .btn-od{font-size:0;gap:0;min-width:48px;padding:0}}
 
 @media (min-width:700px){
 .deux{grid-template-columns:1fr 1fr;gap:24px}
