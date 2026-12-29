@@ -100,6 +100,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .etapes strong{display:block;color:#141414}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
 .photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid #141414;border-radius:12px}
+.legende{margin-top:10px}
 .carte{border:2px solid #141414;border-radius:20px;background:#FFF;padding:18px;display:flex;flex-direction:column;gap:8px}
 .band .carte,.band .stage{background:#F6F2EA}
 .carte p{margin:0;color:#3A3631}
