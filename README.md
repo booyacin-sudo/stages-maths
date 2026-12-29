@@ -29,6 +29,7 @@ Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 - `images/python-*.webp`, `images/partage-python.png` : visuels de la page Python
 - `js/stages.js` : état des groupes, prix envoyé et liens de paiement
 - `js/mesure.js` : compteur de visites GoatCounter (sans cookie) et pixel Meta, chargé seulement après accord dans le bandeau cookies
+- `js/compteur.js` : le script du compteur GoatCounter, copie exacte de `count.v5.js` (version figée du 9 juin 2025, empreinte publiée par GoatCounter vérifiée), hébergée sur le site depuis le 29 déc. 2026 pour ne dépendre d'aucun autre serveur. Les visites partent toujours vers stages-maths.goatcounter.com. Ne pas le modifier
 - `css/site.css` : styles de toutes les pages
 - `images/stage-*.jpg|webp` : vraies photos d'un stage. Règle de Yacin : aucun visage visible. `stage-salle` est la seule photo large : les visages y sont masqués par le logo rond et l'enseigne du local est hors cadre. Les trois autres sont des recadrages sans visage.
 - `images/partage-stages-2027.png` : image affichée quand on partage un lien

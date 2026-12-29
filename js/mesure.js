@@ -14,7 +14,7 @@
   if (COMPTEUR) {
     var gc = document.createElement('script');
     gc.async = true;
-    gc.src = 'https://gc.zgo.at/count.js';
+    gc.src = '/js/compteur.js?v=5';   // copie de count.v5.js de GoatCounter, hébergée ici : le compteur ne charge plus de script depuis un autre serveur
     gc.setAttribute('data-goatcounter', 'https://' + COMPTEUR + '.goatcounter.com/count');
     document.head.appendChild(gc);
   }
