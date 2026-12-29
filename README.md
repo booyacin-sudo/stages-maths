@@ -37,6 +37,8 @@ Aucun tarif réduit. Le stage a lieu quel que soit le nombre d'inscrits.
 
 ## Groupe complet, places restantes, lien de paiement
 
+**Prochain stage** : sur l'accueil, la carte du prochain stage (le premier, dans l'ordre des dates, qui n'a pas commencé et n'est pas complet) porte un contour orange et l'étiquette « Prochain stage ». C'est automatique : `js/stages.js` compare la date du jour à l'attribut `data-debut` de chaque carte. Pour un nouveau stage, il suffit de mettre `data-debut="AAAA-MM-JJ"` sur sa carte.
+
 Tout se règle dans `js/stages.js` :
 
 - `complet: true` : le bouton « Réserver » devient « Complet » et le choix est bloqué dans le formulaire (à faire au 7e inscrit) ;

@@ -115,6 +115,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C4
 .pli details[open] .plus i{background:#141414}
 .pli details[open] .plus i::before{border-color:#FFF;transform:translateY(3px) rotate(225deg)}
 .pli .infos{margin-top:12px}
+.pli.prochain{border-color:#E8481E;box-shadow:0 0 0 1px #E8481E;position:relative;padding-top:26px}
+.pli .etq{position:absolute;top:-15px;left:16px;display:inline-flex;align-items:center;min-height:28px;padding:0 14px;border-radius:999px;background:#C43A12;color:#FFF;font-weight:700;font-size:16px;line-height:1.2}
+@media (min-width:700px){.plis-3 .pli{padding-top:26px}}
 .sec.suite{padding-top:0;padding-bottom:0}
 .sec.suite .plis{margin-top:16px}
 .sec.suite > .plis:first-child{margin-top:0}

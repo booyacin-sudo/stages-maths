@@ -46,6 +46,29 @@ var STAGES = {
       var tous = el.getAttribute('data-groupes').split(' ').every(function (g) { return STAGES[g] && STAGES[g].complet; });
       if (tous) { el.textContent = 'Complet'; el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.style.opacity = '.6'; }
     });
+    /* Carte du prochain stage (accueil) : la première carte, dans l'ordre des dates, dont le stage n'a pas commencé
+       et qui n'est pas complète. Elle porte le contour orange et l'étiquette « Prochain stage ».
+       Ça change tout seul avec la date du jour (attribut data-debut de chaque carte). */
+    var d = new Date(), jour = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var prochaine = null;
+    [].slice.call(document.querySelectorAll('.pli[data-debut]')).sort(function (x, y) {
+      return x.getAttribute('data-debut') < y.getAttribute('data-debut') ? -1 : 1;
+    }).forEach(function (c) {
+      var b = c.querySelector('a[data-groupe],a[data-groupes]');
+      var cles = b ? (b.getAttribute('data-groupe') || b.getAttribute('data-groupes')).split(' ') : [];
+      var plein = cles.length > 0 && cles.every(function (g) { return STAGES[g] && STAGES[g].complet; });
+      if (!prochaine && c.getAttribute('data-debut') > jour && !plein) prochaine = c;
+    });
+    document.querySelectorAll('.pli.prochain').forEach(function (c) {
+      if (c === prochaine) return;
+      c.classList.remove('prochain');
+      var e = c.querySelector('.etq'); if (e) e.parentNode.removeChild(e);
+    });
+    if (prochaine && !prochaine.classList.contains('prochain')) {
+      prochaine.classList.add('prochain');
+      var etq = document.createElement('span'); etq.className = 'etq'; etq.textContent = 'Prochain stage';
+      prochaine.insertBefore(etq, prochaine.firstChild);
+    }
     /* Lien direct vers une classe (page lycée) : la liste des chapitres s'ouvre */
     function ouvrirClasse() {
       var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
