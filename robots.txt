@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /python/python-au-lycee-cours.pdf
+Disallow: /epreuve-anticipee-maths/extrait-epreuve-anticipee-maths.pdf
 
 Sitemap: https://stages-maths.fr/sitemap.xml

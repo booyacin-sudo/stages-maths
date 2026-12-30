@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Épreuve anticipée de maths : l'e-book de première spécialité</title>
+<meta name="description" content="Les 12 chapitres de maths de première spécialité en méthodes pas à pas : 457 exercices corrigés, 12 sujets bilan notés, un PDF de 337 pages fait pour le téléphone. 19 €, sans abonnement.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://stages-maths.fr/epreuve-anticipee-maths/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/epreuve-anticipee-maths/">
+<meta property="og:title" content="Épreuve anticipée de maths : l'e-book de première spécialité">
+<meta property="og:description" content="12 chapitres en méthodes pas à pas, 457 exercices corrigés, 12 sujets bilan. Un PDF fait pour le téléphone, 19 €.">
+<meta property="og:image" content="https://stages-maths.fr/images/partage-ebook-ea.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maths, l'épreuve anticipée : l'e-book de première spécialité, 19 €">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261229v">
+<style>
+.eb-hero{padding-top:8px;padding-bottom:36px;display:grid;gap:22px}
+.eb-hero h1{margin:0;font-size:clamp(2.15rem,9.6vw,4rem);line-height:1.13}
+.eb-hero .lead{margin-top:14px}
+.prix-etq{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:10px;background:#141414;color:#FFF;font-weight:700;font-size:16px}
+.chiffres{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.chiffres li{background:#FFF;border:2px solid #141414;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.25;font-weight:600;color:#3A3631}
+.chiffres strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:#E8481E}
+.form{background:#FFF;border:2px solid #141414;border-radius:20px;padding:18px;display:grid;gap:16px;min-width:0}
+.form h2{margin:0;font-size:26px;line-height:1.15}
+.form p{margin:0}
+.champ{display:grid;gap:6px;min-width:0}
+.champ > label{font-weight:700;font-size:17px}
+.champ input,.champ select{font:inherit;font-size:17px;color:#141414;background:#FFF;border:2px solid #141414;border-radius:12px;padding:12px 14px;min-height:54px;width:100%}
+.champ input:focus,.champ select:focus{outline:3px solid #E8481E;outline-offset:0}
+.champ [aria-invalid=true]{border-color:#B3261E}
+.err{margin:0;color:#B3261E;font-weight:600;font-size:16px}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#btn-payer[disabled]{opacity:.6;cursor:wait}
+.info{border:2px solid #141414;border-radius:14px;background:#F6F2EA;padding:14px;font-weight:600}
+.auteur{margin:12px 0 0;font-weight:600;font-size:16px;color:#141414}
+.prix-detail{font-weight:600;font-size:16px;color:#141414;text-align:center}
+.coches{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.coches li{position:relative;padding-left:30px;font-weight:600;font-size:16px;line-height:1.35;color:#141414}
+.coches li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#141414 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6' fill='none' stroke='%23FFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.ou{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;color:#5A554C}
+.ou::before,.ou::after{content:"";flex:1;border-top:1.5px dashed #B8B0A3}
+#btn-extrait[disabled]{opacity:.6;cursor:wait}
+.nb{white-space:nowrap}
+.bloc-achat{display:grid;gap:16px;min-width:0}
+.bloc-achat .btn{padding-left:14px;padding-right:14px}
+.offre{display:grid;gap:12px;min-width:0;border:3px solid #E8481E;border-radius:18px;background:#FFF1EA;padding:16px}
+.offre h3{margin:0;font-size:24px;line-height:1.15}
+.gratuit{justify-self:start;padding:3px 12px;border-radius:10px;background:#C43A12;color:#FFF;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.offre p{font-weight:500;font-size:16px;line-height:1.4;color:#141414}
+.btn-ex{background:#C43A12;border-color:#C43A12;color:#FFF}
+.btn-ex:hover{background:#141414;border-color:#141414;color:#FFF}
+.offre .btn{padding-left:14px;padding-right:14px}
+.offre .info{border:0;background:none;padding:0}
+.hero-ex{margin:16px 0 0}
+.hero-ex .btn{width:100%}
+.hero-ex small{display:block;margin-top:6px;font-size:16px;font-weight:500;color:#3A3631}
+.sticky .btn-od{font-size:16px}
+@media (max-width:379px){.sticky > span:first-child small{display:none}.sticky .btn{padding:0 12px}}
+@media (max-width:359px){.sticky > span:first-child{display:none}.sticky .btn-od{font-size:16px;min-width:0;padding:0 12px}.sticky-btns{flex:1}.sticky-btns .btn{flex:1}}
+@media (min-width:861px){.hero-ex .btn{width:auto}}
+.pourquoi{margin-top:24px;border:2px solid #141414;border-radius:20px;background:#F6F2EA;padding:18px}
+.pourquoi h3{margin:0}
+.extrait{margin-top:28px;min-width:0}
+.extrait h3{margin:0}
+.rail{display:flex;gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;min-width:0}
+.rail:focus-visible{outline:3px solid #E8481E;outline-offset:4px}
+.page{flex:0 0 78%;max-width:340px;margin:0;scroll-snap-align:start;display:grid;gap:8px;align-content:start;min-width:0}
+.voir{display:block;width:100%;padding:0;border:2px solid #141414;border-radius:14px;background:#FFF;overflow:hidden;cursor:zoom-in}
+.voir img{display:block;width:100%;height:auto}
+.page figcaption{font-size:16px;color:#3A3631;line-height:1.3}
+.rail-nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.zoom{position:fixed;inset:0;z-index:60;background:#141414;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom img{display:block;width:max(100%,1000px);height:auto;margin:0 auto;background:#FFF}
+.zoom-fermer{position:fixed;top:10px;right:10px;z-index:61;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #FFF;background:#141414;color:#FFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.bref{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.bref li{background:#FFF;border:2px solid #141414;border-radius:14px;padding:12px}
+.bref strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;line-height:1.15;color:#141414}
+.bref span{display:block;margin-top:4px;font-size:16px;line-height:1.3;color:#3A3631}
+.liste-chap{margin-top:28px}
+.liste-chap h3{margin:0}
+@media (min-width:700px){.form{padding:28px}.pourquoi{padding:28px}.page{flex-basis:300px}.liste-chap .chapitres{columns:2;column-gap:40px}}
+@media (min-width:861px){.eb-hero{padding-top:24px;padding-bottom:64px;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}.eb-hero h1{font-size:clamp(2.6rem,5vw,4rem)}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://stages-maths.fr/epreuve-anticipee-maths/",
+   "url": "https://stages-maths.fr/epreuve-anticipee-maths/",
+   "name": "Épreuve anticipée de maths : l'e-book de première spécialité",
+   "description": "Les 12 chapitres de maths de première spécialité en méthodes pas à pas : 457 exercices corrigés, 12 sujets bilan notés, un PDF de 337 pages fait pour le téléphone. 19 €, sans abonnement.",
+   "inLanguage": "fr-FR",
+   "isPartOf": { "@id": "https://stages-maths.fr/#site" },
+   "about": { "@id": "https://stages-maths.fr/#organisation" }
+  },
+  {
+   "@type": "Product",
+   "name": "Maths, l'épreuve anticipée : e-book de première spécialité",
+   "description": "Les 12 chapitres de maths de première spécialité en méthodes pas à pas : 457 exercices corrigés, 12 sujets bilan notés, un PDF de 337 pages fait pour le téléphone. 19 €, sans abonnement.",
+   "image": "https://stages-maths.fr/images/ebook-ea-couverture.webp",
+   "brand": { "@id": "https://stages-maths.fr/#organisation" },
+   "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "EUR", "url": "https://stages-maths.fr/epreuve-anticipee-maths/" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://stages-maths.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "E-book épreuve anticipée", "item": "https://stages-maths.fr/epreuve-anticipee-maths/" }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/js/mesure.js?v=20261229u" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="/">
+<span class="brand-logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"></path><path d="M4 20V4"></path><path d="M4 17c4 0 5-11 9-11s4 7 7 7"></path></svg></span>
+<span class="brand-txt"><span class="d brand-name">Stages Maths &amp; Physique</span><span class="brand-sub">Bron · 69500</span></span>
+</a>
+<nav class="nav-links" aria-label="Menu principal">
+<a class="navlink" href="/">Accueil</a>
+<a class="navlink" href="/#hiver">Stage d'hiver</a>
+<a class="navlink" href="/stage-printemps-bron/">Stage de printemps</a>
+<a class="navlink" href="/stage-maths-college-bron/">Collège</a>
+<a class="navlink" href="/stage-maths-lycee-bron/">Lycée</a>
+<a class="navlink" href="/#questions">Questions</a>
+</nav>
+<a class="btn btn-y btn-sm" href="/inscription/?groupe=hiver-2027">Réserver</a>
+<details class="menu"><summary>Menu</summary>
+<nav aria-label="Menu du téléphone">
+<a href="/">Accueil</a>
+<a href="/#hiver">Stage d'hiver</a>
+<a href="/stage-printemps-bron/">Stage de printemps</a>
+<a href="/stage-maths-college-bron/">Collège</a>
+<a href="/stage-maths-lycee-bron/">Lycée</a>
+<a href="/python/">Python au lycée (gratuit)</a>
+<a href="/epreuve-anticipee-maths/" aria-current="page">E-book épreuve anticipée</a>
+<a href="/#questions">Questions</a>
+</nav></details>
+</div>
+</header>
+
+<main>
+<p class="wrap crumbs"><a href="/">Accueil</a> › <span class="nb">E-book</span> épreuve anticipée</p>
+<div class="wrap eb-hero">
+<div>
+<p class="prix-etq"><span class="nb">E-book</span> · 19&#160;€</p>
+<h1 class="d">Épreuve anticipée de maths&#160;: tout pour la <span class="mark">préparer</span></h1>
+<p class="lead">Pour chaque type de question&#160;: <strong>la méthode pas à pas</strong>, ses exercices et leurs corrigés détaillés. Les 12 chapitres de première spécialité, en PDF pour téléphone.</p>
+<p class="hero-ex"><a class="btn btn-ex" href="#extrait-gratuit">Recevoir l'extrait gratuit</a><small>12 pages en PDF, pour essayer avant d'acheter.</small></p>
+<p class="auteur">Écrit par un professeur de maths en poste, pour les élèves des stages Stages Maths.</p>
+<ul class="chiffres">
+<li><strong>12</strong>chapitres, 337 pages</li>
+<li><strong>457</strong>exercices corrigés</li>
+<li><strong>170</strong>méthodes pas à pas</li>
+<li><strong>12</strong>sujets bilan notés</li>
+</ul>
+</div>
+
+<div id="commande">
+<form class="form" id="form-ebook" novalidate>
+<h2 class="d" id="form-titre">Recevoir <span class="nb">l'e-book</span></h2>
+<p id="form-intro">Remplis ces trois lignes, paie 19&#160;€ par carte&#160;: <span class="nb">l'e-book</span> t'est envoyé à ton adresse mail.</p>
+<div class="champ">
+<label for="f-mail">Adresse mail</label>
+<input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-mail">
+<p class="err" id="e-mail" hidden>Cette adresse ne semble pas complète. Exemple&#160;: prenom@exemple.fr</p>
+</div>
+<div class="champ">
+<label for="f-cp">Code postal</label>
+<input id="f-cp" name="code_postal" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" pattern="[0-9]{5}" required aria-describedby="e-cp">
+<p class="err" id="e-cp" hidden>Indique ton code postal, 5 chiffres. Exemple&#160;: 69500</p>
+</div>
+<div class="champ">
+<label for="f-profil">Tu es…</label>
+<select id="f-profil" name="profil" required aria-describedby="e-profil">
+<option value="">Choisir</option>
+<option>En première</option>
+<option>Parent d'élève</option>
+<option>Enseignant</option>
+<option>Autre</option>
+</select>
+<p class="err" id="e-profil" hidden>Choisis une ligne dans la liste.</p>
+</div>
+<div class="piege" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="bloc-achat" id="bloc-achat">
+<button class="btn btn-y btn-plein" id="btn-payer" type="submit"><span>Acheter <span class="nb">l'e-book</span> ·&#160;19&#160;€</span></button>
+<p class="info" id="pas-ouvert" hidden tabindex="-1">La vente n'est pas encore ouverte. Ton adresse n'a pas été enregistrée.</p>
+<p class="info" id="souci" hidden tabindex="-1">Le paiement n'a pas pu s'ouvrir. Réessaie dans un instant. Si ça continue, écris à <a href="mailto:stages.maths.lyon@gmail.com">stages.maths.lyon@gmail.com</a>.</p>
+<p class="prix-detail">19&#160;€ pour les 12 chapitres, soit environ 1,60&#160;€ par chapitre.</p>
+<ul class="coches">
+<li>Paiement sécurisé par carte, chez SumUp</li>
+<li>PDF envoyé par mail dans les minutes qui suivent</li>
+<li>Un seul paiement, pas d'abonnement</li>
+</ul>
+</div>
+<p class="ou" aria-hidden="true"><span>ou</span></p>
+<div class="offre" id="extrait-gratuit">
+<span class="gratuit">Gratuit</span>
+<h3 class="d">Essaie avant d'acheter</h3>
+<p>Un extrait de 12 pages en PDF&#160;: le début du chapitre&#160;01, avec une compétence complète et ses corrigés.</p>
+<button class="btn btn-ex btn-plein" id="btn-extrait" type="button">Recevoir l'extrait gratuit</button>
+<div class="info" id="extrait-pret" hidden tabindex="-1">
+<p style="margin:0 0 10px;font-weight:700">C'est à toi&#160;: l'extrait reste ouvert sur cet appareil.</p>
+<p id="extrait-mail" hidden style="margin:0 0 10px">Il vient aussi de partir à ton adresse mail.</p>
+<a class="btn btn-ex btn-plein" id="lien-extrait" href="/epreuve-anticipee-maths/extrait-epreuve-anticipee-maths.pdf" target="_blank" rel="noopener">Ouvrir l'extrait (PDF, 12&#160;pages)</a><!--note-apercu-->
+</div>
+</div>
+<p class="petit">Ton adresse sert à t'envoyer <span class="nb">l'e-book</span> et, s'il est corrigé, sa mise à jour&#160;; ton code postal, à savoir si nos stages de Bron sont près de chez toi. Si tu demandes l'extrait, ton adresse sert aussi à t'envoyer, de temps en temps, nos fiches gratuites et les dates des stages&#160;: un simple message suffit pour ne plus rien recevoir. Tu es mineur&#160;? Fais le paiement avec un parent. <a href="/mentions-legales/">Mentions légales</a></p>
+</form>
+</div>
+</div>
+
+<section class="band">
+<div class="wrap sec">
+<h2 class="d">Ce qu'il y a dedans</h2>
+<div class="deux apres">
+<div class="carte">
+<h3 class="d">Dans chaque chapitre</h3>
+<ul class="points" style="margin-top:8px">
+<li><strong>Un test de départ</strong> de 6 questions, pour savoir quoi revoir avant de commencer.</li>
+<li><strong>La synthèse en images</strong>&#160;: le cours en deux ou trois pages, avec un schéma par compétence.</li>
+<li><strong>Des méthodes pas à pas</strong>&#160;: ce que l'énoncé donne, ce qu'on te demande, les étapes numérotées et un exemple rédigé.</li>
+<li><strong>Les exercices de chaque méthode</strong>, puis des exercices où c'est à toi de choisir la méthode.</li>
+<li><strong>Un sujet bilan noté sur 10</strong>, avec son barème, à faire en temps limité.</li>
+</ul>
+</div>
+<div class="carte">
+<h3 class="d">Un PDF fait pour le téléphone</h3>
+<ul class="points" style="margin-top:8px">
+<li><strong>Un bouton «&#160;Corrigé&#160;»</strong> à côté de chaque exercice, un bouton «&#160;Énoncé&#160;» pour revenir.</li>
+<li><strong>Des corrigés calés sur les méthodes</strong>&#160;: chaque étape porte son numéro, tu vois où ta copie s'écarte. Un clic sur le nom de la méthode l'ouvre.</li>
+<li><strong>Un sommaire cliquable</strong> des 12 chapitres et de leurs 74 compétences.</li>
+<li><strong>Sans calculatrice</strong>, comme à l'épreuve.</li>
+<li><strong>Des questions de sujets officiels</strong>&#160;: les trois sujets 2026 de l'épreuve anticipée et les deux sujets zéro, avec leur source. Les autres exercices sont écrits sur le même modèle.</li>
+</ul>
+</div>
+</div>
+<div class="pourquoi">
+<h3 class="d">Pourquoi pas seulement des annales gratuites&#160;?</h3>
+<ul class="points" style="margin-top:8px">
+<li><strong>Tout est classé par compétence.</strong> Dans un sujet d'annales, les questions sont mélangées. Ici, chaque exercice travaille une seule méthode, puis viennent les exercices mélangés.</li>
+<li><strong>La méthode vient avant l'exercice.</strong> Un corrigé d'annales donne la réponse. Ici, tu as d'abord les étapes à suivre, et le corrigé reprend ces mêmes étapes, numérotées.</li>
+<li><strong>Tu vois où tu t'es trompé.</strong> Si ton résultat est faux, le numéro de l'étape te montre où ta copie s'écarte.</li>
+</ul>
+<p class="petit" style="margin-top:14px">Les annales restent utiles&#160;: chaque chapitre se termine par un sujet bilan, et les questions tirées des sujets officiels portent leur source.</p>
+</div>
+<div class="extrait" id="extrait">
+<h3 class="d">Feuillette un extrait</h3>
+<p class="intro">Six pages du livre, dont une compétence du chapitre&#160;01 avec ses corrigés. Touche une page pour l'agrandir.</p>
+<div class="rail" id="rail" tabindex="0" aria-label="Pages de l'extrait, à faire défiler">
+<figure class="page"><button type="button" class="voir" data-src="/images/ebook-ea-couverture.webp" data-alt="Couverture de l'e-book « Maths, l'épreuve anticipée »" aria-label="Agrandir : La couverture"><img src="/images/ebook-ea-couverture.webp" width="640" height="905" loading="lazy" alt="Couverture de l'e-book « Maths, l'épreuve anticipée »"></button><figcaption>1 / 6 · La couverture</figcaption></figure>
+<figure class="page"><button type="button" class="voir" data-src="/images/ebook-ea-extrait-1.webp" data-alt="Première page du chapitre Suites numériques : ce que tu dois savoir faire, durée de chaque partie" aria-label="Agrandir : Chapitre 01 · la vue d'ensemble"><img src="/images/ebook-ea-extrait-1.webp" width="1100" height="1555" loading="lazy" alt="Première page du chapitre Suites numériques : ce que tu dois savoir faire, durée de chaque partie"></button><figcaption>2 / 6 · Chapitre 01 · la vue d'ensemble</figcaption></figure>
+<figure class="page"><button type="button" class="voir" data-src="/images/ebook-ea-extrait-2.webp" data-alt="La synthèse en images du chapitre Suites numériques" aria-label="Agrandir : La synthèse en images"><img src="/images/ebook-ea-extrait-2.webp" width="1100" height="1555" loading="lazy" alt="La synthèse en images du chapitre Suites numériques"></button><figcaption>3 / 6 · La synthèse en images</figcaption></figure>
+<figure class="page"><button type="button" class="voir" data-src="/images/ebook-ea-extrait-3.webp" data-alt="Compétence C1 : une méthode pas à pas, son exemple rédigé et ses premiers exercices" aria-label="Agrandir : Une méthode et ses exercices"><img src="/images/ebook-ea-extrait-3.webp" width="1100" height="1555" loading="lazy" alt="Compétence C1 : une méthode pas à pas, son exemple rédigé et ses premiers exercices"></button><figcaption>4 / 6 · Une méthode et ses exercices</figcaption></figure>
+<figure class="page"><button type="button" class="voir" data-src="/images/ebook-ea-extrait-4.webp" data-alt="Méthode suivante, avec des exercices tirés des sujets 2026 et le bouton Corrigé" aria-label="Agrandir : Des exercices de sujets 2026"><img src="/images/ebook-ea-extrait-4.webp" width="1100" height="1555" loading="lazy" alt="Méthode suivante, avec des exercices tirés des sujets 2026 et le bouton Corrigé"></button><figcaption>5 / 6 · Des exercices de sujets 2026</figcaption></figure>
+<figure class="page"><button type="button" class="voir" data-src="/images/ebook-ea-extrait-5.webp" data-alt="Première page des corrigés détaillés, avec les numéros d'étapes et le bouton Énoncé" aria-label="Agrandir : Les corrigés détaillés"><img src="/images/ebook-ea-extrait-5.webp" width="1100" height="1555" loading="lazy" alt="Première page des corrigés détaillés, avec les numéros d'étapes et le bouton Énoncé"></button><figcaption>6 / 6 · Les corrigés détaillés</figcaption></figure>
+</div>
+<p class="rail-nav"><button type="button" class="btn btn-o btn-sm" id="rail-prec">← Page précédente</button><button type="button" class="btn btn-o btn-sm" id="rail-suiv">Page suivante →</button></p>
+<p class="intro">Pour essayer sur papier&#160;: l'extrait complet fait 12 pages, en PDF, et il est gratuit.</p>
+<p class="actions" style="margin-top:12px"><a class="btn btn-ex" href="#extrait-gratuit">Recevoir l'extrait gratuit</a></p>
+</div>
+<div class="liste-chap">
+<h3 class="d">Les 12 chapitres</h3>
+<ol class="chapitres"><li>Suites numériques</li><li>Second degré</li><li>Dérivation</li><li>Variations et extremums</li><li>Fonction exponentielle</li><li>Trigonométrie</li><li>Produit scalaire</li><li>Géométrie repérée</li><li>Probabilités conditionnelles et indépendance</li><li>Variables aléatoires</li><li>Automatismes de l'épreuve anticipée</li><li>Python, listes et logique</li></ol>
+</div>
+<p class="actions"><a class="btn btn-y" href="#commande"><span>Recevoir <span class="nb">l'e-book</span> · 19&#160;€</span></a></p>
+</div>
+</section>
+
+<section>
+<div class="wrap sec">
+<h2 class="d">L'épreuve en bref</h2>
+<div class="deux apres">
+<ul class="bref">
+<li><strong>21 juin 2027</strong><span>Épreuve anticipée de maths, en fin de première</span></li>
+<li><strong>2 heures</strong><span>Sans calculatrice</span></li>
+<li><strong>Coefficient 2</strong><span>Elle compte pour le bac</span></li>
+<li><strong>Deux parties</strong><span>Un QCM d'automatismes sur 6&#160;points, puis des exercices sur 14&#160;points</span></li>
+</ul>
+<div class="carte">
+<h3 class="d">Pour les parents</h3>
+<ul class="points" style="margin-top:8px">
+<li><strong>Votre enfant travaille seul</strong>&#160;: chaque méthode est expliquée pas à pas et chaque exercice a son corrigé détaillé.</li>
+<li><strong>Il sait où il en est</strong>&#160;: un test au début de chaque chapitre, un sujet noté sur 10 à la fin, et un tableau de bord pour suivre ses résultats.</li>
+<li><strong>19&#160;€, une seule fois</strong>, pour toute l'année de première. Pas d'abonnement.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap sec">
+<h2 class="d">Comment ça marche</h2>
+<ol class="etapes">
+<li><strong>Tu laisses ton adresse mail</strong>C'est à cette adresse que <span class="nb">l'e-book</span> est envoyé.</li>
+<li><strong>Tu paies 19&#160;€ par carte</strong>Sur la page de paiement sécurisée de SumUp. Un seul paiement, pas d'abonnement.</li>
+<li><strong>Tu reçois <span class="nb">l'e-book</span> par mail</strong>Dans les minutes qui suivent le paiement&#160;: un PDF de 337&#160;pages, à lire sur téléphone, tablette ou ordinateur.</li>
+</ol>
+</div>
+</section>
+
+<section id="questions-ebook">
+<div class="wrap sec">
+<h2 class="d">Questions</h2>
+<div class="faq apres">
+<details><summary>Peut-on essayer avant d'acheter&#160;?</summary><p>Oui. Six pages sont à feuilleter sur cette page, et tu peux recevoir gratuitement un extrait de 12 pages en PDF&#160;: le début du chapitre&#160;01, avec une compétence complète et ses corrigés.</p></details>
+<details><summary>C'est pour quelle classe&#160;?</summary><p>Pour les élèves de première qui suivent la spécialité maths. <span class="nb">L'e-book</span> suit le programme en vigueur en 2026-2027 et prépare l'épreuve anticipée de maths&#160;: 2 heures, sans calculatrice.</p></details>
+<details><summary>Et sans la spécialité maths&#160;?</summary><p>Le programme de maths sans la spécialité est différent&#160;: il n'est pas traité dans cet <span class="nb">e-book</span>.</p></details>
+<details><summary>Faut-il l'imprimer&#160;?</summary><p>Non. Le PDF se lit sur téléphone, et les boutons font passer de l'exercice au corrigé, puis du corrigé à l'énoncé. Les pages sont au format A4&#160;: tu peux aussi en imprimer.</p></details>
+<details><summary>D'où viennent les exercices&#160;?</summary><p>Une partie vient des trois sujets 2026 de l'épreuve anticipée (Métropole, Asie, Centres étrangers) et des deux sujets zéro&#160;: la source est écrite à côté de l'exercice. Les autres sont des exercices type, écrits sur le même modèle.</p></details>
+<details><summary>Est-ce un abonnement&#160;?</summary><p>Non. Tu paies 19&#160;€ une seule fois et le fichier est à toi.</p></details>
+<details><summary>Je n'ai pas reçu <span class="nb">l'e-book</span>, que faire&#160;?</summary><p>Il arrive dans les minutes qui suivent le paiement. Regarde d'abord dans les courriers indésirables. S'il n'y est pas, écris à <a href="mailto:stages.maths.lyon@gmail.com">stages.maths.lyon@gmail.com</a> avec l'adresse utilisée pour le paiement.</p></details>
+</div>
+<p class="actions"><a class="btn btn-y" href="#commande"><span>Recevoir <span class="nb">l'e-book</span> · 19&#160;€</span></a></p>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap sec">
+<h2 class="d">Besoin d'un coup de pouce avant l'épreuve&#160;?</h2>
+<p class="intro">Stage lycée de juin à Bron&#160;: 6 séances de 3 heures les week-ends des 5-6, 12-13 et 19-20 juin 2027. La dernière a lieu la veille de l'épreuve anticipée. 7 élèves maximum.</p>
+<p class="actions"><a class="btn btn-yd" href="/#stage-lycee-juin">Voir le stage lycée de juin</a></p>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-in">
+<div class="f-tete">
+<div class="f-id"><span class="brand-logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"></path><path d="M4 20V4"></path><path d="M4 17c4 0 5-11 9-11s4 7 7 7"></path></svg></span><p><strong class="d">Stages Maths &amp; Physique</strong>Remise à niveau collège et lycée<br>6 rue Edison, 69500 Bron</p></div>
+<div class="f-contact">
+<a class="f-btn f-btn-1" href="tel:+33661357800"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>06 61 35 78 00</a>
+<a class="f-btn" href="mailto:stages.maths.lyon@gmail.com"><svg class="f-m" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>stages.maths.lyon@gmail.com</a>
+</div>
+</div>
+<nav class="f-nav" aria-label="Pied de page">
+<div><p class="f-t">Les stages</p>
+<a href="/#hiver"><span>Stage d'hiver</span><small>17–21 février</small></a>
+<a href="/stage-printemps-bron/"><span>Stage de printemps</span><small>10–14 avril</small></a>
+<a href="/#stage-ascension"><span>Stage de l'Ascension</span><small>6–9 mai</small></a>
+<a href="/#stage-lycee-juin"><span>Stage lycée de juin</span><small>5–20 juin</small></a>
+<a href="/#stage-brevet"><span>Stage du brevet</span><small>12–27 juin</small></a>
+</div>
+<div><p class="f-t">Par niveau et gratuit</p>
+<a href="/stage-maths-college-bron/"><span>Collège</span></a>
+<a href="/stage-maths-lycee-bron/"><span>Lycée</span></a>
+<a href="/python/"><span>Python au lycée (gratuit)</span></a>
+<a href="/epreuve-anticipee-maths/"><span>E-book épreuve anticipée</span></a>
+</div>
+</nav>
+<div class="f-bas"><span class="f-soc"><a class="f-rond" href="https://www.facebook.com/profile.php?id=61597347890513" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.200-.1-2.300-.1-2.300 0-3.800 1.400-3.800 3.900v2.300H8v3h2.500V21z"></path></svg></a><a class="f-rond" href="https://www.instagram.com/stages.maths.bron/" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.200" cy="6.800" r=".6" fill="currentColor"></circle></svg></a></span><a class="f-ml" href="/mentions-legales/">Mentions légales</a></div>
+</div>
+</footer>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Page agrandie">
+<button type="button" class="zoom-fermer" id="zoom-fermer">Fermer ✕</button>
+<img id="zoom-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+</div>
+
+<div class="sticky">
+<span><small>E-book<span> · épreuve anticipée</span></small>19&#160;€</span>
+<span class="sticky-btns">
+<a class="btn btn-od" href="#extrait-gratuit">Extrait gratuit</a>
+<a class="btn btn-yd" href="#commande">Acheter</a>
+</span>
+</div>
+
+<script>
+(function () {
+  /* Extrait : boutons et flèches du clavier font défiler d'une page ; un appui sur une page l'agrandit. */
+  var rail = document.getElementById('rail');
+  var zoom = document.getElementById('zoom');
+  var zoomImg = document.getElementById('zoom-img');
+  var dernier = null;
+  function pas(sens) {
+    var p = rail.querySelector('.page'); if (!p) return;
+    var l = p.getBoundingClientRect().width + 14;
+    try { rail.scrollTo({ left: rail.scrollLeft + sens * l, behavior: 'smooth' }); } catch (x) { rail.scrollLeft += sens * l; }
+  }
+  document.getElementById('rail-prec').addEventListener('click', function () { pas(-1); });
+  document.getElementById('rail-suiv').addEventListener('click', function () { pas(1); });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); pas(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pas(-1); }
+  });
+  function fermer() {
+    zoom.hidden = true; document.documentElement.style.overflow = '';
+    if (dernier) { try { dernier.focus({ preventScroll: true }); } catch (x) {} }
+  }
+  Array.prototype.forEach.call(rail.querySelectorAll('.voir'), function (b) {
+    b.addEventListener('click', function () {
+      dernier = b;
+      zoomImg.src = b.getAttribute('data-src'); zoomImg.alt = b.getAttribute('data-alt');
+      zoom.hidden = false; zoom.scrollTop = 0; zoom.scrollLeft = 0; document.documentElement.style.overflow = 'hidden';
+      try { document.getElementById('zoom-fermer').focus({ preventScroll: true }); } catch (x) {}
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'ebook-extrait-agrandi', title: 'E-book : page de l\'extrait agrandie', event: true }); } catch (x) {}
+    });
+  });
+  document.getElementById('zoom-fermer').addEventListener('click', fermer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !zoom.hidden) fermer(); });
+})();
+(function () {
+  /* Adresse du service de vente (Google Apps Script, voir le README). Vide : la vente n'est pas ouverte et rien n'est envoyé.
+     Le service crée le paiement SumUp de l'acheteur, vérifie qu'il est payé, envoie l'e-book par mail et tient la liste. */
+  var SERVICE = 'https://script.google.com/macros/s/AKfycbzwmiHDqT7iPYsbP0moMiYl2m1-clOjeZ050czKMLGWbjTjUij7xP0TKu0uBw1mCTytSg/exec';
+  function appeler(d) {
+    /* Envoi en texte simple : le navigateur ne fait pas de demande préalable et la réponse reste lisible. */
+    var c = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (c) c.abort(); }, 25000);
+    return fetch(SERVICE, { method: 'POST', body: JSON.stringify(d), signal: c ? c.signal : undefined })
+      .then(function (r) { clearTimeout(t); return r.json(); });
+  }
+
+  var form = document.getElementById('form-ebook');
+  var bouton = document.getElementById('btn-payer');
+  var mail = document.getElementById('f-mail');
+  var profil = document.getElementById('f-profil');
+  var cp = document.getElementById('f-cp');
+  var pasOuvert = document.getElementById('pas-ouvert');
+  var souci = document.getElementById('souci');
+  var LIBELLE = bouton.innerHTML;
+
+  function compter(chemin, titre) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: chemin, title: titre, event: true }); } catch (x) {}
+  }
+  /* Code postal : on ne garde que les chiffres, 5 au plus (« 69 500 » devient « 69500 »). */
+  cp.addEventListener('input', function () { var v = cp.value.replace(/\D/g, '').slice(0, 5); if (v !== cp.value) cp.value = v; });
+
+  var CONTROLES = [
+    [mail, 'e-mail', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }],
+    [cp, 'e-cp', function (v) { return /^\d{5}$/.test(v); }],
+    [profil, 'e-profil', function (v) { return !!v; }]
+  ];
+  function verifier(c) {
+    var ok = c[2](c[0].value || '');
+    document.getElementById(c[1]).hidden = ok;
+    if (ok) c[0].removeAttribute('aria-invalid'); else c[0].setAttribute('aria-invalid', 'true');
+    return ok;
+  }
+  CONTROLES.forEach(function (c) {
+    c[0].addEventListener('input', function () { if (c[0].hasAttribute('aria-invalid')) verifier(c); });
+  });
+
+  /* Extrait gratuit : mêmes trois champs. Le service note l'adresse et envoie le PDF par mail ; le lien s'affiche de toute façon
+     et reste affiché sur cet appareil. Une panne d'envoi ne bloque pas l'élève. */
+  var CLE_EXTRAIT = 'sm-ebook-extrait';
+  var btnExtrait = document.getElementById('btn-extrait');
+  var extraitPret = document.getElementById('extrait-pret');
+  function montrerExtrait(deplacer) {
+    btnExtrait.hidden = true; extraitPret.hidden = false;
+    if (deplacer) { try { extraitPret.focus({ preventScroll: true }); extraitPret.scrollIntoView({ block: 'center' }); } catch (x) {} }
+  }
+  try { if (localStorage.getItem(CLE_EXTRAIT)) montrerExtrait(false); } catch (x) {}
+  /* Qui choisit « extrait gratuit » arrive sur un formulaire où l'extrait passe en premier ; « acheter » remet l'ordre de départ. */
+  var offre = document.getElementById('extrait-gratuit');
+  var achat = document.getElementById('bloc-achat');
+  var ou = form.querySelector('.ou');
+  var titre = document.getElementById('form-titre');
+  var intro = document.getElementById('form-intro');
+  var INTRO_ACHAT = intro.innerHTML;
+  function ordre(extrait) {
+    if (extrait) { form.insertBefore(offre, achat); form.insertBefore(ou, achat); }
+    else { form.insertBefore(achat, offre); form.insertBefore(ou, offre); }
+    titre.textContent = extrait ? "Recevoir l'extrait gratuit" : "Recevoir l'e-book";
+    if (extrait) intro.textContent = "Remplis ces trois lignes : l'extrait de 12 pages s'ouvre tout de suite. C'est gratuit.";
+    else intro.innerHTML = INTRO_ACHAT;
+  }
+  function versFormulaire() { try { document.getElementById('commande').scrollIntoView(); } catch (x) {} }
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#extrait-gratuit"]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); ordre(true); versFormulaire(); compter('ebook-extrait-choisi', 'E-book : extrait choisi'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#commande"]'), function (a) {
+    a.addEventListener('click', function () { ordre(false); });
+  });
+  if (location.hash === '#extrait-gratuit') { ordre(true); versFormulaire(); }
+  btnExtrait.addEventListener('click', function () {
+    var premier = null;
+    CONTROLES.forEach(function (c) { if (!verifier(c) && !premier) premier = c[0]; });
+    if (premier) { premier.focus(); return; }
+    if (form.elements._honey.value) { montrerExtrait(true); return; }   /* robot : rien n'est envoyé */
+    btnExtrait.disabled = true; btnExtrait.textContent = 'Un instant…';
+    var fini = false;
+    var fin = function () { if (fini) return; fini = true; try { localStorage.setItem(CLE_EXTRAIT, '1'); } catch (x) {} montrerExtrait(true); };
+    compter('ebook-extrait-demande', 'E-book : extrait demandé');
+    if (!SERVICE) { fin(); return; }   /* service pas encore branché : rien n'est envoyé */
+    try { if (window.fbq) window.fbq('track', 'Lead'); } catch (x) {}
+    appeler({ action: 'extrait', email: mail.value.trim(), cp: cp.value, profil: profil.value }).then(function (r) {
+      if (r && r.ok && (r.envoi || r.deja)) document.getElementById('extrait-mail').hidden = false;
+      else compter('ebook-extrait-mail-echec', 'E-book : extrait pas parti par mail');
+      fin();
+    }, function () { compter('ebook-service-echec', 'E-book : service injoignable'); fin(); });
+    setTimeout(fin, 2500);
+  });
+  document.getElementById('lien-extrait').addEventListener('click', function () { compter('ebook-extrait-ouvert', 'E-book : extrait ouvert'); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var premier = null;
+    CONTROLES.forEach(function (c) { if (!verifier(c) && !premier) premier = c[0]; });
+    if (premier) { premier.focus(); return; }
+    if (form.elements._honey.value) return;   /* robot : rien n'est envoyé */
+    if (!SERVICE) { pasOuvert.hidden = false; try { pasOuvert.focus({ preventScroll: true }); } catch (x) {} return; }
+
+    souci.hidden = true;
+    bouton.disabled = true;
+    bouton.textContent = 'Un instant…';
+    compter('ebook-adresse-envoyee', 'E-book : adresse envoyée');
+    try { if (window.fbq) window.fbq('track', 'InitiateCheckout', { value: 19, currency: 'EUR' }); } catch (x) {}
+    var rate = function (raison) {
+      bouton.disabled = false; bouton.innerHTML = LIBELLE;
+      souci.hidden = false; try { souci.focus({ preventScroll: true }); } catch (x) {}
+      compter('ebook-paiement-pas-ouvert', 'E-book : paiement pas ouvert (' + raison + ')');
+    };
+    /* Le service répond par l'adresse de la page de paiement SumUp de cette commande : on n'y va que si c'est bien chez SumUp. */
+    appeler({ action: 'commander', email: mail.value.trim(), cp: cp.value, profil: profil.value }).then(function (r) {
+      if (r && r.ok && /^https:\/\/([a-z0-9-]+\.)*sumup\.com\//.test(r.url || '')) {
+        try { localStorage.setItem('sm-ebook-ref', r.ref); } catch (x) {}
+        window.location.href = r.url;
+      } else rate((r && r.erreur) || 'réponse');
+    }, function () { rate('service'); });
+  });
+  /* Retour par la flèche du navigateur : le bouton redevient utilisable. */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { bouton.disabled = false; bouton.innerHTML = LIBELLE; } });
+})();
+</script>
+</body>
+</html>
