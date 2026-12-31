@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilités conditionnelles et indépendance : cours, méthodes et exercices corrigés · première spécialité maths</title>
+<meta name="description" content="Probabilités conditionnelles et indépendance, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<link rel="canonical" href="/premiere-spe-maths/probabilites-conditionnelles/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/premiere-spe-maths/probabilites-conditionnelles/">
+<meta property="og:title" content="Probabilités conditionnelles et indépendance : cours, méthodes et exercices corrigés · première spécialité maths">
+<meta property="og:description" content="Probabilités conditionnelles et indépendance, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format("woff2")}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Charte Stages Maths, un seul thème clair. Mise en page : une colonne de 760 px, une carte dépliable par compétence. */
+:root{--creme:#F6F2EA;--creme-fonce:#EBE5D8;--orange:#E8481E;--orange-fonce:#C43A12;--noir:#141414;--gris:#5F594F;--blanc:#FFFFFF;
+  --titre:"Anton","Arial Narrow",Impact,sans-serif;--texte:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--noir);font:17px/1.55 var(--texte)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+p{margin:0 0 .6em}
+:focus-visible{outline:3px solid var(--orange-fonce);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.fil{font-size:16px;color:var(--gris);margin:0 0 16px;line-height:1.9}.fil a{color:var(--noir);font-weight:600;text-underline-offset:3px;white-space:nowrap}.fil span{margin:0 6px}.retour{margin:18px 0 0}.retour a{color:var(--noir);font-weight:600}</style>
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Stages Maths</a><span>›</span><a href="/premiere-spe-maths/">Première spé maths</a><span>›</span>Probabilités conditionnelles et indépendance</nav>
+<style>
+.essai{background:var(--noir);color:var(--blanc);border-radius:10px;padding:10px 14px;font-size:16px;margin-bottom:18px}
+.entete{display:flex;gap:14px;align-items:center}
+.entete svg{flex:none}
+.sur{font-size:16px;font-weight:600;color:var(--orange-fonce);letter-spacing:.02em}
+h1{font:400 clamp(34px,9vw,52px)/1.05 var(--titre);text-transform:uppercase}
+.intro{margin:14px 0 6px}
+.chiffres{font-size:16px;color:var(--gris);margin-bottom:4px}
+.avance{font-weight:600;margin:10px 0 18px}
+</style>
+
+<header>
+<div class="entete">
+<svg width="58" height="58" viewBox="0 0 100 100" role="img" aria-label="Logo Stages Maths"><rect width="100" height="100" rx="22" fill="#E8481E"/><path d="M21.5 18v63h60.5" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 69c15-5 15-43 31-43 14 0 14 27 24 27" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/></svg>
+<div><div class="sur">PREMIÈRE SPÉCIALITÉ · MATHÉMATIQUES · CHAPITRE 09</div><h1>Probabilités conditionnelles et indépendance</h1></div>
+</div>
+<p class="intro">Ouvre une compétence, lis le cours et la méthode, fais l'exercice, puis déplie le corrigé. Chaque étape du corrigé porte le numéro de l'étape de la méthode. Tout se fait sans calculatrice, comme à l'épreuve anticipée.</p>
+<p class="chiffres">6 compétences · 13 méthodes pas à pas · 12 exercices corrigés ici, 36 dans le livre</p>
+</header>
+
+<style>
+details.comp{background:var(--blanc);border:1.5px solid var(--noir);border-radius:14px;margin:0 0 12px}
+details.comp>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer;list-style:none}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--noir);border-bottom:3px solid var(--noir);transform:rotate(45deg);margin:0 4px 4px 0}
+details.comp[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+details.comp[open]>summary{border-bottom:1.5px solid var(--creme-fonce)}
+.badge{flex:none;display:inline-block;background:var(--orange-fonce);color:var(--blanc);font:400 17px/1 var(--titre);letter-spacing:.03em;padding:6px 9px;border-radius:6px}
+.badge.noir{background:var(--noir)}
+summary .t{flex:1;font-weight:600;line-height:1.3}
+summary .d{flex:none;font-size:16px;color:var(--gris);text-align:right;max-width:38%}
+details.comp.fait>summary .badge{background:var(--noir)}
+details.comp.fait>summary .t::after{content:" ✓";color:var(--orange-fonce)}
+.dedans{padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.dedans>p{margin:0}
+h3{font:400 21px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce);margin-top:8px}
+h3.choisir{color:var(--noir);border-top:3px solid var(--noir);padding-top:12px}
+.note{font-size:16px;color:var(--gris)}
+.defile{overflow-x:auto;max-width:100%}
+img{max-width:100%;height:auto}
+img.synthese{display:block;width:100%;min-width:720px}
+img.fig{display:block;margin:10px auto}
+.par{display:block;height:.6em}
+.synth{margin-top:12px}
+.synth h4{margin-bottom:8px}
+.synth h4 .katex{text-transform:none}
+.synth .bloc-mp{margin:8px 0}
+.synth h4{font:400 21px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.formule{display:inline-block;border:2px solid var(--orange);background:var(--creme);border-radius:8px;padding:8px 12px;margin:5px 6px 5px 0;max-width:100%;overflow-x:auto;vertical-align:middle}
+.bouton{display:inline-block;background:var(--noir);color:var(--blanc);font-weight:600;border-radius:8px;padding:7px 12px}
+.faux,.juste{display:block}
+.faux strong{color:var(--orange-fonce)}
+.juste strong{color:#1B7F4B}
+ul.puces{margin:6px 0;padding-left:1.2em}
+ul.puces li{margin:3px 0}
+ul.puces li::marker{color:var(--orange)}
+details.cours,details.corr{border-radius:10px}
+details.cours>summary,details.corr>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--orange-fonce);border-radius:999px;color:var(--orange-fonce);font-weight:600;cursor:pointer;list-style:none;background:var(--blanc)}
+details.cours>summary::-webkit-details-marker,details.corr>summary::-webkit-details-marker{display:none}
+details[open].cours>summary,details[open].corr>summary{background:var(--orange-fonce);color:var(--blanc)}
+details.cours>.defile{margin-top:10px}
+details.methode{border:2.5px solid var(--orange);border-radius:14px}
+details.methode>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none}
+details.methode>summary::-webkit-details-marker{display:none}
+details.methode>summary .bt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.methode>summary .t{flex:1 1 230px;font:400 20px/1.25 var(--titre)}
+details.methode>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.methode[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.corps-m{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.couple{display:flex;flex-direction:column;gap:6px}
+details.exos{border:2px solid var(--creme-fonce);border-radius:14px}
+details.exos>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none;background:var(--creme-fonce);border-radius:12px}
+details.exos[open]>summary{border-radius:12px 12px 0 0}
+details.exos>summary::-webkit-details-marker{display:none}
+details.exos>summary .t{flex:1;font:400 19px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+details.exos.choisir{border-color:var(--noir)}
+details.exos.choisir>summary{background:var(--noir)}
+details.exos.choisir>summary .t,details.exos.choisir>summary .nb{color:var(--blanc)}
+.nb{flex:none;font-size:16px;color:var(--gris)}
+details.exos>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.exos.choisir>summary::after{border-color:var(--blanc)}
+details.exos[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.liste-exos{padding:12px;display:flex;flex-direction:column;gap:12px}
+.liste-exos>.note{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo>*{min-width:0}
+.zone{background:var(--creme);border-radius:10px;padding:10px 12px}
+.zone.exemple{background:var(--creme-fonce)}
+h5{font:400 16px/1.2 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:var(--orange-fonce);margin-bottom:5px}
+.zone p{margin:0 0 .35em}
+ol.etapes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+ol.etapes>li{display:flex;gap:9px;align-items:flex-start}
+ol.etapes>li>div{min-width:0;flex:1}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--orange-fonce);color:var(--blanc);font-weight:600;font-size:14px;line-height:1}
+.lab{flex:none;font-weight:600}
+.rappels{background:var(--creme-fonce);border-radius:12px;padding:12px 14px}
+.rappels h4{font:400 19px/1.2 var(--titre);text-transform:uppercase}
+.exo{border:1.5px solid #D9D3C6;border-radius:12px;padding:12px 14px}
+.exo h4{font:400 20px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.etoiles{font-family:var(--texte);font-size:15px;letter-spacing:2px;color:var(--orange);margin-left:6px}
+.etoiles .vide{color:#D2CCBF}
+.src{display:block;font-size:16px;font-style:italic;color:var(--orange-fonce);margin:2px 0 6px}
+.enonce{margin-bottom:10px}
+.bloc-mp+.bloc-mp{margin-top:8px}
+ol.q{list-style:none;counter-reset:q;margin:6px 0;padding:0}
+ol.q>li{counter-increment:q;display:flex;gap:8px;margin:4px 0}
+ol.q>li::before{content:counter(q,lower-alpha) ")";font-weight:600;flex:none}
+.aide{font-size:16px;color:var(--orange-fonce);margin:8px 0 0}
+details.corr[open]{background:var(--creme);padding:10px 12px;margin:0 -4px}
+details.corr[open]>summary{margin-bottom:10px}
+.meth{font-size:16px;font-weight:600;color:var(--gris);margin:8px 0 2px}
+.rep{background:#FCE9E2;border-left:4px solid var(--orange);border-radius:4px;padding:8px 10px;margin:10px 0 6px}
+.piege{font-size:16px;font-style:italic;color:var(--orange-fonce);margin:0}
+.pts{font-size:15px;color:var(--gris);white-space:nowrap}
+code,pre{font:15px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+pre{margin:8px 0;padding:10px 12px;background:#F3EFE6;border-left:4px solid var(--orange);border-radius:4px;white-space:pre}
+table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td{border:1px solid var(--noir);padding:3px 10px;text-align:right;white-space:nowrap}
+.acquis{display:flex;gap:12px;align-items:flex-start;min-height:48px;background:var(--creme-fonce);border-radius:12px;padding:12px 14px;cursor:pointer}
+.acquis input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange-fonce)}
+.bilan h4{margin-top:12px}
+.katex{font-size:1.06em}
+footer{margin-top:26px;font-size:16px;color:var(--gris)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}summary .d{display:none}}
+main :where(div,section,article,aside,li,ol,ul,details,p,table){min-width:0}
+.defile{max-width:100%;position:relative}   /* position : pour que les couches cachées de KaTeX restent dans le cadre défilant */
+table.texte{width:100%}
+table.texte td:first-child{white-space:nowrap}
+table.texte td:first-child:has(strong),table.texte tr:first-child td{white-space:normal}
+table.texte td{white-space:normal;text-align:left;vertical-align:top;padding:6px 8px;font-size:16px;line-height:1.35}
+.livre{background:#FFF1EA;border:2px solid var(--orange);border-radius:14px;padding:14px;display:grid;gap:10px}
+.livre p{margin:0}
+.btn-livre,.btn-extrait{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;line-height:1.2}
+.btn-livre{background:var(--orange-fonce);color:var(--blanc);border:2px solid var(--orange-fonce);justify-self:start}
+.btn-extrait{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+.plus{margin:12px 0 0;font-size:16px;color:var(--gris);font-weight:600}
+.fin-livre{margin:26px 0 8px;background:var(--noir);color:var(--blanc);border-radius:18px;padding:20px;display:grid;gap:12px}
+.fin-livre h2{margin:0;font:400 28px/1.15 var(--titre);text-transform:uppercase;color:var(--blanc)}
+.fin-livre p{margin:0}
+.fin-livre .note{color:#CFC9BE}.fin-livre .note a{color:var(--blanc)}
+.fin-livre .btn-extrait{color:var(--blanc);border-color:var(--blanc)}
+.actions-fin{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<details class="comp" id="avant-de-commencer"><summary><span class="badge">P</span><span class="t">Avant de commencer</span><span class="d">15 min</span></summary>
+<div class="dedans">
+<p>Lis la méthode P et les trois rappels, puis fais le test. <strong>5 ou 6 réponses justes</strong> : commence la compétence C1. <strong>Moins de 5</strong> : reprends la méthode P (questions 1 à 3) ou les rappels (questions 4 à 6).</p>
+<details class="methode" id="methode-P"><summary><span class="bt"><span class="badge">MÉTHODE P</span><span class="t">Calculer avec des proportions</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des pourcentages, des fractions ou des effectifs. Les mots « les autres », « parmi eux ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle est la proportion par rapport à l'ensemble ? »<br>« Quelle part représentent les autres ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris chaque proportion en décimal ou en fraction : <span class="m">$30\,\%=0{,}3$</span> ; 9 élèves sur 36, c'est un quart.</div></li><li><span class="num">2</span><div>« Les autres » : retire de 1. Si une part vaut <span class="m">$p$</span>, le reste vaut <span class="m">$1-p$</span>.</div></li><li><span class="num">3</span><div>« Parmi eux » : multiplie les deux proportions. Prendre 40 % de 20 %, c'est calculer <span class="m">$0{,}4\times 0{,}2$</span>.</div></li><li><span class="num">4</span><div>Donne le résultat sous la forme demandée.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Dans un club, 20 % des membres sont adultes, et 40 % de ces adultes font de la compétition. Quelle part des membres sont des adultes en compétition ? Quelle part ne sont pas adultes ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$20\,\%=0{,}2$</span> et <span class="m">$40\,\%=0{,}4$</span>.</div></li><li><span class="num">2</span><div>Les autres : <span class="m">$1-0{,}2=0{,}8$</span>, soit 80 %.</div></li><li><span class="num">3</span><div><span class="m">$0{,}2\times 0{,}4=0{,}08$</span>, soit 8 %.</div></li></ol></div></div>
+</div></details>
+<section class="rappels"><h4>Trois rappels de probabilités</h4><ol class="etapes"><li><span class="num">1</span><div>Une probabilité est comprise entre 0 et 1. La somme des probabilités de toutes les issues vaut 1.</div></li><li><span class="num">2</span><div>L'événement contraire de <span class="m">$A$</span> se note <span class="m">$\overline{A}$</span>, et <span class="m">$P(\overline{A})=1-P(A)$</span>.</div></li><li><span class="num">3</span><div><span class="m">$A\cap B$</span> se lit « <span class="m">$A$</span> et <span class="m">$B$</span> », <span class="m">$A\cup B$</span> se lit « <span class="m">$A$</span> ou <span class="m">$B$</span> », et <span class="m">$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</span>.</div></li></ol></section>
+<h3>Test de départ · 6 questions · une seule réponse exacte</h3>
+<article class="exo"><h4>Question 1</h4><div class="enonce">Dans un lycée, le quart des élèves sont internes, parmi eux, la moitié sont des filles. La proportion des filles internes par rapport à l'ensemble des élèves du lycée est égale à :<br><strong>A.</strong> 4 %  <strong>B.</strong> 12,5 %  <strong>C.</strong> 25 %  <strong>D.</strong> 50 %</div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">1</span> Un quart, c'est <span class="m">$0{,}25$</span> ; la moitié, c'est <span class="m">$0{,}5$</span>. <span class="num">3</span> <span class="m">$0{,}25\times 0{,}5=0{,}125$</span>, soit 12,5 % : <strong>réponse B</strong>. La réponse C oublie de prendre la moitié.</div></details></article><article class="exo"><h4>Question 2</h4><div class="enonce">30 % des spectateurs d'un concert ont moins de 18 ans. Parmi eux, 20 % sont venus seuls. La part des spectateurs de moins de 18 ans venus seuls est :  <strong>a.</strong> 50 %  <strong>b.</strong> 6 %  <strong>c.</strong> 60 %  <strong>d.</strong> 10 %</div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">3</span> <span class="m">$0{,}3\times 0{,}2=0{,}06$</span>, soit 6 % : <strong>réponse b</strong>. La réponse a additionne les deux pourcentages.</div></details></article><article class="exo"><h4>Question 3</h4><div class="enonce">Dans une classe de 35 élèves, 14 étudient l'allemand. On choisit un élève au hasard. La probabilité qu'il étudie l'allemand est :  <strong>a.</strong> 14  <strong>b.</strong> <span class="m">$0{,}14$</span>  <strong>c.</strong> <span class="m">$0{,}4$</span>  <strong>d.</strong> <span class="m">$2{,}5$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">1</span> <span class="m">$\f{14}{35}=\f25=0{,}4$</span> : <strong>réponse c</strong>. La réponse a est un effectif : une probabilité ne dépasse jamais 1.</div></details></article><article class="exo"><h4>Question 4</h4><div class="enonce">On lance un dé à 4 faces. La probabilité d'obtenir chacune des faces est donnée dans le tableau ci-dessous :<br><div class="defile"><table><tr><td>Face numéro 1</td><td>Face numéro 2</td><td>Face numéro 3</td><td>Face numéro 4</td></tr><tr><td><span class="m">$0{,}5$</span></td><td><span class="m">$\frac{1}{6}$</span></td><td><span class="m">$0{,}2$</span></td><td><span class="m">$x$</span></td></tr></table></div><br>On peut affirmer que :  <strong>a.</strong> <span class="m">$x=\f{2}{15}$</span>  <strong>b.</strong> <span class="m">$x=\f23$</span>  <strong>c.</strong> <span class="m">$x=0{,}4$</span>  <strong>d.</strong> <span class="m">$x=0{,}1$</span></div><details class="corr"><summary>Voir la réponse</summary><div>La somme vaut 1 : <span class="m">$x=1-0{,}5-0{,}2-\f16=\f{3}{10}-\f16$</span><br><span class="m">$=\f{9}{30}-\f{5}{30}=\f{4}{30}=\f{2}{15}$</span>. <strong>Réponse a</strong>.</div></details></article><article class="exo"><h4>Question 5</h4><div class="enonce"><span class="m">$P(A)=0{,}35$</span>. La probabilité de l'événement contraire <span class="m">$\overline{A}$</span> est :  <strong>a.</strong> <span class="m">$0{,}35$</span>  <strong>b.</strong> <span class="m">$0{,}65$</span>  <strong>c.</strong> <span class="m">$0{,}75$</span>  <strong>d.</strong> <span class="m">$-0{,}35$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$P(\overline{A})=1-0{,}35=0{,}65$</span> : <strong>réponse b</strong>.</div></details></article><article class="exo"><h4>Question 6</h4><div class="enonce"><span class="m">$P(A)=0{,}5$</span>, <span class="m">$P(B)=0{,}4$</span> et <span class="m">$P(A\cap B)=0{,}2$</span>. Alors <span class="m">$P(A\cup B)$</span> est égale à :  <strong>a.</strong> <span class="m">$0{,}9$</span>  <strong>b.</strong> <span class="m">$0{,}7$</span>  <strong>c.</strong> <span class="m">$1{,}1$</span>  <strong>d.</strong> <span class="m">$0{,}2$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$0{,}5+0{,}4-0{,}2=0{,}7$</span> : <strong>réponse b</strong>. La réponse a oublie de retirer <span class="m">$P(A\cap B)$</span>.</div></details></article>
+</div></details>
+<details class="comp" id="competence-c1"><summary><span class="badge">C1</span><span class="t">Calculer une probabilité conditionnelle</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C1 · « SACHANT QUE » : ON NE REGARDE QU'UNE PARTIE</h4><div class="bloc-mp">La <strong>probabilité de <span class="m">$B$</span> sachant <span class="m">$A$</span></strong>, notée <span class="m">$P_A(B)$</span>, est la probabilité que <span class="m">$B$</span> soit réalisé quand on sait déjà que <span class="m">$A$</span> l'est.<span class="par"></span><span class="formule"><span class="m">$\displaystyle P_A(B)=\f{P(A\cap B)}{P(A)}$</span></span>avec <span class="m">$P(A)\neq 0$</span><span class="par"></span><strong>Dans un tableau d'effectifs</strong>, on ne garde que la ligne de <span class="m">$A$</span> :<span class="par"></span>ci-contre, <span class="m">$P_A(B)=\f{12}{40}=0{,}3$</span>. Sur toute la population, <span class="m">$P(A\cap B)=\f{12}{100}$</span> : ce n'est pas la même question.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/09-synthese-c1.png" alt="Schéma ou graphique" loading="lazy" width="219" height="135"></div></section></details><div class="couple"><details class="methode" id="methode-1A"><summary><span class="bt"><span class="badge">MÉTHODE 1A</span><span class="t">Lire une probabilité conditionnelle dans un tableau d'effectifs</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un tableau croisé d'effectifs. On choisit une personne au hasard.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P_A(B)$</span>. »<br>« Quelle est la probabilité que… sachant que… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la condition : ce qui suit « sachant que ». Dans <span class="m">$P_A(B)$</span>, c'est l'indice <span class="m">$A$</span>.</div></li><li><span class="num">2</span><div>Ne garde que la ligne, ou la colonne, de cette condition. Son total est le dénominateur.</div></li><li><span class="num">3</span><div>Le numérateur est la case commune aux deux événements.</div></li><li><span class="num">4</span><div>Simplifie la fraction.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Une classe compte 18 filles, dont 15 demi-pensionnaires, et 12 garçons, dont 9 demi-pensionnaires. On choisit un élève au hasard. <span class="m">$F$</span> : « c'est une fille ». <span class="m">$D$</span> : « demi-pensionnaire ». Calculer <span class="m">$P_F(D)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>La condition est <span class="m">$F$</span> : on sait que c'est une fille.</div></li><li><span class="num">2</span><div>On ne garde que les filles : 18.</div></li><li><span class="num">3</span><div>Filles demi-pensionnaires : 15.</div></li><li><span class="num">4</span><div><span class="m">$P_F(D)=\f{15}{18}=\f56$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-1">
+<h4>Exercice 1.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Épreuve anticipée 2026 · Asie · QCM, question 4</p>
+<div class="enonce">Un club de sport possède 200 adhérents répartis comme l'indique le tableau ci-dessous :<br><div class="defile"><table><tr><td></td><td>Volley-ball</td><td>Basket-ball</td><td>Total</td></tr><tr><td>Enfant</td><td>80</td><td>50</td><td>130</td></tr><tr><td>Adulte</td><td>30</td><td>40</td><td>70</td></tr><tr><td>Total</td><td>110</td><td>90</td><td>200</td></tr></table></div>
+On choisit au hasard un adhérent du club. On note les événements suivants :<br><span class="m">$E$</span> : « La personne choisie est un enfant. »<span class="m">$V$</span> : « La personne choisie pratique le volley-ball. »<br>On note <span class="m">$P_E(V)$</span> la probabilité que la personne choisie pratique le volley-ball sachant que c'est un enfant.<br>La probabilité <span class="m">$P_E(V)$</span> est égale à :  <strong>A.</strong> <span class="m">$\f{8}{13}$</span>  <strong>B.</strong> <span class="m">$\f{8}{11}$</span>  <strong>C.</strong> <span class="m">$\f{8}{20}$</span>  <strong>D.</strong> <span class="m">$\f{11}{13}$</span></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.1 · méthode 1A</p><ol class="etapes"><li><span class="num">1</span><div>La condition est <span class="m">$E$</span> : on sait que c'est un enfant.</div></li><li><span class="num">2</span><div>On ne garde que la ligne « Enfant » : 130.</div></li><li><span class="num">3</span><div>Enfants qui pratiquent le volley-ball : 80.</div></li><li><span class="num">4</span><div><span class="m">$P_E(V)=\f{80}{130}=\f{8}{13}$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Réponse A.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> diviser par 110, le total des joueurs de volley-ball. On obtiendrait <span class="m">$P_V(E)$</span>, réponse B.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-1B"><summary><span class="bt"><span class="badge">MÉTHODE 1B</span><span class="t">Calculer une probabilité conditionnelle avec la formule</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p><span class="m">$P(A)$</span>, non nulle, et <span class="m">$P(A\cap B)$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P_A(B)$</span>. »<br>« Calculer la probabilité de <span class="m">$B$</span> sachant <span class="m">$A$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la condition : c'est <span class="m">$A$</span>. Sa probabilité sera au dénominateur.</div></li><li><span class="num">2</span><div>Écris la formule : <span class="m">$P_A(B)=\f{P(A\cap B)}{P(A)}$</span>.</div></li><li><span class="num">3</span><div>Remplace et calcule. Pour enlever les virgules, multiplie le haut et le bas par 100.</div></li><li><span class="num">4</span><div>Dans une situation concrète, conclus par une phrase.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$P(A)=0{,}5$</span> et <span class="m">$P(A\cap B)=0{,}35$</span>. Calculer <span class="m">$P_A(B)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>La condition est <span class="m">$A$</span>, et <span class="m">$P(A)=0{,}5$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P_A(B)=\f{P(A\cap B)}{P(A)}$</span></div></li><li><span class="num">3</span><div><span class="m">$P_A(B)=\f{0{,}35}{0{,}5}=\f{35}{50}=0{,}7$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-3">
+<h4>Exercice 1.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, calculer la probabilité demandée.
+<ol class="q"><li><div><span class="m">$P(A)=0{,}5$</span> et <span class="m">$P(A\cap B)=0{,}2$</span>. Calculer <span class="m">$P_A(B)$</span>.</div></li><li><div><span class="m">$P(A)=0{,}9$</span> et <span class="m">$P(A\cap B)=0{,}3$</span>. Calculer <span class="m">$P_A(B)$</span>.</div></li><li><div><span class="m">$P(B)=0{,}7$</span> et <span class="m">$P(A\cap B)=0{,}21$</span>. Calculer <span class="m">$P_B(A)$</span>.</div></li><li><div><span class="m">$P(A)=\f34$</span> et <span class="m">$P(A\cap B)=\f12$</span>. Calculer <span class="m">$P_A(B)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.3 · méthode 1B</p><ol class="etapes"><li><span class="num">2</span><div>a) et b) <span class="m">$P_A(B)=\f{P(A\cap B)}{P(A)}$</span>. c) La condition est <span class="m">$B$</span> : <span class="m">$P_B(A)=\f{P(A\cap B)}{P(B)}$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$\f{0{,}2}{0{,}5}=\f{20}{50}$</span>. b) <span class="m">$\f{0{,}3}{0{,}9}=\f39$</span>. c) <span class="m">$\f{0{,}21}{0{,}7}=\f{21}{70}$</span>. d) <span class="m">$\f12\div\f34=\f12\times\f43$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$0{,}4$</span>. b) <span class="m">$\f13$</span>. c) <span class="m">$0{,}3$</span>. d) <span class="m">$\f23$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> mettre <span class="m">$P(A\cap B)$</span> au dénominateur. Le dénominateur est toujours la probabilité de la condition.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C1.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c2"><summary><span class="badge">C2</span><span class="t">Construire et utiliser un arbre pondéré</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C2 · L'ARBRE PONDÉRÉ</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/09-synthese-c2.png" alt="Schéma ou graphique" loading="lazy" width="306" height="176"></div>
+<div class="bloc-mp"><strong>Trois règles</strong><span class="par"></span><span class="num">1</span> La somme des branches qui partent d'un même nœud vaut 1.<span class="par"></span><span class="num">2</span> La probabilité d'un chemin est le <strong>produit</strong> de ses branches :<span class="par"></span><span class="formule"><span class="m">$\displaystyle P(A\cap B)=P(A)\times P_A(B)$</span></span><span class="par"></span><span class="num">3</span> Au second niveau, les branches portent des probabilités <strong>conditionnelles</strong>.</div></section></details><div class="couple"><details class="methode" id="methode-2A"><summary><span class="bt"><span class="badge">MÉTHODE 2A</span><span class="t">Traduire un énoncé par un arbre pondéré</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un texte avec des pourcentages et le mot « parmi ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Recopier et compléter l'arbre. »<br>« Construire un arbre pondéré. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Premier niveau : l'événement dont on connaît la probabilité « tout court », <span class="m">$A$</span> et son contraire <span class="m">$\overline{A}$</span>.</div></li><li><span class="num">2</span><div>Second niveau : les pourcentages donnés « parmi ». Ce sont des probabilités conditionnelles, <span class="m">$P_A(B)$</span> et <span class="m">$P_{\overline{A}}(B)$</span>.</div></li><li><span class="num">3</span><div>Complète chaque nœud : la somme des branches qui en partent vaut 1.</div></li><li><span class="num">4</span><div>Vérifie : 2 branches au premier niveau, 4 au second.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Dans un parc, 30 % des visiteurs sont des enfants. 80 % des enfants et 50 % des adultes montent sur le grand manège. On choisit un visiteur au hasard. <span class="m">$E$</span> : « c'est un enfant ». <span class="m">$M$</span> : « il monte sur le manège ». Donner les six probabilités de l'arbre.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P(E)=0{,}3$</span> et <span class="m">$P(\overline{E})=0{,}7$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P_E(M)=0{,}8$</span> et <span class="m">$P_{\overline{E}}(M)=0{,}5$</span>.</div></li><li><span class="num">3</span><div><span class="m">$P_E(\overline{M})=1-0{,}8=0{,}2$</span> et <span class="m">$P_{\overline{E}}(\overline{M})=1-0{,}5=0{,}5$</span>.</div></li><li><span class="num">4</span><div>Les six branches sont connues.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-1">
+<h4>Exercice 2.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans une médiathèque, 20 % des abonnés ont moins de 18 ans. 70 % des abonnés de moins de 18 ans empruntent des bandes dessinées. Parmi les autres abonnés, 40 % en empruntent. On choisit un abonné au hasard. <span class="m">$J$</span> : « l'abonné a moins de 18 ans ». <span class="m">$D$</span> : « l'abonné emprunte des bandes dessinées ».
+<ol class="q"><li><div>Donner <span class="m">$P(J)$</span>, <span class="m">$P_J(D)$</span> et <span class="m">$P_{\overline{J}}(D)$</span>.</div></li><li><div>Construire l'arbre pondéré complet, avec ses six probabilités.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.1 · méthode 2A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P(J)=0{,}2$</span>, donc <span class="m">$P(\overline{J})=0{,}8$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P_J(D)=0{,}7$</span> et <span class="m">$P_{\overline{J}}(D)=0{,}4$</span>.</div></li><li><span class="num">3</span><div><span class="m">$P_J(\overline{D})=1-0{,}7=0{,}3$</span> et <span class="m">$P_{\overline{J}}(\overline{D})=1-0{,}4=0{,}6$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$P(J)=0{,}2$</span>, <span class="m">$P_J(D)=0{,}7$</span>, <span class="m">$P_{\overline{J}}(D)=0{,}4$</span>. b) Premier niveau : <span class="m">$0{,}2$</span> vers <span class="m">$J$</span> et <span class="m">$0{,}8$</span> vers <span class="m">$\overline{J}$</span>. Depuis <span class="m">$J$</span> : <span class="m">$0{,}7$</span> et <span class="m">$0{,}3$</span>. Depuis <span class="m">$\overline{J}$</span> : <span class="m">$0{,}4$</span> et <span class="m">$0{,}6$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <span class="m">$0{,}4$</span> sur la branche de <span class="m">$J$</span> vers <span class="m">$\overline{D}$</span>. Les 40 % concernent « les autres abonnés » : ils partent de <span class="m">$\overline{J}$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-2B"><summary><span class="bt"><span class="badge">MÉTHODE 2B</span><span class="t">Calculer la probabilité d'un chemin</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un arbre pondéré.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P(A\cap B)$</span>. »<br>« Quelle est la probabilité que… et que… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère le chemin : la branche vers <span class="m">$A$</span>, puis la branche de <span class="m">$A$</span> vers <span class="m">$B$</span>.</div></li><li><span class="num">2</span><div>Multiplie les probabilités le long du chemin : <span class="m">$P(A\cap B)=P(A)\times P_A(B)$</span>.</div></li><li><span class="num">3</span><div>Calcule.</div></li><li><span class="num">4</span><div>Dans une situation concrète, conclus par une phrase.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Sur un arbre, on lit <span class="m">$P(A)=0{,}7$</span> et <span class="m">$P_A(B)=0{,}9$</span>. Calculer <span class="m">$P(A\cap B)$</span>, puis <span class="m">$P(A\cap\overline{B})$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>Chemin <span class="m">$A$</span> puis <span class="m">$B$</span> ; chemin <span class="m">$A$</span> puis <span class="m">$\overline{B}$</span>, avec <span class="m">$P_A(\overline{B})=0{,}1$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P(A\cap B)=0{,}7\times 0{,}9$</span> et <span class="m">$P(A\cap\overline{B})=0{,}7\times 0{,}1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$P(A\cap B)=0{,}63$</span> et <span class="m">$P(A\cap\overline{B})=0{,}07$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-3">
+<h4>Exercice 2.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Épreuve anticipée 2026 · Centres étrangers · QCM, question 1 · figure redessinée</p>
+<div class="enonce"><div class="bloc-mp">Soient <span class="m">$A$</span> et <span class="m">$B$</span> deux événements.<br>On donne l'arbre de probabilités ci-contre :<br>On peut alors affirmer que <span class="m">$P(\overline{A}\cap B)$</span> est égale à :<br><strong>a.</strong> <span class="m">$1{,}3$</span>  <strong>b.</strong> <span class="m">$0{,}42$</span>  <strong>c.</strong> <span class="m">$0{,}7$</span>  <strong>d.</strong> <span class="m">$0{,}18$</span></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/09-exo-2-3.png" alt="Schéma ou graphique" loading="lazy" width="173" height="130"></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.3 · méthode 2B</p><ol class="etapes"><li><span class="num">1</span><div>Chemin vers <span class="m">$\overline{A}$</span>, puis de <span class="m">$\overline{A}$</span> vers <span class="m">$B$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P(\overline{A}\cap B)=0{,}6\times 0{,}7$</span></div></li><li><span class="num">3</span><div><span class="m">$0{,}42$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Réponse b.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> additionner les deux branches : <span class="m">$0{,}6+0{,}7=1{,}3$</span>, réponse a. Une probabilité ne dépasse jamais 1.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C2.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c3"><summary><span class="badge">C3</span><span class="t">Utiliser la formule des probabilités totales</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C3 · PLUSIEURS CHEMINS : LA FORMULE DES PROBABILITÉS TOTALES</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/09-synthese-c3.png" alt="Schéma ou graphique" loading="lazy" width="234" height="121"></div>
+<div class="bloc-mp"><span class="m">$A$</span> et <span class="m">$\overline{A}$</span> forment une <strong>partition</strong> de l'univers : ils le découpent en deux parties sans point commun. L'événement <span class="m">$B$</span> est alors coupé en deux morceaux.<span class="par"></span><span class="formule"><span class="m">$\displaystyle P(B)=P(A\cap B)+P(\overline{A}\cap B)$</span></span><span class="par"></span>Sur l'arbre : on <strong>additionne</strong> les probabilités de tous les chemins qui mènent à <span class="m">$B$</span>. Avec trois parties <span class="m">$A_1$</span>, <span class="m">$A_2$</span>, <span class="m">$A_3$</span>, il y a trois chemins à additionner.</div></section></details><div class="couple"><details class="methode" id="methode-3A"><summary><span class="bt"><span class="badge">MÉTHODE 3A</span><span class="t">Calculer une probabilité avec la formule des probabilités totales</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un arbre pondéré. L'événement <span class="m">$B$</span> est au bout de plusieurs chemins.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P(B)$</span>. »<br>« Montrer que <span class="m">$P(B)=\ldots$</span> »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère tous les chemins qui mènent à <span class="m">$B$</span> : par <span class="m">$A$</span>, et par <span class="m">$\overline{A}$</span>.</div></li><li><span class="num">2</span><div>Écris la formule : <span class="m">$A$</span> et <span class="m">$\overline{A}$</span> forment une partition de l'univers, donc <span class="m">$P(B)=P(A\cap B)+P(\overline{A}\cap B)$</span>.</div></li><li><span class="num">3</span><div>Calcule chaque chemin (méthode 2B).</div></li><li><span class="num">4</span><div>Additionne.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Sur un arbre, on lit <span class="m">$P(A)=0{,}7$</span>, <span class="m">$P_A(B)=0{,}4$</span> et <span class="m">$P_{\overline{A}}(B)=0{,}2$</span>. Calculer <span class="m">$P(B)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>Deux chemins mènent à <span class="m">$B$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P(B)=P(A\cap B)+P(\overline{A}\cap B)$</span></div></li><li><span class="num">3</span><div><span class="m">$0{,}7\times 0{,}4=0{,}28$</span> et <span class="m">$0{,}3\times 0{,}2=0{,}06$</span>.</div></li><li><span class="num">4</span><div><span class="m">$P(B)=0{,}28+0{,}06=0{,}34$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-1">
+<h4>Exercice 3.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Sujet zéro B · QCM, question 1 · figure redessinée</p>
+<div class="enonce"><div class="bloc-mp">On considère l'arbre de probabilité ci-contre.<br>On cherche la probabilité de l'évènement <span class="m">$B$</span>.<br>On a<br><strong>A.</strong> <span class="m">$p(B)=0{,}18$</span>  <strong>B.</strong> <span class="m">$p(B)=0{,}12$</span><br><strong>C.</strong> <span class="m">$p(B)=0{,}66$</span>  <strong>D.</strong> <span class="m">$p(B)=0{,}3$</span></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/09-exo-3-1.png" alt="Schéma ou graphique" loading="lazy" width="173" height="130"></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.1 · méthode 3A</p><ol class="etapes"><li class="sansnum"><div>On complète l'arbre : <span class="m">$P(\overline{A})=1-0{,}4=0{,}6$</span> et <span class="m">$P_{\overline{A}}(B)=1-0{,}9=0{,}1$</span>.</div></li><li><span class="num">1</span><div>Deux chemins mènent à <span class="m">$B$</span>.</div></li><li><span class="num">2</span><div><span class="m">$p(B)=p(A\cap B)+p(\overline{A}\cap B)$</span></div></li><li><span class="num">3</span><div><span class="m">$0{,}4\times 0{,}3=0{,}12$</span> et <span class="m">$0{,}6\times 0{,}1=0{,}06$</span>.</div></li><li><span class="num">4</span><div><span class="m">$p(B)=0{,}12+0{,}06=0{,}18$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Réponse A. La question 5 du QCM d'Asie 2026 demande le même calcul, avec l'arbre déjà complété.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> s'arrêter au premier chemin, <span class="m">$0{,}12$</span>, réponse B. Il manque le chemin qui passe par <span class="m">$\overline{A}$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-3B"><summary><span class="bt"><span class="badge">MÉTHODE 3B</span><span class="t">Retrouver une probabilité manquante</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p><span class="m">$P(B)$</span> est donnée, mais une branche de l'arbre est inconnue.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« En déduire <span class="m">$P(\overline{A}\cap B)$</span>. »<br>« Déterminer <span class="m">$P_{\overline{A}}(B)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule le chemin connu : <span class="m">$P(A\cap B)=P(A)\times P_A(B)$</span>.</div></li><li><span class="num">2</span><div>Écris <span class="m">$P(B)=P(A\cap B)+P(\overline{A}\cap B)$</span>, donc <span class="m">$P(\overline{A}\cap B)=P(B)-P(A\cap B)$</span>.</div></li><li><span class="num">3</span><div>Calcule.</div></li><li><span class="num">4</span><div>Pour la branche manquante : <span class="m">$P_{\overline{A}}(B)=\f{P(\overline{A}\cap B)}{P(\overline{A})}$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$P(A)=0{,}5$</span>, <span class="m">$P_A(B)=0{,}4$</span> et <span class="m">$P(B)=0{,}3$</span>. Déterminer <span class="m">$P(\overline{A}\cap B)$</span>, puis <span class="m">$P_{\overline{A}}(B)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P(A\cap B)=0{,}5\times 0{,}4=0{,}2$</span></div></li><li><span class="num">2</span><div><span class="m">$P(\overline{A}\cap B)=P(B)-P(A\cap B)$</span></div></li><li><span class="num">3</span><div><span class="m">$P(\overline{A}\cap B)=0{,}3-0{,}2=0{,}1$</span></div></li><li><span class="num">4</span><div><span class="m">$P_{\overline{A}}(B)=\f{0{,}1}{0{,}5}=0{,}2$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-3">
+<h4>Exercice 3.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">On sait que <span class="m">$P(A)=0{,}9$</span>, <span class="m">$P_A(B)=0{,}6$</span> et <span class="m">$P(B)=0{,}57$</span>.
+<ol class="q"><li><div>Calculer <span class="m">$P(A\cap B)$</span>.</div></li><li><div>En déduire <span class="m">$P(\overline{A}\cap B)$</span>.</div></li><li><div>Calculer <span class="m">$P_{\overline{A}}(B)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.3 · méthode 3B</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P(A\cap B)=0{,}9\times 0{,}6=0{,}54$</span></div></li><li><span class="num">2</span><div><span class="m">$P(\overline{A}\cap B)=P(B)-P(A\cap B)$</span></div></li><li><span class="num">3</span><div><span class="m">$P(\overline{A}\cap B)=0{,}57-0{,}54=0{,}03$</span></div></li><li><span class="num">4</span><div><span class="m">$P(\overline{A})=0{,}1$</span>, donc <span class="m">$P_{\overline{A}}(B)=\f{0{,}03}{0{,}1}=\f{3}{10}=0{,}3$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$0{,}54$</span>. b) <span class="m">$0{,}03$</span>. c) <span class="m">$P_{\overline{A}}(B)=0{,}3$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> diviser par <span class="m">$P(A)=0{,}9$</span> à la dernière étape. La condition est <span class="m">$\overline{A}$</span> : on divise par <span class="m">$0{,}1$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C3.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c4"><summary><span class="badge">C4</span><span class="t">Inverser un conditionnement</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C4 · À L'ENVERS DE L'ARBRE</h4>L'arbre commence par <span class="m">$A$</span> : il donne <span class="m">$P_A(B)$</span>. Si la question demande <span class="m">$P_B(A)$</span>, la condition a changé : il faut un calcul.<span class="par"></span><img class="fig" src="/premiere-spe-maths/img/09-synthese-c4.png" alt="Schéma ou graphique" loading="lazy" width="176" height="190"><span class="par"></span><strong>Attention</strong> : <span class="m">$P_A(B)$</span> et <span class="m">$P_B(A)$</span> ne répondent pas à la même question. « 90 % des malades ont un test positif » ne veut pas dire « 90 % des tests positifs sont des malades ».</section></details><div class="couple"><details class="methode" id="methode-4A"><summary><span class="bt"><span class="badge">MÉTHODE 4A</span><span class="t">Calculer une probabilité « à l'envers » de l'arbre</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un arbre qui commence par <span class="m">$A$</span>. La question, elle, commence par « sachant <span class="m">$B$</span> ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P_B(A)$</span>. »<br>« Le test est positif. Quelle est la probabilité que… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la condition : <span class="m">$B$</span>. Elle est au bout de l'arbre : <span class="m">$P_B(A)$</span> ne se lit sur aucune branche.</div></li><li><span class="num">2</span><div>Calcule le chemin <span class="m">$P(A\cap B)$</span> (méthode 2B).</div></li><li><span class="num">3</span><div>Calcule <span class="m">$P(B)$</span> (méthode 3A), si elle n'est pas donnée.</div></li><li><span class="num">4</span><div>Divise : <span class="m">$P_B(A)=\f{P(A\cap B)}{P(B)}$</span>, puis simplifie.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Sur un arbre, on lit <span class="m">$P(A)=0{,}5$</span>, <span class="m">$P_A(B)=0{,}6$</span> et <span class="m">$P_{\overline{A}}(B)=0{,}2$</span>. Calculer <span class="m">$P_B(A)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>La condition est <span class="m">$B$</span>.</div></li><li><span class="num">2</span><div><span class="m">$P(A\cap B)=0{,}5\times 0{,}6=0{,}3$</span></div></li><li><span class="num">3</span><div><span class="m">$P(B)=0{,}3+0{,}5\times 0{,}2=0{,}4$</span></div></li><li><span class="num">4</span><div><span class="m">$P_B(A)=\f{0{,}3}{0{,}4}=\f34$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-1">
+<h4>Exercice 4.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Sur un arbre pondéré, on lit <span class="m">$P(A)=0{,}75$</span>, <span class="m">$P_A(B)=0{,}8$</span> et <span class="m">$P_{\overline{A}}(B)=0{,}4$</span>.
+<ol class="q"><li><div>Calculer <span class="m">$P(A\cap B)$</span>.</div></li><li><div>Calculer <span class="m">$P(B)$</span>.</div></li><li><div>En déduire <span class="m">$P_B(A)$</span>, sous la forme d'une fraction.</div></li><li><div>Comparer <span class="m">$P_B(A)$</span> et <span class="m">$P_A(B)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.1 · méthode 4A</p><ol class="etapes"><li><span class="num">2</span><div>a) <span class="m">$P(A\cap B)=0{,}75\times 0{,}8=0{,}6$</span></div></li><li><span class="num">3</span><div>b) <span class="m">$P(\overline{A})=0{,}25$</span>, donc <span class="m">$P(B)=0{,}6+0{,}25\times 0{,}4=0{,}6+0{,}1=0{,}7$</span>.</div></li><li><span class="num">4</span><div>c) <span class="m">$P_B(A)=\f{0{,}6}{0{,}7}=\f67$</span></div></li><li class="sansnum"><div>d) <span class="m">$P_A(B)=0{,}8=\f45$</span>. Au même dénominateur : <span class="m">$\f67=\f{30}{35}$</span> et <span class="m">$\f45=\f{28}{35}$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$0{,}6$</span>. b) <span class="m">$0{,}7$</span>. c) <span class="m">$P_B(A)=\f67$</span>. d) <span class="m">$P_A(B)=\f45$</span> : les deux nombres sont différents, et <span class="m">$P_B(A)$</span> est le plus grand.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> répondre <span class="m">$P_B(A)=0{,}8$</span> en lisant la branche de <span class="m">$A$</span> vers <span class="m">$B$</span>. Cette branche donne <span class="m">$P_A(B)$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-4B"><summary><span class="bt"><span class="badge">MÉTHODE 4B</span><span class="t">Distinguer <span class="m">$P_A(B)$</span>, <span class="m">$P_B(A)$</span> et <span class="m">$P(A\cap B)$</span></span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une phrase avec « parmi », « sachant » ou « et ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Traduire la phrase par une probabilité. »<br>« Les deux phrases disent-elles la même chose ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Cherche le groupe dont on parle : « parmi les… », « … % des… », « sachant que… ». Ce groupe est la condition : il va en indice.</div></li><li><span class="num">2</span><div>Si la phrase parle de toute la population, avec « et » ou « qui », c'est une intersection.</div></li><li><span class="num">3</span><div>Écris la notation : <span class="m">$P_A(B)$</span>, <span class="m">$P_B(A)$</span> ou <span class="m">$P(A\cap B)$</span>.</div></li><li><span class="num">4</span><div>N'échange jamais <span class="m">$P_A(B)$</span> et <span class="m">$P_B(A)$</span> : en général, elles n'ont pas la même valeur.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Dans un lycée, on choisit un élève au hasard. <span class="m">$F$</span> : « c'est une fille ». <span class="m">$I$</span> : « l'élève est interne ». Traduire : a) « 45 % des filles sont internes » ; b) « 55 % des internes sont des filles » ; c) « 22 % des élèves sont des filles internes ».</p><ol class="etapes"><li><span class="num">1</span><div>a) On parle des filles : la condition est <span class="m">$F$</span>. b) On parle des internes : la condition est <span class="m">$I$</span>.</div></li><li><span class="num">2</span><div>c) On parle de tous les élèves : intersection.</div></li><li><span class="num">3</span><div>a) <span class="m">$P_F(I)=0{,}45$</span>. b) <span class="m">$P_I(F)=0{,}55$</span>. c) <span class="m">$P(F\cap I)=0{,}22$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-3">
+<h4>Exercice 4.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans un club, on choisit un adhérent au hasard. <span class="m">$A$</span> : « l'adhérent est un adulte ». <span class="m">$C$</span> : « l'adhérent fait de la compétition ». Traduire chaque phrase par une probabilité.
+<ol class="q"><li><div>« 30 % des adultes font de la compétition. »</div></li><li><div>« Parmi les adhérents qui font de la compétition, 60 % sont des adultes. »</div></li><li><div>« 12 % des adhérents sont des adultes qui font de la compétition. »</div></li><li><div>« 40 % des adhérents sont des adultes. »</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.3 · méthode 4B</p><ol class="etapes"><li><span class="num">1</span><div>a) On parle des adultes : condition <span class="m">$A$</span>. b) On parle de ceux qui font de la compétition : condition <span class="m">$C$</span>.</div></li><li><span class="num">2</span><div>c) Tous les adhérents, « adultes qui font de la compétition » : intersection. d) Tous les adhérents.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$P_A(C)=0{,}3$</span>. b) <span class="m">$P_C(A)=0{,}6$</span>. c) <span class="m">$P(A\cap C)=0{,}12$</span>. d) <span class="m">$P(A)=0{,}4$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <span class="m">$P_C(A)=0{,}3$</span> pour la phrase a. Le groupe cité juste après le pourcentage, « des adultes », est la condition.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C4.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c5"><summary><span class="badge">C5</span><span class="t">Utiliser l'indépendance de deux événements</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C5 · INDÉPENDANCE : SAVOIR <span class="m">$A$</span> NE CHANGE RIEN POUR <span class="m">$B$</span></h4><div class="bloc-mp"><span class="m">$A$</span> et <span class="m">$B$</span> sont <strong>indépendants</strong> quand :<span class="par"></span><span class="formule"><span class="m">$\displaystyle P(A\cap B)=P(A)\times P(B)$</span></span><span class="par"></span>Cela revient à dire que <span class="m">$P_A(B)=P(B)$</span> : sur l'arbre, les branches vers <span class="m">$B$</span> portent le même nombre, qu'on parte de <span class="m">$A$</span> ou de <span class="m">$\overline{A}$</span>.</div>
+<div class="bloc-mp"><div class="defile"><table class="texte"><tr><td><strong>Indépendants</strong></td><td><strong>Incompatibles</strong></td></tr><tr><td>l'un n'influence pas l'autre</td><td>jamais en même temps</td></tr><tr><td><span class="m">$P(A\cap B)=P(A)\times P(B)$</span></td><td><span class="m">$P(A\cap B)=0$</span></td></tr></table></div><span class="par"></span>Ce sont deux idées différentes : deux événements incompatibles de probabilités non nulles ne sont jamais indépendants.</div></section></details><div class="couple"><details class="methode" id="methode-5A"><summary><span class="bt"><span class="badge">MÉTHODE 5A</span><span class="t">Dire si deux événements sont indépendants</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p><span class="m">$P(A)$</span>, <span class="m">$P(B)$</span> et <span class="m">$P(A\cap B)$</span>. Ou bien <span class="m">$P_A(B)$</span> et <span class="m">$P(B)$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Les événements <span class="m">$A$</span> et <span class="m">$B$</span> sont-ils indépendants ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule le produit <span class="m">$P(A)\times P(B)$</span>.</div></li><li><span class="num">2</span><div>Compare-le à <span class="m">$P(A\cap B)$</span>.</div></li><li><span class="num">3</span><div>Égaux : <span class="m">$A$</span> et <span class="m">$B$</span> sont indépendants. Différents : ils ne le sont pas.</div></li><li><span class="num">4</span><div>Autre façon : compare <span class="m">$P_A(B)$</span> et <span class="m">$P(B)$</span>. Si elles sont égales, savoir que <span class="m">$A$</span> est réalisé ne change rien pour <span class="m">$B$</span> : indépendants.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$P(A)=0{,}4$</span>, <span class="m">$P(B)=0{,}7$</span> et <span class="m">$P(A\cap B)=0{,}28$</span>. Les événements <span class="m">$A$</span> et <span class="m">$B$</span> sont-ils indépendants ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P(A)\times P(B)=0{,}4\times 0{,}7=0{,}28$</span></div></li><li><span class="num">2</span><div><span class="m">$P(A\cap B)=0{,}28$</span> : c'est le même nombre.</div></li><li><span class="num">3</span><div><span class="m">$A$</span> et <span class="m">$B$</span> sont indépendants.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-1">
+<h4>Exercice 5.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, dire si les événements <span class="m">$A$</span> et <span class="m">$B$</span> sont indépendants.
+<ol class="q"><li><div><span class="m">$P(A)=0{,}5$</span>, <span class="m">$P(B)=0{,}6$</span> et <span class="m">$P(A\cap B)=0{,}3$</span>.</div></li><li><div><span class="m">$P(A)=0{,}4$</span>, <span class="m">$P(B)=0{,}5$</span> et <span class="m">$P(A\cap B)=0{,}1$</span>.</div></li><li><div><span class="m">$P(A)=\f13$</span>, <span class="m">$P(B)=\f14$</span> et <span class="m">$P(A\cap B)=\f{1}{12}$</span>.</div></li><li><div><span class="m">$P(A)=0{,}7$</span>, <span class="m">$P(B)=0{,}2$</span> et <span class="m">$P_A(B)=0{,}2$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.1 · méthode 5A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$0{,}5\times 0{,}6=0{,}3$</span>. b) <span class="m">$0{,}4\times 0{,}5=0{,}2$</span>. c) <span class="m">$\f13\times\f14=\f{1}{12}$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$0{,}3=0{,}3$</span>. b) <span class="m">$0{,}2\neq 0{,}1$</span>. c) <span class="m">$\f{1}{12}=\f{1}{12}$</span>.</div></li><li><span class="num">4</span><div>d) <span class="m">$P_A(B)=0{,}2$</span> et <span class="m">$P(B)=0{,}2$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Indépendants. b) Non indépendants. c) Indépendants. d) Indépendants.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> comparer <span class="m">$P(A\cap B)$</span> à la somme <span class="m">$P(A)+P(B)$</span>. Pour l'indépendance, on compare au produit.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-5B"><summary><span class="bt"><span class="badge">MÉTHODE 5B</span><span class="t">Calculer avec deux événements indépendants</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La phrase « <span class="m">$A$</span> et <span class="m">$B$</span> sont indépendants », et deux probabilités.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P(A\cap B)$</span>. »<br>« Calculer <span class="m">$P(A\cup B)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris <span class="m">$P(A\cap B)=P(A)\times P(B)$</span>.</div></li><li><span class="num">2</span><div>Si on te demande <span class="m">$P_A(B)$</span> : c'est <span class="m">$P(B)$</span>, sans calcul.</div></li><li><span class="num">3</span><div>Pour « <span class="m">$A$</span> ou <span class="m">$B$</span> » : <span class="m">$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</span>.</div></li><li><span class="num">4</span><div>Ne confonds pas avec « incompatibles » : là, <span class="m">$A\cap B$</span> est vide et <span class="m">$P(A\cap B)=0$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$A$</span> et <span class="m">$B$</span> sont indépendants, <span class="m">$P(A)=0{,}2$</span> et <span class="m">$P(B)=0{,}5$</span>. Calculer <span class="m">$P(A\cap B)$</span>, <span class="m">$P_A(B)$</span> et <span class="m">$P(A\cup B)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P(A\cap B)=0{,}2\times 0{,}5=0{,}1$</span></div></li><li><span class="num">2</span><div><span class="m">$P_A(B)=P(B)=0{,}5$</span></div></li><li><span class="num">3</span><div><span class="m">$P(A\cup B)=0{,}2+0{,}5-0{,}1=0{,}6$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-3">
+<h4>Exercice 5.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, les événements <span class="m">$A$</span> et <span class="m">$B$</span> sont indépendants.
+<ol class="q"><li><div><span class="m">$P(A)=0{,}9$</span> et <span class="m">$P(B)=0{,}5$</span>. Calculer <span class="m">$P(A\cap B)$</span>, puis <span class="m">$P(A\cup B)$</span>.</div></li><li><div><span class="m">$P(A)=0{,}2$</span> et <span class="m">$P(A\cap B)=0{,}16$</span>. Calculer <span class="m">$P(B)$</span>.</div></li><li><div><span class="m">$P(A)=0{,}3$</span> et <span class="m">$P(B)=0{,}6$</span>. Donner <span class="m">$P_B(A)$</span> sans calcul.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.3 · méthode 5B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$P(A\cap B)=0{,}9\times 0{,}5=0{,}45$</span>. b) <span class="m">$0{,}2\times P(B)=0{,}16$</span>, donc <span class="m">$P(B)=\f{0{,}16}{0{,}2}=\f{16}{20}$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$P(A\cup B)=0{,}9+0{,}5-0{,}45$</span></div></li><li><span class="num">2</span><div>c) <span class="m">$P_B(A)=P(A)$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$P(A\cap B)=0{,}45$</span> et <span class="m">$P(A\cup B)=0{,}95$</span>. b) <span class="m">$P(B)=0{,}8$</span>. c) <span class="m">$P_B(A)=0{,}3$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> calculer <span class="m">$P(A\cup B)=0{,}9+0{,}5=1{,}4$</span>. Il faut retirer <span class="m">$P(A\cap B)$</span>, et une probabilité ne dépasse pas 1.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C5.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c6"><summary><span class="badge">C6</span><span class="t">Répéter des épreuves indépendantes</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C6 · RÉPÉTER DES ÉPREUVES INDÉPENDANTES</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/09-synthese-c6.png" alt="Schéma ou graphique" loading="lazy" width="244" height="231"></div>
+<div class="bloc-mp">Une <strong>épreuve de Bernoulli</strong> a deux issues : le succès <span class="m">$S$</span>, de probabilité <span class="m">$p$</span>, et l'échec <span class="m">$E$</span>, de probabilité <span class="m">$1-p$</span>. On la répète <span class="m">$n$</span> fois, de façon indépendante : <strong>les mêmes nombres</strong> à chaque niveau de l'arbre.<span class="par"></span><span class="num">1</span> Un chemin : on multiplie. Pour 3 épreuves, <span class="m">$P(SES)=p\times(1-p)\times p$</span>.<span class="par"></span><span class="num">2</span> « Exactement <span class="m">$k$</span> succès » : on compte les chemins.<span class="par"></span><span class="num">3</span> « Au moins un succès » : on passe par le contraire.<span class="par"></span><span class="formule"><span class="m">$\displaystyle P(\text{au moins un succès})=1-(1-p)^n$</span></span></div></section></details><div class="couple"><details class="methode" id="methode-6A"><summary><span class="bt"><span class="badge">MÉTHODE 6A</span><span class="t">Représenter deux épreuves indépendantes</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Deux expériences à la suite, sans influence l'une sur l'autre : deux roues, un tirage avec remise.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle est la probabilité d'obtenir… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Fais un arbre : premier niveau pour la première épreuve, second niveau pour la deuxième. Au second niveau, les probabilités sont les mêmes quelle que soit la branche d'où l'on vient.</div></li><li><span class="num">2</span><div>La probabilité d'un chemin est le produit de ses branches.</div></li><li><span class="num">3</span><div>Additionne les chemins favorables.</div></li><li><span class="num">4</span><div>Si toutes les issues ont la même probabilité, un tableau à double entrée suffit : compte les cases favorables.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Une urne contient 7 boules rouges et 3 boules vertes. On tire une boule, on la remet, puis on en tire une seconde. Quelle est la probabilité d'obtenir deux boules de la même couleur ?</p><ol class="etapes"><li><span class="num">1</span><div>À chaque tirage : <span class="m">$P(R)=0{,}7$</span> et <span class="m">$P(V)=0{,}3$</span>.</div></li><li><span class="num">2</span><div>Rouge puis rouge : <span class="m">$0{,}7\times 0{,}7=0{,}49$</span>. Verte puis verte : <span class="m">$0{,}3\times 0{,}3=0{,}09$</span>.</div></li><li><span class="num">3</span><div><span class="m">$0{,}49+0{,}09=0{,}58$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-1">
+<h4>Exercice 6.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">On fait tourner deux roues équilibrées. La première a 3 secteurs égaux numérotés 1, 2, 3. La seconde a 4 secteurs égaux numérotés 1, 2, 3, 4. On additionne les deux numéros obtenus.
+<ol class="q"><li><div>Dresser le tableau à double entrée des sommes possibles. Combien y a-t-il d'issues ?</div></li><li><div>Calculer la probabilité que la somme soit égale à 5.</div></li><li><div>Calculer la probabilité que la somme soit paire.</div></li><li><div>Calculer la probabilité que la somme soit égale à 7.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.1 · méthode 6A</p><ol class="etapes"><li><span class="num">4</span><div>a) Tableau à 3 lignes et 4 colonnes : 12 issues, toutes de probabilité <span class="m">$\f{1}{12}$</span>. Ligne 1 : 2, 3, 4, 5. Ligne 2 : 3, 4, 5, 6. Ligne 3 : 4, 5, 6, 7.</div></li><li><span class="num">3</span><div>b) Somme 5 : 3 cases. c) Somme paire : 2, 4, 4, 6, 4, 6, soit 6 cases. d) Somme 7 : 1 case.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 12 issues. b) <span class="m">$\f{3}{12}=\f14$</span>. c) <span class="m">$\f{6}{12}=\f12$</span>. d) <span class="m">$\f{1}{12}$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> compter les sommes différentes, de 2 à 7, et répondre <span class="m">$\f16$</span>. Les sommes n'ont pas toutes la même probabilité : on compte les cases.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-6B"><summary><span class="bt"><span class="badge">MÉTHODE 6B</span><span class="t">Répéter une épreuve de Bernoulli, 4 fois au plus</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La même épreuve à deux issues, succès ou échec, répétée <span class="m">$n$</span> fois de façon indépendante.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Probabilité d'obtenir exactement un succès ? »<br>« Probabilité d'au moins un succès ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Note <span class="m">$p$</span> la probabilité du succès <span class="m">$S$</span>. Celle de l'échec <span class="m">$E$</span> est <span class="m">$1-p$</span>.</div></li><li><span class="num">2</span><div>Imagine l'arbre à <span class="m">$n$</span> niveaux. Un chemin est une suite de <span class="m">$S$</span> et de <span class="m">$E$</span> : sa probabilité est le produit.</div></li><li><span class="num">3</span><div>« Exactement <span class="m">$k$</span> succès » : écris tous les chemins qui ont <span class="m">$k$</span> fois <span class="m">$S$</span>. Ils ont la même probabilité : multiplie-la par leur nombre.</div></li><li><span class="num">4</span><div>« Au moins un succès » : passe par le contraire, <span class="m">$1-P(\text{aucun succès})=1-(1-p)^n$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> À chaque partie, un joueur gagne avec la probabilité <span class="m">$0{,}2$</span>. Il joue 3 parties indépendantes. Calculer la probabilité qu'il gagne exactement une fois, puis au moins une fois.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$p=0{,}2$</span> et <span class="m">$1-p=0{,}8$</span>.</div></li><li><span class="num">2</span><div>Le chemin <span class="m">$SEE$</span> a pour probabilité <span class="m">$0{,}2\times 0{,}8\times 0{,}8=0{,}128$</span>.</div></li><li><span class="num">3</span><div>Trois chemins : <span class="m">$SEE$</span>, <span class="m">$ESE$</span>, <span class="m">$EES$</span>. <span class="m">$3\times 0{,}128=0{,}384$</span>.</div></li><li><span class="num">4</span><div><span class="m">$1-0{,}8^3=1-0{,}512=0{,}488$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-3">
+<h4>Exercice 6.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">À chaque tour d'une roue de loterie, on gagne avec la probabilité <span class="m">$\f13$</span>. On fait tourner la roue 3 fois, de façon indépendante.
+<ol class="q"><li><div>Calculer la probabilité de gagner les trois fois.</div></li><li><div>Calculer la probabilité de ne jamais gagner.</div></li><li><div>En déduire la probabilité de gagner au moins une fois.</div></li><li><div>Calculer la probabilité de gagner exactement une fois.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.3 · méthode 6B</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$p=\f13$</span> et <span class="m">$1-p=\f23$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$\f13\times\f13\times\f13=\f{1}{27}$</span>. b) <span class="m">$\f23\times\f23\times\f23=\f{8}{27}$</span>.</div></li><li><span class="num">4</span><div>c) <span class="m">$1-\f{8}{27}=\f{19}{27}$</span></div></li><li><span class="num">3</span><div>d) Trois chemins : <span class="m">$SEE$</span>, <span class="m">$ESE$</span>, <span class="m">$EES$</span>. Chacun vaut <span class="m">$\f13\times\f23\times\f23=\f{4}{27}$</span>. <span class="m">$3\times\f{4}{27}=\f{12}{27}$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$\f{1}{27}$</span>. b) <span class="m">$\f{8}{27}$</span>. c) <span class="m">$\f{19}{27}$</span>. d) <span class="m">$\f{12}{27}=\f49$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> ne compter qu'un chemin pour « exactement une fois ». Le gain peut arriver au premier, au deuxième ou au troisième tour.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C6.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="sujet-bilan"><summary><span class="badge noir">BILAN</span><span class="t">Sujet bilan, noté sur 10</span><span class="d">dans le livre</span></summary>
+<div class="dedans"><aside class="livre"><p><strong>Le sujet bilan est dans le livre.</strong> Un exercice complet de 25 minutes, où plus rien n'indique la méthode à choisir, avec son corrigé et son barème pour te noter sur 10.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="erreurs-classiques"><summary><span class="badge noir">!</span><span class="t">Les erreurs classiques</span><span class="d">à relire avant l'épreuve</span></summary>
+<div class="dedans"><section class="synth erreurs"><div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « Parmi les abonnés, 30 % sont étudiants : <span class="m">$P(A\cap E)=0{,}3$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> « parmi les abonnés » est une condition. C'est <span class="m">$P_A(E)=0{,}3$</span>.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « <span class="m">$P_A(B)$</span> et <span class="m">$P_B(A)$</span>, c'est pareil. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> la condition n'est pas la même. On passe de l'une à l'autre par un calcul.</span></div>
+<div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « Indépendants, donc <span class="m">$P(A\cap B)=0$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> c'est « incompatibles ». Pour des événements indépendants, on multiplie.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « Pour <span class="m">$P(B)$</span>, je prends le chemin <span class="m">$A$</span> puis <span class="m">$B$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> il faut tous les chemins qui mènent à <span class="m">$B$</span>, y compris celui qui passe par <span class="m">$\overline{A}$</span>.</span></div></section></div></details>
+<section class="fin-livre">
+<h2>Tous les exercices sont dans le livre</h2>
+<p>Ce chapitre compte 24 exercices corrigés de plus et un sujet bilan noté sur 10. Le livre réunit les 12 chapitres de première spécialité : 170 méthodes, 457 exercices corrigés, 12 sujets bilan, dans un PDF fait pour le téléphone.</p>
+<p class="actions-fin"><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a><a class="btn-extrait" href="/epreuve-anticipee-maths/#extrait-gratuit">Recevoir l'extrait gratuit</a></p>
+<p class="note">Besoin d'un coup de main en vrai ? <a href="/">Les stages de maths à Bron</a>, en petit groupe pendant les vacances.</p>
+</section>
+<p class="retour"><a href="/premiere-spe-maths/geometrie-reperee/">← Chapitre 08</a> · <a href="/premiere-spe-maths/">Tous les chapitres</a> · <a href="/premiere-spe-maths/variables-aleatoires/">Chapitre 10 →</a></p>
+<footer><strong style="font-family:var(--titre);font-weight:400;color:var(--noir)">STAGES MATHS</strong> · stages-maths.fr · cours et exercices gratuits, première spécialité maths.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Formules : rendues à l'ouverture de chaque menu, pour ne pas ralentir le premier affichage.
+const optionsMaths = {delimiters: [{left: '$', right: '$', display: false}], macros: {'\\f': '\\dfrac{#1}{#2}'}, throwOnError: false};
+function rendre(el) {
+  if (!window.renderMathInElement || el.dataset.maths) return;
+  el.dataset.maths = '1';
+  renderMathInElement(el, optionsMaths);
+}
+document.querySelectorAll('details.comp').forEach(d => {
+  rendre(d.querySelector('summary'));
+  if (d.open) rendre(d.querySelector('.dedans'));
+  d.addEventListener('toggle', () => { if (d.open) rendre(d.querySelector('.dedans')); });
+});
+
+</script>
+</body>
+</html>

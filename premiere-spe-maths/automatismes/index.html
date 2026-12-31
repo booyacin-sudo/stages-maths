@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatismes de l'épreuve anticipée : cours, méthodes et exercices corrigés · première spécialité maths</title>
+<meta name="description" content="Automatismes de l'épreuve anticipée, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<link rel="canonical" href="/premiere-spe-maths/automatismes/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/premiere-spe-maths/automatismes/">
+<meta property="og:title" content="Automatismes de l'épreuve anticipée : cours, méthodes et exercices corrigés · première spécialité maths">
+<meta property="og:description" content="Automatismes de l'épreuve anticipée, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format("woff2")}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Charte Stages Maths, un seul thème clair. Mise en page : une colonne de 760 px, une carte dépliable par compétence. */
+:root{--creme:#F6F2EA;--creme-fonce:#EBE5D8;--orange:#E8481E;--orange-fonce:#C43A12;--noir:#141414;--gris:#5F594F;--blanc:#FFFFFF;
+  --titre:"Anton","Arial Narrow",Impact,sans-serif;--texte:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--noir);font:17px/1.55 var(--texte)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+p{margin:0 0 .6em}
+:focus-visible{outline:3px solid var(--orange-fonce);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.fil{font-size:16px;color:var(--gris);margin:0 0 16px;line-height:1.9}.fil a{color:var(--noir);font-weight:600;text-underline-offset:3px;white-space:nowrap}.fil span{margin:0 6px}.retour{margin:18px 0 0}.retour a{color:var(--noir);font-weight:600}</style>
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Stages Maths</a><span>›</span><a href="/premiere-spe-maths/">Première spé maths</a><span>›</span>Automatismes de l&#x27;épreuve anticipée</nav>
+<style>
+.essai{background:var(--noir);color:var(--blanc);border-radius:10px;padding:10px 14px;font-size:16px;margin-bottom:18px}
+.entete{display:flex;gap:14px;align-items:center}
+.entete svg{flex:none}
+.sur{font-size:16px;font-weight:600;color:var(--orange-fonce);letter-spacing:.02em}
+h1{font:400 clamp(34px,9vw,52px)/1.05 var(--titre);text-transform:uppercase}
+.intro{margin:14px 0 6px}
+.chiffres{font-size:16px;color:var(--gris);margin-bottom:4px}
+.avance{font-weight:600;margin:10px 0 18px}
+</style>
+
+<header>
+<div class="entete">
+<svg width="58" height="58" viewBox="0 0 100 100" role="img" aria-label="Logo Stages Maths"><rect width="100" height="100" rx="22" fill="#E8481E"/><path d="M21.5 18v63h60.5" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 69c15-5 15-43 31-43 14 0 14 27 24 27" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/></svg>
+<div><div class="sur">PREMIÈRE SPÉCIALITÉ · MATHÉMATIQUES · CHAPITRE 11</div><h1>Automatismes de l'épreuve anticipée</h1></div>
+</div>
+<p class="intro">Ouvre une compétence, lis le cours et la méthode, fais l'exercice, puis déplie le corrigé. Chaque étape du corrigé porte le numéro de l'étape de la méthode. Tout se fait sans calculatrice, comme à l'épreuve anticipée.</p>
+<p class="chiffres">6 compétences · 13 méthodes pas à pas · 12 exercices corrigés ici, 36 dans le livre</p>
+</header>
+
+<style>
+details.comp{background:var(--blanc);border:1.5px solid var(--noir);border-radius:14px;margin:0 0 12px}
+details.comp>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer;list-style:none}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--noir);border-bottom:3px solid var(--noir);transform:rotate(45deg);margin:0 4px 4px 0}
+details.comp[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+details.comp[open]>summary{border-bottom:1.5px solid var(--creme-fonce)}
+.badge{flex:none;display:inline-block;background:var(--orange-fonce);color:var(--blanc);font:400 17px/1 var(--titre);letter-spacing:.03em;padding:6px 9px;border-radius:6px}
+.badge.noir{background:var(--noir)}
+summary .t{flex:1;font-weight:600;line-height:1.3}
+summary .d{flex:none;font-size:16px;color:var(--gris);text-align:right;max-width:38%}
+details.comp.fait>summary .badge{background:var(--noir)}
+details.comp.fait>summary .t::after{content:" ✓";color:var(--orange-fonce)}
+.dedans{padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.dedans>p{margin:0}
+h3{font:400 21px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce);margin-top:8px}
+h3.choisir{color:var(--noir);border-top:3px solid var(--noir);padding-top:12px}
+.note{font-size:16px;color:var(--gris)}
+.defile{overflow-x:auto;max-width:100%}
+img{max-width:100%;height:auto}
+img.synthese{display:block;width:100%;min-width:720px}
+img.fig{display:block;margin:10px auto}
+.par{display:block;height:.6em}
+.synth{margin-top:12px}
+.synth h4{margin-bottom:8px}
+.synth h4 .katex{text-transform:none}
+.synth .bloc-mp{margin:8px 0}
+.synth h4{font:400 21px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.formule{display:inline-block;border:2px solid var(--orange);background:var(--creme);border-radius:8px;padding:8px 12px;margin:5px 6px 5px 0;max-width:100%;overflow-x:auto;vertical-align:middle}
+.bouton{display:inline-block;background:var(--noir);color:var(--blanc);font-weight:600;border-radius:8px;padding:7px 12px}
+.faux,.juste{display:block}
+.faux strong{color:var(--orange-fonce)}
+.juste strong{color:#1B7F4B}
+ul.puces{margin:6px 0;padding-left:1.2em}
+ul.puces li{margin:3px 0}
+ul.puces li::marker{color:var(--orange)}
+details.cours,details.corr{border-radius:10px}
+details.cours>summary,details.corr>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--orange-fonce);border-radius:999px;color:var(--orange-fonce);font-weight:600;cursor:pointer;list-style:none;background:var(--blanc)}
+details.cours>summary::-webkit-details-marker,details.corr>summary::-webkit-details-marker{display:none}
+details[open].cours>summary,details[open].corr>summary{background:var(--orange-fonce);color:var(--blanc)}
+details.cours>.defile{margin-top:10px}
+details.methode{border:2.5px solid var(--orange);border-radius:14px}
+details.methode>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none}
+details.methode>summary::-webkit-details-marker{display:none}
+details.methode>summary .bt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.methode>summary .t{flex:1 1 230px;font:400 20px/1.25 var(--titre)}
+details.methode>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.methode[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.corps-m{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.couple{display:flex;flex-direction:column;gap:6px}
+details.exos{border:2px solid var(--creme-fonce);border-radius:14px}
+details.exos>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none;background:var(--creme-fonce);border-radius:12px}
+details.exos[open]>summary{border-radius:12px 12px 0 0}
+details.exos>summary::-webkit-details-marker{display:none}
+details.exos>summary .t{flex:1;font:400 19px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+details.exos.choisir{border-color:var(--noir)}
+details.exos.choisir>summary{background:var(--noir)}
+details.exos.choisir>summary .t,details.exos.choisir>summary .nb{color:var(--blanc)}
+.nb{flex:none;font-size:16px;color:var(--gris)}
+details.exos>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.exos.choisir>summary::after{border-color:var(--blanc)}
+details.exos[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.liste-exos{padding:12px;display:flex;flex-direction:column;gap:12px}
+.liste-exos>.note{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo>*{min-width:0}
+.zone{background:var(--creme);border-radius:10px;padding:10px 12px}
+.zone.exemple{background:var(--creme-fonce)}
+h5{font:400 16px/1.2 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:var(--orange-fonce);margin-bottom:5px}
+.zone p{margin:0 0 .35em}
+ol.etapes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+ol.etapes>li{display:flex;gap:9px;align-items:flex-start}
+ol.etapes>li>div{min-width:0;flex:1}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--orange-fonce);color:var(--blanc);font-weight:600;font-size:14px;line-height:1}
+.lab{flex:none;font-weight:600}
+.rappels{background:var(--creme-fonce);border-radius:12px;padding:12px 14px}
+.rappels h4{font:400 19px/1.2 var(--titre);text-transform:uppercase}
+.exo{border:1.5px solid #D9D3C6;border-radius:12px;padding:12px 14px}
+.exo h4{font:400 20px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.etoiles{font-family:var(--texte);font-size:15px;letter-spacing:2px;color:var(--orange);margin-left:6px}
+.etoiles .vide{color:#D2CCBF}
+.src{display:block;font-size:16px;font-style:italic;color:var(--orange-fonce);margin:2px 0 6px}
+.enonce{margin-bottom:10px}
+.bloc-mp+.bloc-mp{margin-top:8px}
+ol.q{list-style:none;counter-reset:q;margin:6px 0;padding:0}
+ol.q>li{counter-increment:q;display:flex;gap:8px;margin:4px 0}
+ol.q>li::before{content:counter(q,lower-alpha) ")";font-weight:600;flex:none}
+.aide{font-size:16px;color:var(--orange-fonce);margin:8px 0 0}
+details.corr[open]{background:var(--creme);padding:10px 12px;margin:0 -4px}
+details.corr[open]>summary{margin-bottom:10px}
+.meth{font-size:16px;font-weight:600;color:var(--gris);margin:8px 0 2px}
+.rep{background:#FCE9E2;border-left:4px solid var(--orange);border-radius:4px;padding:8px 10px;margin:10px 0 6px}
+.piege{font-size:16px;font-style:italic;color:var(--orange-fonce);margin:0}
+.pts{font-size:15px;color:var(--gris);white-space:nowrap}
+code,pre{font:15px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+pre{margin:8px 0;padding:10px 12px;background:#F3EFE6;border-left:4px solid var(--orange);border-radius:4px;white-space:pre}
+table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td{border:1px solid var(--noir);padding:3px 10px;text-align:right;white-space:nowrap}
+.acquis{display:flex;gap:12px;align-items:flex-start;min-height:48px;background:var(--creme-fonce);border-radius:12px;padding:12px 14px;cursor:pointer}
+.acquis input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange-fonce)}
+.bilan h4{margin-top:12px}
+.katex{font-size:1.06em}
+footer{margin-top:26px;font-size:16px;color:var(--gris)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}summary .d{display:none}}
+main :where(div,section,article,aside,li,ol,ul,details,p,table){min-width:0}
+.defile{max-width:100%;position:relative}   /* position : pour que les couches cachées de KaTeX restent dans le cadre défilant */
+table.texte{width:100%}
+table.texte td:first-child{white-space:nowrap}
+table.texte td:first-child:has(strong),table.texte tr:first-child td{white-space:normal}
+table.texte td{white-space:normal;text-align:left;vertical-align:top;padding:6px 8px;font-size:16px;line-height:1.35}
+.livre{background:#FFF1EA;border:2px solid var(--orange);border-radius:14px;padding:14px;display:grid;gap:10px}
+.livre p{margin:0}
+.btn-livre,.btn-extrait{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;line-height:1.2}
+.btn-livre{background:var(--orange-fonce);color:var(--blanc);border:2px solid var(--orange-fonce);justify-self:start}
+.btn-extrait{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+.plus{margin:12px 0 0;font-size:16px;color:var(--gris);font-weight:600}
+.fin-livre{margin:26px 0 8px;background:var(--noir);color:var(--blanc);border-radius:18px;padding:20px;display:grid;gap:12px}
+.fin-livre h2{margin:0;font:400 28px/1.15 var(--titre);text-transform:uppercase;color:var(--blanc)}
+.fin-livre p{margin:0}
+.fin-livre .note{color:#CFC9BE}.fin-livre .note a{color:var(--blanc)}
+.fin-livre .btn-extrait{color:var(--blanc);border-color:var(--blanc)}
+.actions-fin{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<details class="comp" id="avant-de-commencer"><summary><span class="badge">P</span><span class="t">Avant de commencer</span><span class="d">15 min</span></summary>
+<div class="dedans">
+<p>Lis la méthode P et les trois rappels, puis fais le test. <strong>5 ou 6 réponses justes</strong> : commence la compétence C1. <strong>Moins de 5</strong> : reprends la méthode P (questions 1 à 3) ou les rappels (questions 4 à 6).</p>
+<details class="methode" id="methode-P"><summary><span class="bt"><span class="badge">MÉTHODE P</span><span class="t">Répondre à une question de QCM</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une question et quatre réponses, dont une seule exacte. Une erreur n'enlève aucun point.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« On peut affirmer que… »<br>« … est égal à : »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Lis la question jusqu'au bout, puis les quatre réponses.</div></li><li><span class="num">2</span><div>Élimine les réponses impossibles : mauvais signe, mauvais ordre de grandeur.</div></li><li><span class="num">3</span><div>Teste les réponses qui restent, ou remplace les lettres par une valeur simple. Sinon, calcule.</div></li><li><span class="num">4</span><div>Réponds toujours, même sans certitude.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Le prix d'un article de 80 € baisse de 25 %. Le nouveau prix est : <strong>a.</strong> 55 €  <strong>b.</strong> 20 €  <strong>c.</strong> 60 €  <strong>d.</strong> 100 €.</p><ol class="etapes"><li><span class="num">2</span><div>Le prix baisse : d est impossible. Avec b, il serait divisé par 4 : trop petit.</div></li><li><span class="num">3</span><div><span class="m">$25\,\%$</span> de 80, c'est 20. Et <span class="m">$80-20=60$</span>.</div></li><li><span class="num">4</span><div>Réponse c.</div></li></ol></div></div>
+</div></details>
+<section class="rappels"><h4>Trois rappels de statistiques</h4><ol class="etapes"><li><span class="num">1</span><div>Moyenne pondérée. Avec les notes 10, coefficient 2, et 16, coefficient 1 : <span class="m">$\f{20+16}{3}=12$</span>.</div></li><li><span class="num">2</span><div>Médiane : la valeur du milieu de la série rangée dans l'ordre croissant. S'il y en a deux au milieu, on prend leur demi-somme : pour 1 ; 4 ; 6 ; 9, la médiane est 5.</div></li><li><span class="num">3</span><div>Une valeur très grande tire la moyenne vers le haut, pas la médiane : pour 2 ; 4 ; 99, la moyenne est 35 et la médiane 4.</div></li></ol></section>
+<h3>Test de départ · 6 questions · une seule réponse exacte</h3>
+<article class="exo"><h4>Question 1</h4><div class="enonce">Dans un lycée, 150 élèves de première générale suivent la spécialité Mathématiques ce qui représente <span class="m">$\f35$</span> de l'ensemble des élèves de première générale. Le nombre d'élèves en première générale dans ce lycée est :<br><strong>a.</strong> 90  <strong>b.</strong> 200  <strong>c.</strong> 250  <strong>d.</strong> 300</div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">2</span> La réponse a est plus petite que 150 : impossible. <span class="num">3</span> On teste c : <span class="m">$\f35\times 250=150$</span>. <strong>Réponse c</strong>.</div></details></article><article class="exo"><h4>Question 2</h4><div class="enonce">Pour <span class="m">$y$</span> réel non nul, on définit <span class="m">$x$</span> par : <span class="m">$x=3+\f5y$</span>. On peut affirmer que : 
+<strong>A.</strong> <span class="m">$y=\f x8$</span>  <strong>B.</strong> <span class="m">$y=\f{x-3}{5}$</span>  <strong>C.</strong> <span class="m">$y=\f8x$</span>  <strong>D.</strong> <span class="m">$y=\f{5}{x-3}$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">3</span> Valeur simple : <span class="m">$y=5$</span> donne <span class="m">$x=3+1=4$</span>. Avec <span class="m">$x=4$</span>, A donne <span class="m">$0{,}5$</span>, B donne <span class="m">$0{,}2$</span>, C donne 2 et D donne <span class="m">$\f{5}{4-3}=5$</span>. <strong>Réponse D</strong>.</div></details></article><article class="exo"><h4>Question 3</h4><div class="enonce">Une vidéo, d'une durée de 1 minute et 40 secondes, contient 2 400 images. Le nombre d'images par seconde est égal à :<br><strong>a.</strong> 60 images/seconde  <strong>b.</strong> 24 images/seconde  <strong>c.</strong> 120 images/seconde  <strong>d.</strong> 15 images/seconde</div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">1</span> 1 minute et 40 secondes, c'est 100 secondes. <span class="num">3</span> On teste b : <span class="m">$24\times 100=2\,400$</span>. <strong>Réponse b</strong>.</div></details></article><article class="exo"><h4>Question 4</h4><div class="enonce">La médiane de la série 3 ; 7 ; 8 ; 12 ; 20 est :  <strong>a.</strong> 8  <strong>b.</strong> 10  <strong>c.</strong> 7  <strong>d.</strong> 12</div><details class="corr"><summary>Voir la réponse</summary><div>Cinq valeurs rangées : celle du milieu est la troisième, 8. <strong>Réponse a</strong>. La réponse b est la moyenne.</div></details></article><article class="exo"><h4>Question 5</h4><div class="enonce">Deux notes : 8, coefficient 1, et 14, coefficient 3. La moyenne est :  <strong>a.</strong> 11  <strong>b.</strong> <span class="m">$12{,}5$</span>  <strong>c.</strong> 12  <strong>d.</strong> 14</div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$\f{8\times 1+14\times 3}{4}=\f{50}{4}=12{,}5$</span> : <strong>réponse b</strong>. La réponse a oublie les coefficients.</div></details></article><article class="exo"><h4>Question 6</h4><div class="enonce">La médiane de la série 2 ; 4 ; 4 ; 5 ; 10 ; 11 est :  <strong>a.</strong> 4  <strong>b.</strong> <span class="m">$4{,}5$</span>  <strong>c.</strong> 5  <strong>d.</strong> 6</div><details class="corr"><summary>Voir la réponse</summary><div>Six valeurs : les deux du milieu sont 4 et 5. Leur demi-somme est <span class="m">$4{,}5$</span> : <strong>réponse b</strong>. La réponse d est la moyenne.</div></details></article>
+</div></details>
+<details class="comp" id="competence-c1"><summary><span class="badge">C1</span><span class="t">Calculer avec des fractions et des puissances</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C1 · CALCULER SANS CALCULATRICE</h4><div class="bloc-mp"><strong>Fractions</strong><span class="par"></span><span class="formule"><span class="m">$\displaystyle \f ab\times\f cd=\f{ac}{bd}$</span></span><span class="formule"><span class="m">$\displaystyle \f ab\div\f cd=\f ab\times\f dc$</span></span><span class="par"></span>Pour ajouter, on met au même dénominateur : <span class="m">$\f14+\f16=\f{3}{12}+\f{2}{12}=\f{5}{12}$</span>.<span class="par"></span>L'inverse de 4 est <span class="m">$\f14$</span>. L'inverse de <span class="m">$\f25$</span> est <span class="m">$\f52$</span>.</div>
+<div class="bloc-mp"><strong>Puissances de 10</strong><span class="par"></span><img class="fig" src="/premiere-spe-maths/img/11-synthese-c1.png" alt="Schéma ou graphique" loading="lazy" width="286" height="40"><span class="par"></span><span class="m">$10^{a}\times 10^{b}=10^{a+b}$</span>  <span class="m">$\f{10^{a}}{10^{b}}=10^{a-b}$</span>  <span class="m">$(10^{a})^{b}=10^{ab}$</span><span class="par"></span>Ordre de grandeur : on arrondit avant de calculer. <span class="m">$4\,980\times 0{,}21\approx 5\,000\times 0{,}2=1\,000$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-1A"><summary><span class="bt"><span class="badge">MÉTHODE 1A</span><span class="t">Calculer avec des fractions</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des fractions à ajouter, à multiplier ou à diviser.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Le nombre… est égal à : »<br>« Calculer et donner le résultat simplifié. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Respecte les priorités : parenthèses, puis multiplications et divisions, puis additions.</div></li><li><span class="num">2</span><div>Multiplier : numérateurs entre eux, dénominateurs entre eux. Diviser par une fraction, c'est multiplier par son inverse.</div></li><li><span class="num">3</span><div>Ajouter : mets d'abord les fractions au même dénominateur.</div></li><li><span class="num">4</span><div>Simplifie le résultat.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Calculer <span class="m">$A=\f23\div\f49-\f12$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>La division d'abord.</div></li><li><span class="num">2</span><div><span class="m">$\f23\div\f49=\f23\times\f94=\f{18}{12}=\f32$</span></div></li><li><span class="num">3</span><div><span class="m">$\f32-\f12=\f22$</span></div></li><li><span class="num">4</span><div><span class="m">$A=1$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-1">
+<h4>Exercice 1.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Calculer et donner le résultat sous la forme d'une fraction simplifiée.
+<ol class="q"><li><div><span class="m">$\f12+\f13$</span></div></li><li><div><span class="m">$\f34-\f16$</span></div></li><li><div><span class="m">$\f25\times\f{15}{4}$</span></div></li><li><div><span class="m">$\f37\div\f{9}{14}$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.1 · méthode 1A</p><ol class="etapes"><li><span class="num">2</span><div>c) <span class="m">$\f{2\times 15}{5\times 4}=\f{30}{20}$</span>. d) <span class="m">$\f37\times\f{14}{9}=\f{42}{63}$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$\f36+\f26$</span>. b) <span class="m">$\f{9}{12}-\f{2}{12}$</span>.</div></li><li><span class="num">4</span><div>c) On divise par 10. d) On divise par 21.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$\f56$</span>. b) <span class="m">$\f{7}{12}$</span>. c) <span class="m">$\f32$</span>. d) <span class="m">$\f23$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> ajouter les numérateurs entre eux et les dénominateurs entre eux. <span class="m">$\f12+\f13$</span> n'est pas <span class="m">$\f25$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-1B"><summary><span class="bt"><span class="badge">MÉTHODE 1B</span><span class="t">Calculer avec des puissances de 10</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des puissances de 10, des nombres très grands ou très petits.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer… »<br>« La valeur la plus proche de… est : »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris chaque nombre avec une puissance de 10. Pour un ordre de grandeur, arrondis d'abord chaque nombre.</div></li><li><span class="num">2</span><div>Produit : additionne les exposants. Quotient : soustrais-les. Puissance d'une puissance : multiplie-les.</div></li><li><span class="num">3</span><div>Calcule à part les nombres placés devant les puissances.</div></li><li><span class="num">4</span><div>Donne l'écriture demandée : <span class="m">$10^{3}=1\,000$</span> et <span class="m">$10^{-2}=0{,}01$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Calculer <span class="m">$B=\f{3\times 10^{5}\times 2\times 10^{-2}}{(10^{3})^{2}}$</span>.</p><ol class="etapes"><li><span class="num">2</span><div>En haut : <span class="m">$10^{5}\times 10^{-2}=10^{3}$</span>. En bas : <span class="m">$(10^{3})^{2}=10^{6}$</span>. Quotient : <span class="m">$10^{3-6}=10^{-3}$</span>.</div></li><li><span class="num">3</span><div><span class="m">$3\times 2=6$</span></div></li><li><span class="num">4</span><div><span class="m">$B=6\times 10^{-3}=0{,}006$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-3">
+<h4>Exercice 1.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><ol class="q"><li><div>Écrire sous la forme d'une puissance de 10 : <span class="m">$10^{5}\times 10^{-2}$</span>, puis <span class="m">$\f{(10^{3})^{4}}{10^{10}}$</span>.</div></li><li><div>Donner l'écriture décimale de <span class="m">$4\times 10^{3}\times 5\times 10^{-6}$</span>.</div></li><li><div>Parmi 100 ; 1 000 ; 10 000 et 100 000, quelle est la valeur la plus proche de <span class="m">$19\,800\times 0{,}49$</span> ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.3 · méthode 1B</p><ol class="etapes"><li><span class="num">2</span><div>a) <span class="m">$10^{5-2}$</span>. Puis <span class="m">$(10^{3})^{4}=10^{12}$</span> et <span class="m">$10^{12-10}$</span>. b) <span class="m">$10^{3}\times 10^{-6}=10^{-3}$</span>.</div></li><li><span class="num">3</span><div>b) <span class="m">$4\times 5=20$</span></div></li><li><span class="num">4</span><div>b) <span class="m">$20\times 10^{-3}=0{,}020$</span></div></li><li><span class="num">1</span><div>c) <span class="m">$19\,800\approx 20\,000$</span> et <span class="m">$0{,}49\approx 0{,}5$</span>. Or <span class="m">$20\,000\times 0{,}5=10\,000$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$10^{3}$</span>, puis <span class="m">$10^{2}$</span>. b) <span class="m">$0{,}02$</span>. c) 10 000.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> multiplier les exposants dans un produit. <span class="m">$10^{5}\times 10^{-2}$</span> n'est pas <span class="m">$10^{-10}$</span> : on les additionne.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C1.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c2"><summary><span class="badge">C2</span><span class="t">Transformer une expression</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C2 · TRANSFORMER UNE EXPRESSION</h4><div class="bloc-mp"><strong>Trois identités remarquables</strong><span class="par"></span><img class="fig" src="/premiere-spe-maths/img/11-synthese-c2.png" alt="Schéma ou graphique" loading="lazy" width="222" height="105"></div>
+<div class="bloc-mp"><strong>Isoler une lettre</strong> : on défait les opérations, de la dernière à la première.<span class="par"></span><img class="fig" src="/premiere-spe-maths/img/11-synthese-c2-2.png" alt="Schéma ou graphique" loading="lazy" width="222" height="41"><span class="par"></span><span class="m">$y=3x+2$</span> donne <span class="m">$x=\f{y-2}{3}$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-2A"><summary><span class="bt"><span class="badge">MÉTHODE 2A</span><span class="t">Développer ou factoriser</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une expression avec un carré, un produit de parenthèses, ou une différence de deux carrés.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« La forme développée de… est : »<br>« Factoriser. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la forme : <span class="m">$(a+b)^2$</span>, <span class="m">$(a-b)^2$</span>, <span class="m">$(a+b)(a-b)$</span>, ou un facteur commun.</div></li><li><span class="num">2</span><div>Applique l'identité, sans oublier le double produit <span class="m">$2ab$</span>.</div></li><li><span class="num">3</span><div>Réduis : regroupe les termes de même degré. Attention au signe moins devant une parenthèse.</div></li><li><span class="num">4</span><div>Contrôle en remplaçant <span class="m">$x$</span> par 1 dans les deux écritures.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Développer <span class="m">$(2x-5)^2$</span>, puis factoriser <span class="m">$9x^2-16$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$(2x-5)^2$</span> est de la forme <span class="m">$(a-b)^2$</span>. Et <span class="m">$9x^2-16=(3x)^2-4^2$</span>.</div></li><li><span class="num">2</span><div><span class="m">$(2x-5)^2=4x^2-20x+25$</span> et <span class="m">$9x^2-16=(3x-4)(3x+4)$</span>.</div></li><li><span class="num">4</span><div>Pour <span class="m">$x=1$</span> : <span class="m">$(2-5)^2=9$</span> et <span class="m">$4-20+25=9$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-1">
+<h4>Exercice 2.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Développer et réduire.
+<ol class="q"><li><div><span class="m">$(x+4)^2$</span></div></li><li><div><span class="m">$(3x-1)^2$</span></div></li><li><div><span class="m">$(x-6)(x+6)$</span></div></li><li><div><span class="m">$2x(x-3)-(x-1)^2$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.1 · méthode 2A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$(a+b)^2$</span>. b) <span class="m">$(a-b)^2$</span>. c) <span class="m">$(a-b)(a+b)$</span>. d) Un produit, puis un carré à soustraire.</div></li><li><span class="num">2</span><div>d) <span class="m">$2x^2-6x-(x^2-2x+1)$</span></div></li><li><span class="num">3</span><div>d) <span class="m">$2x^2-6x-x^2+2x-1$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$x^2+8x+16$</span>. b) <span class="m">$9x^2-6x+1$</span>. c) <span class="m">$x^2-36$</span>. d) <span class="m">$x^2-4x-1$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> oublier de changer les signes après le moins. <span class="m">$-(x^2-2x+1)$</span> devient <span class="m">$-x^2+2x-1$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-2B"><summary><span class="bt"><span class="badge">MÉTHODE 2B</span><span class="t">Isoler une lettre dans une formule</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une formule qui relie plusieurs lettres.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Exprimer <span class="m">$y$</span> en fonction de <span class="m">$x$</span>. »<br>« On peut affirmer que <span class="m">$y=$</span>… »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la lettre à isoler et les opérations qu'elle subit, dans l'ordre.</div></li><li><span class="num">2</span><div>Défais ces opérations, de la dernière à la première : une addition par une soustraction, une multiplication par une division, un carré par une racine carrée.</div></li><li><span class="num">3</span><div>Fais chaque fois la même opération des deux côtés de l'égalité.</div></li><li><span class="num">4</span><div>Contrôle avec des valeurs simples.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> L'aire d'un trapèze est <span class="m">$A=\f{(B+b)\times h}{2}$</span>. Exprimer <span class="m">$b$</span> en fonction de <span class="m">$A$</span>, <span class="m">$B$</span> et <span class="m">$h$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>On ajoute <span class="m">$B$</span> à <span class="m">$b$</span>, on multiplie par <span class="m">$h$</span>, on divise par 2.</div></li><li><span class="num">2</span><div><span class="m">$2A=(B+b)\times h$</span>, puis <span class="m">$\f{2A}{h}=B+b$</span>.</div></li><li><span class="num">3</span><div><span class="m">$b=\f{2A}{h}-B$</span></div></li><li><span class="num">4</span><div>Avec <span class="m">$B=3$</span>, <span class="m">$b=1$</span>, <span class="m">$h=2$</span> : <span class="m">$A=4$</span> et <span class="m">$\f{8}{2}-3=1$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-3">
+<h4>Exercice 2.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque formule, exprimer la lettre demandée en fonction des autres.
+<ol class="q"><li><div><span class="m">$y=4-2x$</span>. Exprimer <span class="m">$x$</span>.</div></li><li><div><span class="m">$U=R\times I$</span>, avec <span class="m">$R\neq 0$</span>. Exprimer <span class="m">$I$</span>.</div></li><li><div><span class="m">$P=2(L+\ell)$</span>. Exprimer <span class="m">$L$</span>.</div></li><li><div><span class="m">$d=vt+d_0$</span>, avec <span class="m">$v\neq 0$</span>. Exprimer <span class="m">$t$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.3 · méthode 2B</p><ol class="etapes"><li><span class="num">2</span><div>a) <span class="m">$2x=4-y$</span>, puis on divise par 2. b) On divise par <span class="m">$R$</span>. c) <span class="m">$\f P2=L+\ell$</span>, puis on retire <span class="m">$\ell$</span>. d) <span class="m">$d-d_0=vt$</span>, puis on divise par <span class="m">$v$</span>.</div></li><li><span class="num">4</span><div>a) <span class="m">$x=1$</span> donne <span class="m">$y=2$</span>, et <span class="m">$\f{4-2}{2}=1$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$x=\f{4-y}{2}$</span>. b) <span class="m">$I=\f UR$</span>. c) <span class="m">$L=\f P2-\ell$</span>. d) <span class="m">$t=\f{d-d_0}{v}$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <span class="m">$L=\f{P-\ell}{2}$</span> à la question c. On divise d'abord <span class="m">$P$</span> par 2, puis on retire <span class="m">$\ell$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C2.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c3"><summary><span class="badge">C3</span><span class="t">Résoudre une équation, trouver un signe</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C3 · ÉQUATIONS ET SIGNES</h4><div class="bloc-mp"><strong>Produit nul</strong><span class="par"></span><span class="formule"><span class="m">$\displaystyle A\times B=0\ \text{ quand }\ A=0\ \text{ ou }\ B=0$</span></span><span class="par"></span><strong>Équation <span class="m">$x^2=a$</span></strong><span class="par"></span><span class="m">$a&gt;0$</span> : deux solutions, <span class="m">$\sqrt a$</span> et <span class="m">$-\sqrt a$</span>.<br><span class="m">$a=0$</span> : une solution, 0.  <span class="m">$a&lt;0$</span> : aucune solution.</div>
+<div class="bloc-mp"><strong>Signe de <span class="m">$ax+b$</span></strong><span class="par"></span><img class="fig" src="/premiere-spe-maths/img/11-synthese-c3.png" alt="Schéma ou graphique" loading="lazy" width="255" height="82"><span class="par"></span><span class="m">$2x+6$</span> s'annule en <span class="m">$-3$</span> : négatif avant, positif après.</div></section></details><div class="couple"><details class="methode" id="methode-3A"><summary><span class="bt"><span class="badge">MÉTHODE 3A</span><span class="t">Résoudre une équation</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une équation du premier degré, un produit égal à 0, ou une équation du type <span class="m">$x^2=a$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Résoudre l'équation. »<br>« L'ensemble des solutions est : »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Reconnais le type d'équation.</div></li><li><span class="num">2</span><div>Produit nul : un produit est nul quand l'un de ses facteurs est nul. Écris chaque facteur <span class="m">$=0$</span>.</div></li><li><span class="num">3</span><div>Premier degré : les <span class="m">$x$</span> d'un côté, les nombres de l'autre. Pour <span class="m">$x^2=a$</span> avec <span class="m">$a&gt;0$</span> : deux solutions, <span class="m">$\sqrt a$</span> et <span class="m">$-\sqrt a$</span>. Avec <span class="m">$a&lt;0$</span> : aucune.</div></li><li><span class="num">4</span><div>Vérifie en remplaçant dans l'équation de départ.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Résoudre <span class="m">$(2x-6)(x+5)=0$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>C'est un produit nul.</div></li><li><span class="num">2</span><div><span class="m">$2x-6=0$</span> ou <span class="m">$x+5=0$</span></div></li><li><span class="num">3</span><div><span class="m">$x=3$</span> ou <span class="m">$x=-5$</span></div></li><li><span class="num">4</span><div>Pour <span class="m">$x=3$</span> : <span class="m">$(6-6)\times 8=0$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-1">
+<h4>Exercice 3.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Résoudre chaque équation.
+<ol class="q"><li><div><span class="m">$5x-3=2x+9$</span></div></li><li><div><span class="m">$(x-2)(3x+12)=0$</span></div></li><li><div><span class="m">$x^2=49$</span></div></li><li><div><span class="m">$x^2=-4$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.1 · méthode 3A</p><ol class="etapes"><li><span class="num">1</span><div>a) Premier degré. b) Produit nul. c) et d) <span class="m">$x^2=a$</span>.</div></li><li><span class="num">2</span><div>b) <span class="m">$x-2=0$</span> ou <span class="m">$3x+12=0$</span></div></li><li><span class="num">3</span><div>a) <span class="m">$3x=12$</span>. b) <span class="m">$x=2$</span> ou <span class="m">$x=-4$</span>. c) <span class="m">$\sqrt{49}=7$</span>. d) <span class="m">$-4$</span> est négatif.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 4. b) 2 et <span class="m">$-4$</span>. c) 7 et <span class="m">$-7$</span>. d) Aucune solution.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> répondre <span class="m">$-2$</span> à la question d. Le carré de <span class="m">$-2$</span> est 4, pas <span class="m">$-4$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-3B"><summary><span class="bt"><span class="badge">MÉTHODE 3B</span><span class="t">Trouver le signe d'une expression</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une expression <span class="m">$ax+b$</span>, ou un produit de deux facteurs de ce type.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Donner le signe de… »<br>« Résoudre l'inéquation… <span class="m">$&gt;0$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div><span class="m">$ax+b$</span> s'annule en <span class="m">$-\f ba$</span>.</div></li><li><span class="num">2</span><div>À droite de cette valeur, <span class="m">$ax+b$</span> a le signe de <span class="m">$a$</span>. À gauche, le signe contraire.</div></li><li><span class="num">3</span><div>Produit : range les valeurs qui annulent, puis applique la règle des signes sur chaque intervalle.</div></li><li><span class="num">4</span><div>Lis la réponse. Regarde si l'inégalité est stricte.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Résoudre <span class="m">$(x-1)(4-2x)&gt;0$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$x-1$</span> s'annule en 1, et <span class="m">$4-2x$</span> en 2.</div></li><li><span class="num">2</span><div><span class="m">$x-1$</span> : <span class="m">$-$</span> avant 1, <span class="m">$+$</span> après. <span class="m">$4-2x$</span> : <span class="m">$+$</span> avant 2, <span class="m">$-$</span> après.</div></li><li><span class="num">3</span><div>Avant 1 : <span class="m">$-\times+$</span>, négatif. Entre 1 et 2 : <span class="m">$+\times+$</span>, positif. Après 2 : <span class="m">$+\times-$</span>, négatif.</div></li><li><span class="num">4</span><div><span class="m">$S=\,]1~;2[$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-3">
+<h4>Exercice 3.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Pour chaque expression, donner la valeur de <span class="m">$x$</span> qui l'annule, puis son signe avant et après cette valeur.
+<ol class="q"><li><div><span class="m">$2x-8$</span></div></li><li><div><span class="m">$-3x+6$</span></div></li><li><div><span class="m">$5-x$</span></div></li><li><div><span class="m">$\f x2+1$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.3 · méthode 3B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$2x=8$</span>. b) <span class="m">$3x=6$</span>. c) <span class="m">$x=5$</span>. d) <span class="m">$\f x2=-1$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$a=2$</span>, positif. b) <span class="m">$a=-3$</span>, négatif. c) <span class="m">$a=-1$</span>, négatif. d) <span class="m">$a=\f12$</span>, positif.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) S'annule en 4 : négatif avant, positif après. b) En 2 : positif avant, négatif après. c) En 5 : positif avant, négatif après. d) En <span class="m">$-2$</span> : négatif avant, positif après.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> lire <span class="m">$a=5$</span> dans <span class="m">$5-x$</span>. Le coefficient de <span class="m">$x$</span> est <span class="m">$-1$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C3.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c4"><summary><span class="badge">C4</span><span class="t">Utiliser une proportion ou un taux d'évolution</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C4 · PROPORTIONS ET TAUX D'ÉVOLUTION</h4><div class="bloc-mp"><strong>Proportion</strong> : une partie comparée à un tout.<span class="par"></span><span class="formule"><span class="m">$\displaystyle \text{partie}=\text{proportion}\times\text{tout}$</span></span><span class="par"></span><span class="m">$30\,\%$</span> de 50, c'est <span class="m">$0{,}3\times 50=15$</span>.<span class="par"></span>Une proportion ne se confond pas avec une évolution : « <span class="m">$30\,\%$</span> des élèves » n'est pas « une hausse de <span class="m">$30\,\%$</span> ».</div>
+<div class="bloc-mp"><strong>Évolution</strong> : on multiplie par le coefficient multiplicateur CM.<span class="par"></span><img class="fig" src="/premiere-spe-maths/img/11-synthese-c4.png" alt="Schéma ou graphique" loading="lazy" width="289" height="50"><span class="par"></span><div class="defile"><table><tr><td>Évolution</td><td><span class="m">$+30\,\%$</span></td><td><span class="m">$-30\,\%$</span></td><td><span class="m">$-8\,\%$</span></td></tr><tr><td>CM</td><td><span class="m">$1{,}3$</span></td><td><span class="m">$0{,}7$</span></td><td><span class="m">$0{,}92$</span></td></tr></table></div></div></section></details><div class="couple"><details class="methode" id="methode-4A"><summary><span class="bt"><span class="badge">MÉTHODE 4A</span><span class="t">Calculer avec une proportion</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une partie, un tout, ou une proportion donnée en pourcentage ou en fraction.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Combien sont-ils ? »<br>« Quel est le nombre total ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris la proportion comme un nombre : <span class="m">$25\,\%=0{,}25=\f14$</span>.</div></li><li><span class="num">2</span><div>Partie <span class="m">$=$</span> proportion <span class="m">$\times$</span> tout.</div></li><li><span class="num">3</span><div>Tout <span class="m">$=$</span> partie <span class="m">$\div$</span> proportion. Proportion <span class="m">$=$</span> partie <span class="m">$\div$</span> tout.</div></li><li><span class="num">4</span><div>Proportion d'une proportion : multiplie-les.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Dans un club, 18 adhérents ont moins de 15 ans : c'est <span class="m">$60\,\%$</span> du club. Combien le club a-t-il d'adhérents ? Un tiers des moins de 15 ans sont des filles. Quelle part du club représentent-elles ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$60\,\%=0{,}6$</span></div></li><li><span class="num">3</span><div><span class="m">$18\div 0{,}6=30$</span> adhérents.</div></li><li><span class="num">4</span><div><span class="m">$\f13\times 0{,}6=0{,}2$</span>, soit <span class="m">$20\,\%$</span> du club.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-1">
+<h4>Exercice 4.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><ol class="q"><li><div>Calculer <span class="m">$20\,\%$</span> de 150.</div></li><li><div>Calculer les trois quarts de 60.</div></li><li><div>12 élèves sur 48 sont absents. Quel pourcentage cela représente-t-il ?</div></li><li><div>45 personnes représentent <span class="m">$15\,\%$</span> d'un groupe. Combien le groupe compte-t-il de personnes ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.1 · méthode 4A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$20\,\%=0{,}2$</span> et <span class="m">$15\,\%=0{,}15$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$0{,}2\times 150$</span>. b) <span class="m">$\f34\times 60$</span>.</div></li><li><span class="num">3</span><div>c) <span class="m">$\f{12}{48}=\f14$</span>. d) <span class="m">$45\div 0{,}15$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 30. b) 45. c) <span class="m">$25\,\%$</span>. d) 300 personnes.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> calculer <span class="m">$15\,\%$</span> de 45 à la question d. 45 est la partie : on cherche le tout.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-4B"><summary><span class="bt"><span class="badge">MÉTHODE 4B</span><span class="t">Appliquer ou calculer un taux d'évolution</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une valeur de départ, une valeur d'arrivée, ou un pourcentage de hausse ou de baisse.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quel est le nouveau prix ? »<br>« Quel est le taux d'évolution ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Coefficient multiplicateur. Hausse de <span class="m">$t\,\%$</span> : <span class="m">$\text{CM}=1+\f{t}{100}$</span>. Baisse de <span class="m">$t\,\%$</span> : <span class="m">$\text{CM}=1-\f{t}{100}$</span>.</div></li><li><span class="num">2</span><div>Valeur d'arrivée <span class="m">$=$</span> valeur de départ <span class="m">$\times\ \text{CM}$</span>.</div></li><li><span class="num">3</span><div>Valeur de départ <span class="m">$=$</span> valeur d'arrivée <span class="m">$\div\ \text{CM}$</span>.</div></li><li><span class="num">4</span><div>Taux d'évolution : <span class="m">$\f{\text{arrivée}-\text{départ}}{\text{départ}}$</span>, ou <span class="m">$\text{CM}-1$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Un loyer de 600 € augmente de <span class="m">$5\,\%$</span>. Quel est le nouveau loyer ? Un autre loyer passe de 500 € à 540 €. Quel est le taux d'évolution ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$\text{CM}=1{,}05$</span></div></li><li><span class="num">2</span><div><span class="m">$600\times 1{,}05=630$</span> €</div></li><li><span class="num">4</span><div><span class="m">$\f{540-500}{500}=\f{40}{500}=0{,}08$</span>, soit une hausse de <span class="m">$8\,\%$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-3">
+<h4>Exercice 4.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Sujet zéro B · QCM, question 2</p>
+<div class="enonce">Une tablette coûte 200 euros. Son prix diminue de <span class="m">$30\,\%$</span>. Le prix après cette diminution est :<br><strong>A.</strong> 140 euros  <strong>B.</strong> 170 euros  <strong>C.</strong> 194 euros  <strong>D.</strong> 197 euros</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.3 · méthode 4B</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$\text{CM}=1-0{,}3=0{,}7$</span></div></li><li><span class="num">2</span><div><span class="m">$200\times 0{,}7$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Réponse A.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> retirer 30 euros au lieu de <span class="m">$30\,\%$</span> : c'est la réponse B.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C4.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c5"><summary><span class="badge">C5</span><span class="t">Enchaîner ou inverser des évolutions</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C5 · ÉVOLUTIONS SUCCESSIVES ET RÉCIPROQUES</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/11-synthese-c5.png" alt="Schéma ou graphique" loading="lazy" width="264" height="82"><span class="par"></span>Hausse de <span class="m">$50\,\%$</span> puis baisse de <span class="m">$20\,\%$</span> : <span class="m">$1{,}5\times 0{,}8=1{,}2$</span>, soit une hausse globale de <span class="m">$20\,\%$</span>.</div>
+<div class="bloc-mp"><strong>Successives</strong> : on multiplie les coefficients, on n'additionne pas les pourcentages.<span class="par"></span><strong>Réciproque</strong> : pour revenir au départ, on multiplie par <span class="m">$\f{1}{\text{CM}}$</span>.<span class="par"></span>Une baisse de <span class="m">$t\,\%$</span> n'annule pas une hausse de <span class="m">$t\,\%$</span> : <span class="m">$1{,}2\times 0{,}8=0{,}96$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-5A"><summary><span class="bt"><span class="badge">MÉTHODE 5A</span><span class="t">Enchaîner plusieurs évolutions</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Deux évolutions successives, ou plus.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle est l'évolution globale ? »<br>« Le prix final est-il plus grand que le prix de départ ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris le coefficient multiplicateur de chaque évolution.</div></li><li><span class="num">2</span><div>Multiplie-les : c'est le coefficient global.</div></li><li><span class="num">3</span><div>Taux global <span class="m">$=$</span> coefficient global <span class="m">$-1$</span>.</div></li><li><span class="num">4</span><div>N'additionne jamais les pourcentages.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Un prix augmente de <span class="m">$20\,\%$</span>, puis baisse de <span class="m">$10\,\%$</span>. Quelle est l'évolution globale ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$1{,}2$</span> et <span class="m">$0{,}9$</span>.</div></li><li><span class="num">2</span><div><span class="m">$1{,}2\times 0{,}9=1{,}08$</span></div></li><li><span class="num">3</span><div><span class="m">$1{,}08-1=0{,}08$</span> : hausse globale de <span class="m">$8\,\%$</span>.</div></li><li><span class="num">4</span><div>Et non <span class="m">$20-10=10\,\%$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-1">
+<h4>Exercice 5.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, donner l'évolution globale, en pourcentage.
+<ol class="q"><li><div>Hausse de <span class="m">$20\,\%$</span>, puis hausse de <span class="m">$20\,\%$</span>.</div></li><li><div>Baisse de <span class="m">$20\,\%$</span>, puis baisse de <span class="m">$20\,\%$</span>.</div></li><li><div>Hausse de <span class="m">$30\,\%$</span>, puis baisse de <span class="m">$30\,\%$</span>.</div></li><li><div>Hausse de <span class="m">$60\,\%$</span>, puis baisse de <span class="m">$25\,\%$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.1 · méthode 5A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$1{,}2$</span> et <span class="m">$1{,}2$</span>. b) <span class="m">$0{,}8$</span> et <span class="m">$0{,}8$</span>. c) <span class="m">$1{,}3$</span> et <span class="m">$0{,}7$</span>. d) <span class="m">$1{,}6$</span> et <span class="m">$0{,}75$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$1{,}44$</span>. b) <span class="m">$0{,}64$</span>. c) <span class="m">$0{,}91$</span>. d) <span class="m">$1{,}2$</span>.</div></li><li><span class="num">3</span><div>On retire 1 à chaque coefficient global.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Hausse de <span class="m">$44\,\%$</span>. b) Baisse de <span class="m">$36\,\%$</span>. c) Baisse de <span class="m">$9\,\%$</span>. d) Hausse de <span class="m">$20\,\%$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> croire qu'on revient au départ à la question c. La baisse s'applique à un prix déjà augmenté.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-5B"><summary><span class="bt"><span class="badge">MÉTHODE 5B</span><span class="t">Trouver l'évolution réciproque</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une évolution, et la question « comment revenir à la valeur de départ ? »</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle évolution ramène à la valeur initiale ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris le coefficient multiplicateur <span class="m">$\text{CM}$</span> de l'évolution.</div></li><li><span class="num">2</span><div>Le coefficient de l'évolution réciproque est <span class="m">$\f{1}{\text{CM}}$</span>.</div></li><li><span class="num">3</span><div>Calcule cette fraction.</div></li><li><span class="num">4</span><div>Taux réciproque <span class="m">$=\f{1}{\text{CM}}-1$</span>. Ce n'est pas le taux de départ changé de signe.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Un prix augmente de <span class="m">$25\,\%$</span>. Quelle évolution le ramène à sa valeur de départ ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$\text{CM}=1{,}25=\f54$</span></div></li><li><span class="num">2</span><div>Coefficient réciproque : <span class="m">$\f{1}{1{,}25}=\f45$</span>.</div></li><li><span class="num">3</span><div><span class="m">$\f45=0{,}8$</span></div></li><li><span class="num">4</span><div><span class="m">$0{,}8-1=-0{,}2$</span> : une baisse de <span class="m">$20\,\%$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-3">
+<h4>Exercice 5.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, donner l'évolution réciproque, en pourcentage.
+<ol class="q"><li><div>Une baisse de <span class="m">$50\,\%$</span>.</div></li><li><div>Une hausse de <span class="m">$300\,\%$</span>.</div></li><li><div>Une baisse de <span class="m">$60\,\%$</span>.</div></li><li><div>Une hausse de <span class="m">$400\,\%$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.3 · méthode 5B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$0{,}5$</span>. b) 4. c) <span class="m">$0{,}4$</span>. d) 5.</div></li><li><span class="num">3</span><div>a) <span class="m">$\f{1}{0{,}5}=2$</span>. b) <span class="m">$\f14=0{,}25$</span>. c) <span class="m">$\f{1}{0{,}4}=2{,}5$</span>. d) <span class="m">$\f15=0{,}2$</span>.</div></li><li><span class="num">4</span><div>On retire 1 à chaque coefficient.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Hausse de <span class="m">$100\,\%$</span>. b) Baisse de <span class="m">$75\,\%$</span>. c) Hausse de <span class="m">$150\,\%$</span>. d) Baisse de <span class="m">$80\,\%$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> répondre « baisse de <span class="m">$300\,\%$</span> » à la question b. Une baisse ne dépasse jamais <span class="m">$100\,\%$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C5.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c6"><summary><span class="badge">C6</span><span class="t">Lire une droite ou une courbe</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C6 · DROITES ET COURBES</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/11-synthese-c6.png" alt="Schéma ou graphique" loading="lazy" width="138" height="138"><span class="par"></span>Droite <span class="m">$y=mx+p$</span> : <span class="m">$p$</span> se lit en <span class="m">$x=0$</span>. Quand <span class="m">$x$</span> augmente de 1, <span class="m">$y$</span> augmente de <span class="m">$m$</span>.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/11-synthese-c6-2.png" alt="Schéma ou graphique" loading="lazy" width="175" height="138"><span class="par"></span><span class="m">$f(x)=k$</span> : solutions <span class="m">$x_1$</span> et <span class="m">$x_2$</span>. <span class="m">$f(x)&lt;k$</span> : entre <span class="m">$x_1$</span> et <span class="m">$x_2$</span>, là où la courbe est sous la droite.</div></section></details><div class="couple"><details class="methode" id="methode-6A"><summary><span class="bt"><span class="badge">MÉTHODE 6A</span><span class="t">Lire l'équation réduite d'une droite</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une droite tracée dans un repère, ou deux de ses points.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« L'équation réduite de la droite est : »<br>« Quel est son coefficient directeur ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>L'équation réduite s'écrit <span class="m">$y=mx+p$</span>. Lis <span class="m">$p$</span> : l'ordonnée du point de la droite d'abscisse 0.</div></li><li><span class="num">2</span><div>Choisis deux points de la droite placés sur des nœuds du quadrillage.</div></li><li><span class="num">3</span><div><span class="m">$m=\f{y_B-y_A}{x_B-x_A}$</span>. Droite qui monte : <span class="m">$m&gt;0$</span>. Droite qui descend : <span class="m">$m&lt;0$</span>.</div></li><li><span class="num">4</span><div>Contrôle avec un troisième point.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Donner l'équation réduite de la droite tracée.<br><img class="fig" src="/premiere-spe-maths/img/11-meth-enonce-6a.png" alt="Schéma ou graphique" loading="lazy" width="173" height="129"></p><ol class="etapes"><li><span class="num">1</span><div>La droite coupe l'axe des ordonnées en <span class="m">$A(0~;3)$</span> : <span class="m">$p=3$</span>.</div></li><li><span class="num">2</span><div><span class="m">$A(0~;3)$</span> et <span class="m">$B(4~;1)$</span>.</div></li><li><span class="num">3</span><div><span class="m">$m=\f{1-3}{4-0}=-\f12$</span>, donc <span class="m">$y=-\f12x+3$</span>.</div></li><li><span class="num">4</span><div>Le point <span class="m">$(2~;2)$</span> est sur la droite : <span class="m">$-1+3=2$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-1">
+<h4>Exercice 6.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Épreuve anticipée 2026 · Métropole · QCM, question 2 · figure redessinée</p>
+<div class="enonce"><div class="bloc-mp">Dans le repère (O,I,J) ci-contre, la droite <span class="m">$(\Delta)$</span> a pour équation<br><strong>a.</strong> <span class="m">$y=2x+2$</span>  <strong>b.</strong> <span class="m">$y=-2x+2$</span><br><strong>c.</strong> <span class="m">$y=-x+2$</span>  <strong>d.</strong> <span class="m">$y=x+2$</span></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/11-exo-6-1.png" alt="Schéma ou graphique" loading="lazy" width="140" height="122"></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.1 · méthode 6A</p><ol class="etapes"><li><span class="num">1</span><div>La droite coupe l'axe des ordonnées au point d'ordonnée 2 : <span class="m">$p=2$</span>.</div></li><li><span class="num">2</span><div>Elle passe par <span class="m">$(0~;2)$</span> et <span class="m">$(2~;0)$</span>.</div></li><li><span class="num">3</span><div><span class="m">$m=\f{0-2}{2-0}=-1$</span></div></li><li><span class="num">4</span><div>Le point <span class="m">$(1~;1)$</span> est sur la droite : <span class="m">$-1+2=1$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Réponse c.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> choisir la réponse b. Quand <span class="m">$x$</span> avance de 1, la droite descend de 1, et non de 2.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-6B"><summary><span class="bt"><span class="badge">MÉTHODE 6B</span><span class="t">Résoudre graphiquement une équation ou une inéquation</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La courbe d'une fonction <span class="m">$f$</span> et un nombre <span class="m">$k$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Combien l'équation <span class="m">$f(x)=k$</span> a-t-elle de solutions ? »<br>« Résoudre <span class="m">$f(x)&lt;k$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Trace, ou imagine, la droite horizontale d'ordonnée <span class="m">$k$</span>.</div></li><li><span class="num">2</span><div><span class="m">$f(x)=k$</span> : les solutions sont les abscisses des points où la courbe coupe cette droite.</div></li><li><span class="num">3</span><div><span class="m">$f(x)&lt;k$</span> : les abscisses des points de la courbe situés sous la droite. <span class="m">$f(x)&gt;k$</span> : au-dessus.</div></li><li><span class="num">4</span><div>Les solutions se lisent sur l'axe des abscisses. Pour le signe de <span class="m">$f$</span>, prends <span class="m">$k=0$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> La courbe de <span class="m">$g$</span> est tracée sur <span class="m">$[-4~;4]$</span>. Résoudre <span class="m">$g(x)=1$</span>, puis <span class="m">$g(x)&lt;1$</span>.<br><img class="fig" src="/premiere-spe-maths/img/11-meth-enonce-6b.png" alt="Schéma ou graphique" loading="lazy" width="215" height="129"></p><ol class="etapes"><li><span class="num">1</span><div>Droite horizontale d'ordonnée 1, en pointillés.</div></li><li><span class="num">2</span><div>La courbe la coupe aux points d'abscisses <span class="m">$-3$</span>, 1 et 3.</div></li><li><span class="num">3</span><div>La courbe est sous la droite entre <span class="m">$-3$</span> et 1, puis après 3.</div></li><li><span class="num">4</span><div><span class="m">$g(x)=1$</span> : <span class="m">$S=\{-3~;1~;3\}$</span>. <span class="m">$g(x)&lt;1$</span> : <span class="m">$S=\,]-3~;1[\,\cup\,]3~;4]$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-3">
+<h4>Exercice 6.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">La courbe d'une fonction <span class="m">$f$</span> définie sur <span class="m">$[-3~;4]$</span> est tracée ci-contre.
+<ol class="q"><li><div>Résoudre l'équation <span class="m">$f(x)=2$</span>.</div></li><li><div>Combien l'équation <span class="m">$f(x)=0$</span> a-t-elle de solutions ? Les donner.</div></li><li><div>Résoudre l'inéquation <span class="m">$f(x)&gt;2$</span>.</div></li><li><div>Résoudre l'inéquation <span class="m">$f(x)\leqslant 0$</span>.</div></li></ol></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/11-exo-6-3.png" alt="Schéma ou graphique" loading="lazy" width="164" height="128"></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.3 · méthode 6B</p><ol class="etapes"><li><span class="num">1</span><div>Droites horizontales d'ordonnées 2, puis 0.</div></li><li><span class="num">2</span><div>a) La courbe coupe la première en <span class="m">$-1$</span> et en 1. b) Elle coupe l'axe des abscisses en <span class="m">$-2$</span>, 2 et 4.</div></li><li><span class="num">3</span><div>c) Elle est au-dessus de la première entre <span class="m">$-1$</span> et 1. d) Elle est sous l'axe, ou dessus, de <span class="m">$-3$</span> à <span class="m">$-2$</span>, puis de 2 à 4.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$S=\{-1~;1\}$</span>. b) Trois solutions : <span class="m">$-2$</span>, 2 et 4. c) <span class="m">$S=\,]-1~;1[$</span>. d) <span class="m">$S=[-3~;-2]\cup[2~;4]$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> donner des ordonnées. Les solutions se lisent sur l'axe des abscisses.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C6.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="sujet-bilan"><summary><span class="badge noir">BILAN</span><span class="t">Sujet bilan, noté sur 10</span><span class="d">dans le livre</span></summary>
+<div class="dedans"><aside class="livre"><p><strong>Le sujet bilan est dans le livre.</strong> Un exercice complet de 25 minutes, où plus rien n'indique la méthode à choisir, avec son corrigé et son barème pour te noter sur 10.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="erreurs-classiques"><summary><span class="badge noir">!</span><span class="t">Les erreurs classiques</span><span class="d">à relire avant l'épreuve</span></summary>
+<div class="dedans"><section class="synth erreurs"><div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « Multiplier par <span class="m">$0{,}7$</span>, c'est baisser de <span class="m">$70\,\%$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> <span class="m">$0{,}7=1-0{,}3$</span> : c'est une baisse de <span class="m">$30\,\%$</span>.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « <span class="m">$(a+b)^2=a^2+b^2$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> il manque le double produit : <span class="m">$a^2+2ab+b^2$</span>.</span></div>
+<div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « <span class="m">$x^2=16$</span>, donc <span class="m">$x=4$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> deux solutions : 4 et <span class="m">$-4$</span>.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « Deux hausses de <span class="m">$10\,\%$</span> font une hausse de <span class="m">$20\,\%$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> on multiplie les coefficients, on n'additionne pas les pourcentages.</span></div></section></div></details>
+<section class="fin-livre">
+<h2>Tous les exercices sont dans le livre</h2>
+<p>Ce chapitre compte 24 exercices corrigés de plus et un sujet bilan noté sur 10. Le livre réunit les 12 chapitres de première spécialité : 170 méthodes, 457 exercices corrigés, 12 sujets bilan, dans un PDF fait pour le téléphone.</p>
+<p class="actions-fin"><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a><a class="btn-extrait" href="/epreuve-anticipee-maths/#extrait-gratuit">Recevoir l'extrait gratuit</a></p>
+<p class="note">Besoin d'un coup de main en vrai ? <a href="/">Les stages de maths à Bron</a>, en petit groupe pendant les vacances.</p>
+</section>
+<p class="retour"><a href="/premiere-spe-maths/variables-aleatoires/">← Chapitre 10</a> · <a href="/premiere-spe-maths/">Tous les chapitres</a> · <a href="/premiere-spe-maths/python-listes-logique/">Chapitre 12 →</a></p>
+<footer><strong style="font-family:var(--titre);font-weight:400;color:var(--noir)">STAGES MATHS</strong> · stages-maths.fr · cours et exercices gratuits, première spécialité maths.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Formules : rendues à l'ouverture de chaque menu, pour ne pas ralentir le premier affichage.
+const optionsMaths = {delimiters: [{left: '$', right: '$', display: false}], macros: {'\\f': '\\dfrac{#1}{#2}'}, throwOnError: false};
+function rendre(el) {
+  if (!window.renderMathInElement || el.dataset.maths) return;
+  el.dataset.maths = '1';
+  renderMathInElement(el, optionsMaths);
+}
+document.querySelectorAll('details.comp').forEach(d => {
+  rendre(d.querySelector('summary'));
+  if (d.open) rendre(d.querySelector('.dedans'));
+  d.addEventListener('toggle', () => { if (d.open) rendre(d.querySelector('.dedans')); });
+});
+
+</script>
+</body>
+</html>

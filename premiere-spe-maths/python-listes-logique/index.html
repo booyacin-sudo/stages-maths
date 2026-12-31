@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python, listes et logique : cours, méthodes et exercices corrigés · première spécialité maths</title>
+<meta name="description" content="Python, listes et logique, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<link rel="canonical" href="/premiere-spe-maths/python-listes-logique/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/premiere-spe-maths/python-listes-logique/">
+<meta property="og:title" content="Python, listes et logique : cours, méthodes et exercices corrigés · première spécialité maths">
+<meta property="og:description" content="Python, listes et logique, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format("woff2")}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Charte Stages Maths, un seul thème clair. Mise en page : une colonne de 760 px, une carte dépliable par compétence. */
+:root{--creme:#F6F2EA;--creme-fonce:#EBE5D8;--orange:#E8481E;--orange-fonce:#C43A12;--noir:#141414;--gris:#5F594F;--blanc:#FFFFFF;
+  --titre:"Anton","Arial Narrow",Impact,sans-serif;--texte:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--noir);font:17px/1.55 var(--texte)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+p{margin:0 0 .6em}
+:focus-visible{outline:3px solid var(--orange-fonce);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.fil{font-size:16px;color:var(--gris);margin:0 0 16px;line-height:1.9}.fil a{color:var(--noir);font-weight:600;text-underline-offset:3px;white-space:nowrap}.fil span{margin:0 6px}.retour{margin:18px 0 0}.retour a{color:var(--noir);font-weight:600}</style>
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Stages Maths</a><span>›</span><a href="/premiere-spe-maths/">Première spé maths</a><span>›</span>Python, listes et logique</nav>
+<style>
+.essai{background:var(--noir);color:var(--blanc);border-radius:10px;padding:10px 14px;font-size:16px;margin-bottom:18px}
+.entete{display:flex;gap:14px;align-items:center}
+.entete svg{flex:none}
+.sur{font-size:16px;font-weight:600;color:var(--orange-fonce);letter-spacing:.02em}
+h1{font:400 clamp(34px,9vw,52px)/1.05 var(--titre);text-transform:uppercase}
+.intro{margin:14px 0 6px}
+.chiffres{font-size:16px;color:var(--gris);margin-bottom:4px}
+.avance{font-weight:600;margin:10px 0 18px}
+</style>
+
+<header>
+<div class="entete">
+<svg width="58" height="58" viewBox="0 0 100 100" role="img" aria-label="Logo Stages Maths"><rect width="100" height="100" rx="22" fill="#E8481E"/><path d="M21.5 18v63h60.5" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 69c15-5 15-43 31-43 14 0 14 27 24 27" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/></svg>
+<div><div class="sur">PREMIÈRE SPÉCIALITÉ · MATHÉMATIQUES · CHAPITRE 12</div><h1>Python, listes et logique</h1></div>
+</div>
+<p class="intro">Ouvre une compétence, lis le cours et la méthode, fais l'exercice, puis déplie le corrigé. Chaque étape du corrigé porte le numéro de l'étape de la méthode. Tout se fait sans calculatrice, comme à l'épreuve anticipée.</p>
+<p class="chiffres">6 compétences · 13 méthodes pas à pas · 12 exercices corrigés ici, 36 dans le livre</p>
+</header>
+
+<style>
+details.comp{background:var(--blanc);border:1.5px solid var(--noir);border-radius:14px;margin:0 0 12px}
+details.comp>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer;list-style:none}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--noir);border-bottom:3px solid var(--noir);transform:rotate(45deg);margin:0 4px 4px 0}
+details.comp[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+details.comp[open]>summary{border-bottom:1.5px solid var(--creme-fonce)}
+.badge{flex:none;display:inline-block;background:var(--orange-fonce);color:var(--blanc);font:400 17px/1 var(--titre);letter-spacing:.03em;padding:6px 9px;border-radius:6px}
+.badge.noir{background:var(--noir)}
+summary .t{flex:1;font-weight:600;line-height:1.3}
+summary .d{flex:none;font-size:16px;color:var(--gris);text-align:right;max-width:38%}
+details.comp.fait>summary .badge{background:var(--noir)}
+details.comp.fait>summary .t::after{content:" ✓";color:var(--orange-fonce)}
+.dedans{padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.dedans>p{margin:0}
+h3{font:400 21px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce);margin-top:8px}
+h3.choisir{color:var(--noir);border-top:3px solid var(--noir);padding-top:12px}
+.note{font-size:16px;color:var(--gris)}
+.defile{overflow-x:auto;max-width:100%}
+img{max-width:100%;height:auto}
+img.synthese{display:block;width:100%;min-width:720px}
+img.fig{display:block;margin:10px auto}
+.par{display:block;height:.6em}
+.synth{margin-top:12px}
+.synth h4{margin-bottom:8px}
+.synth h4 .katex{text-transform:none}
+.synth .bloc-mp{margin:8px 0}
+.synth h4{font:400 21px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.formule{display:inline-block;border:2px solid var(--orange);background:var(--creme);border-radius:8px;padding:8px 12px;margin:5px 6px 5px 0;max-width:100%;overflow-x:auto;vertical-align:middle}
+.bouton{display:inline-block;background:var(--noir);color:var(--blanc);font-weight:600;border-radius:8px;padding:7px 12px}
+.faux,.juste{display:block}
+.faux strong{color:var(--orange-fonce)}
+.juste strong{color:#1B7F4B}
+ul.puces{margin:6px 0;padding-left:1.2em}
+ul.puces li{margin:3px 0}
+ul.puces li::marker{color:var(--orange)}
+details.cours,details.corr{border-radius:10px}
+details.cours>summary,details.corr>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--orange-fonce);border-radius:999px;color:var(--orange-fonce);font-weight:600;cursor:pointer;list-style:none;background:var(--blanc)}
+details.cours>summary::-webkit-details-marker,details.corr>summary::-webkit-details-marker{display:none}
+details[open].cours>summary,details[open].corr>summary{background:var(--orange-fonce);color:var(--blanc)}
+details.cours>.defile{margin-top:10px}
+details.methode{border:2.5px solid var(--orange);border-radius:14px}
+details.methode>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none}
+details.methode>summary::-webkit-details-marker{display:none}
+details.methode>summary .bt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.methode>summary .t{flex:1 1 230px;font:400 20px/1.25 var(--titre)}
+details.methode>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.methode[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.corps-m{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.couple{display:flex;flex-direction:column;gap:6px}
+details.exos{border:2px solid var(--creme-fonce);border-radius:14px}
+details.exos>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none;background:var(--creme-fonce);border-radius:12px}
+details.exos[open]>summary{border-radius:12px 12px 0 0}
+details.exos>summary::-webkit-details-marker{display:none}
+details.exos>summary .t{flex:1;font:400 19px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+details.exos.choisir{border-color:var(--noir)}
+details.exos.choisir>summary{background:var(--noir)}
+details.exos.choisir>summary .t,details.exos.choisir>summary .nb{color:var(--blanc)}
+.nb{flex:none;font-size:16px;color:var(--gris)}
+details.exos>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.exos.choisir>summary::after{border-color:var(--blanc)}
+details.exos[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.liste-exos{padding:12px;display:flex;flex-direction:column;gap:12px}
+.liste-exos>.note{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo>*{min-width:0}
+.zone{background:var(--creme);border-radius:10px;padding:10px 12px}
+.zone.exemple{background:var(--creme-fonce)}
+h5{font:400 16px/1.2 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:var(--orange-fonce);margin-bottom:5px}
+.zone p{margin:0 0 .35em}
+ol.etapes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+ol.etapes>li{display:flex;gap:9px;align-items:flex-start}
+ol.etapes>li>div{min-width:0;flex:1}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--orange-fonce);color:var(--blanc);font-weight:600;font-size:14px;line-height:1}
+.lab{flex:none;font-weight:600}
+.rappels{background:var(--creme-fonce);border-radius:12px;padding:12px 14px}
+.rappels h4{font:400 19px/1.2 var(--titre);text-transform:uppercase}
+.exo{border:1.5px solid #D9D3C6;border-radius:12px;padding:12px 14px}
+.exo h4{font:400 20px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.etoiles{font-family:var(--texte);font-size:15px;letter-spacing:2px;color:var(--orange);margin-left:6px}
+.etoiles .vide{color:#D2CCBF}
+.src{display:block;font-size:16px;font-style:italic;color:var(--orange-fonce);margin:2px 0 6px}
+.enonce{margin-bottom:10px}
+.bloc-mp+.bloc-mp{margin-top:8px}
+ol.q{list-style:none;counter-reset:q;margin:6px 0;padding:0}
+ol.q>li{counter-increment:q;display:flex;gap:8px;margin:4px 0}
+ol.q>li::before{content:counter(q,lower-alpha) ")";font-weight:600;flex:none}
+.aide{font-size:16px;color:var(--orange-fonce);margin:8px 0 0}
+details.corr[open]{background:var(--creme);padding:10px 12px;margin:0 -4px}
+details.corr[open]>summary{margin-bottom:10px}
+.meth{font-size:16px;font-weight:600;color:var(--gris);margin:8px 0 2px}
+.rep{background:#FCE9E2;border-left:4px solid var(--orange);border-radius:4px;padding:8px 10px;margin:10px 0 6px}
+.piege{font-size:16px;font-style:italic;color:var(--orange-fonce);margin:0}
+.pts{font-size:15px;color:var(--gris);white-space:nowrap}
+code,pre{font:15px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+pre{margin:8px 0;padding:10px 12px;background:#F3EFE6;border-left:4px solid var(--orange);border-radius:4px;white-space:pre}
+table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td{border:1px solid var(--noir);padding:3px 10px;text-align:right;white-space:nowrap}
+.acquis{display:flex;gap:12px;align-items:flex-start;min-height:48px;background:var(--creme-fonce);border-radius:12px;padding:12px 14px;cursor:pointer}
+.acquis input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange-fonce)}
+.bilan h4{margin-top:12px}
+.katex{font-size:1.06em}
+footer{margin-top:26px;font-size:16px;color:var(--gris)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}summary .d{display:none}}
+main :where(div,section,article,aside,li,ol,ul,details,p,table){min-width:0}
+.defile{max-width:100%;position:relative}   /* position : pour que les couches cachées de KaTeX restent dans le cadre défilant */
+table.texte{width:100%}
+table.texte td:first-child{white-space:nowrap}
+table.texte td:first-child:has(strong),table.texte tr:first-child td{white-space:normal}
+table.texte td{white-space:normal;text-align:left;vertical-align:top;padding:6px 8px;font-size:16px;line-height:1.35}
+.livre{background:#FFF1EA;border:2px solid var(--orange);border-radius:14px;padding:14px;display:grid;gap:10px}
+.livre p{margin:0}
+.btn-livre,.btn-extrait{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;line-height:1.2}
+.btn-livre{background:var(--orange-fonce);color:var(--blanc);border:2px solid var(--orange-fonce);justify-self:start}
+.btn-extrait{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+.plus{margin:12px 0 0;font-size:16px;color:var(--gris);font-weight:600}
+.fin-livre{margin:26px 0 8px;background:var(--noir);color:var(--blanc);border-radius:18px;padding:20px;display:grid;gap:12px}
+.fin-livre h2{margin:0;font:400 28px/1.15 var(--titre);text-transform:uppercase;color:var(--blanc)}
+.fin-livre p{margin:0}
+.fin-livre .note{color:#CFC9BE}.fin-livre .note a{color:var(--blanc)}
+.fin-livre .btn-extrait{color:var(--blanc);border-color:var(--blanc)}
+.actions-fin{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<details class="comp" id="avant-de-commencer"><summary><span class="badge">P</span><span class="t">Avant de commencer</span><span class="d">15 min</span></summary>
+<div class="dedans">
+<p>Lis la méthode P et les trois rappels, puis fais le test. <strong>5 ou 6 réponses justes</strong> : commence la compétence C1. <strong>Moins de 5</strong> : reprends la méthode P (questions 1 à 3) ou les rappels (questions 4 à 6).</p>
+<details class="methode" id="methode-P"><summary><span class="bt"><span class="badge">MÉTHODE P</span><span class="t">Exécuter un programme à la main</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un programme court, avec des variables.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle valeur ce programme affiche-t-il ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère les variables et leurs valeurs de départ.</div></li><li><span class="num">2</span><div>Exécute les lignes une par une, dans l'ordre, en notant la valeur de chaque variable.</div></li><li><span class="num">3</span><div><code>a = ...</code> calcule d'abord ce qui est à droite, puis range le résultat dans <code>a</code>. L'ancienne valeur est perdue.</div></li><li><span class="num">4</span><div><code>print</code> affiche les valeurs à ce moment-là.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <code>a = 5</code> puis <code>b = 2</code> puis <code>a = a + b</code> puis <code>b = a * b</code> et enfin <code>print(a, b)</code>.</p><ol class="etapes"><li><span class="num">1</span><div><code>a</code> vaut 5 et <code>b</code> vaut 2.</div></li><li><span class="num">2</span><div><code>a = a + b</code> : <span class="m">$5+2=7$</span>, donc <code>a</code> vaut 7.</div></li><li><span class="num">3</span><div><code>b = a * b</code> utilise la nouvelle valeur de <code>a</code> : <span class="m">$7\times 2=14$</span>.</div></li><li><span class="num">4</span><div>Le programme affiche 7 et 14.</div></li></ol></div></div>
+</div></details>
+<section class="rappels"><h4>Trois rappels de python</h4><ol class="etapes"><li><span class="num">1</span><div>Opérations : <code>*</code> multiplie, <code>/</code> divise, <code>**</code> élève à une puissance. Ainsi <code>2**3</code> vaut 8. Les puissances passent avant les multiplications, qui passent avant les additions.</div></li><li><span class="num">2</span><div>Comparaisons : <code>==</code> (égal), <code>!=</code> (différent), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Une comparaison vaut <code>True</code> (vrai) ou <code>False</code> (faux).</div></li><li><span class="num">3</span><div>Le décalage des lignes compte : les lignes décalées sous un <code>if</code>, un <code>for</code>, un <code>while</code> ou un <code>def</code> forment son bloc. La première ligne qui n'est plus décalée est en dehors du bloc.</div></li></ol></section>
+<h3>Test de départ · 6 questions · une seule réponse exacte</h3>
+<article class="exo"><h4>Question 1</h4><div class="enonce">On exécute <code>x = 4</code> puis <code>x = x + 3</code> puis <code>x = 2 * x</code>. À la fin, <code>x</code> vaut :  <strong>a.</strong> 14  <strong>b.</strong> 11  <strong>c.</strong> 8  <strong>d.</strong> 7</div><details class="corr"><summary>Voir la réponse</summary><div><code>x</code> vaut 4, puis <span class="m">$4+3=7$</span>, puis <span class="m">$2\times 7=14$</span>. <strong>Réponse a</strong>.</div></details></article><article class="exo"><h4>Question 2</h4><div class="enonce">On exécute <code>a = 3</code> puis <code>b = a</code> puis <code>a = 10</code>. À la fin, <code>b</code> vaut :  <strong>a.</strong> 10  <strong>b.</strong> 3  <strong>c.</strong> 13  <strong>d.</strong> 0</div><details class="corr"><summary>Voir la réponse</summary><div><code>b</code> reçoit la valeur 3. Changer <code>a</code> ensuite ne change pas <code>b</code>. <strong>Réponse b</strong>.</div></details></article><article class="exo"><h4>Question 3</h4><div class="enonce">On exécute <code>a = 2</code> puis <code>b = 5</code> puis <code>a = b</code> puis <code>b = a</code>. Alors <code>print(a, b)</code> affiche :<br><strong>a.</strong> 5 et 2  <strong>b.</strong> 2 et 5  <strong>c.</strong> 5 et 5  <strong>d.</strong> 2 et 2</div><details class="corr"><summary>Voir la réponse</summary><div><code>a = b</code> : <code>a</code> vaut 5, et le 2 est perdu. <code>b = a</code> : <code>b</code> vaut 5. <strong>Réponse c</strong>.</div></details></article><article class="exo"><h4>Question 4</h4><div class="enonce"><code>3**2 + 1</code> vaut :  <strong>a.</strong> 7  <strong>b.</strong> 10  <strong>c.</strong> 27  <strong>d.</strong> 8</div><details class="corr"><summary>Voir la réponse</summary><div>La puissance d'abord : <span class="m">$9+1=10$</span>. <strong>Réponse b</strong>.</div></details></article><article class="exo"><h4>Question 5</h4><div class="enonce">Quand <code>n</code> vaut 6, laquelle de ces comparaisons vaut <code>True</code> ?  <strong>a.</strong> <code>n == 5</code>  <strong>b.</strong> <code>n != 6</code>  <strong>c.</strong> <code>n &gt;= 6</code>  <strong>d.</strong> <code>n &lt; 6</code></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$6\geqslant 6$</span> est vrai : <strong>réponse c</strong>.</div></details></article><article class="exo"><h4>Question 6</h4><div class="enonce">On exécute <code>x = 1</code>, puis le test <code>if x &gt; 3:</code> dont le bloc est <code>x = x + 10</code>, puis, hors du bloc, <code>x = x * 2</code>. À la fin, <code>x</code> vaut :  <strong>a.</strong> 22  <strong>b.</strong> 2  <strong>c.</strong> 12  <strong>d.</strong> 1</div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$1&gt;3$</span> est faux : le bloc est sauté. Puis <span class="m">$1\times 2=2$</span>. <strong>Réponse b</strong>.</div></details></article>
+</div></details>
+<details class="comp" id="competence-c1"><summary><span class="badge">C1</span><span class="t">Utiliser une fonction et un test</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C1 · UNE FONCTION, UN TEST</h4><div class="bloc-mp"><code>def f(x):</code><br><code>    if x &gt;= 0:</code><br><code>        return 2*x</code><br><code>    else:</code><br><code>        return 0</code></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/12-synthese-c1.png" alt="Schéma ou graphique" loading="lazy" width="272" height="85"><span class="par"></span><code>def</code> définit la fonction, <code>return</code> renvoie le résultat. Le décalage des lignes montre ce qui est dans la fonction, et ce qui est dans chaque bloc du test. Un seul des deux blocs est exécuté.</div></section></details><div class="couple"><details class="methode" id="methode-1A"><summary><span class="bt"><span class="badge">MÉTHODE 1A</span><span class="t">Lire et utiliser une fonction</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction définie par <code>def</code>, avec un ou plusieurs paramètres.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Que renvoie <code>f(4)</code> ? »<br>« Écrire une fonction qui renvoie… »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>La première ligne donne le nom et les paramètres : <code>def f(x):</code></div></li><li><span class="num">2</span><div>Les lignes décalées forment le corps de la fonction.</div></li><li><span class="num">3</span><div>Pour un appel, remplace chaque paramètre par la valeur donnée, puis exécute le corps.</div></li><li><span class="num">4</span><div><code>return</code> renvoie le résultat : la fonction s'arrête là.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Que renvoie <code>f(4)</code> ?<br><code>def f(x):</code><br><code>    y = 3*x + 2</code><br><code>    return y</code></p><ol class="etapes"><li><span class="num">1</span><div>La fonction s'appelle <code>f</code>, son paramètre est <code>x</code>.</div></li><li><span class="num">3</span><div><code>x</code> vaut 4 : <code>y</code> vaut <span class="m">$3\times 4+2=14$</span>.</div></li><li><span class="num">4</span><div><code>f(4)</code> renvoie 14.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-1">
+<h4>Exercice 1.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On donne la fonction <code>g</code> ci-contre.
+<ol class="q"><li><div>Que renvoie <code>g(4)</code> ?</div></li><li><div>Que renvoie <code>g(-1)</code> ?</div></li><li><div>Quelle fonction mathématique <span class="m">$x\mapsto$</span> … cette fonction calcule-t-elle ?</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><pre><code>def g(x):
+    return x**2 - 3</code></pre></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.1 · méthode 1A</p><ol class="etapes"><li><span class="num">1</span><div>Le paramètre est <code>x</code>.</div></li><li><span class="num">3</span><div>a) <span class="m">$4^2-3=13$</span>. b) <span class="m">$(-1)^2-3=1-3$</span>.</div></li><li><span class="num">4</span><div>c) La fonction renvoie <span class="m">$x^2-3$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 13. b) <span class="m">$-2$</span>. c) La fonction <span class="m">$x\mapsto x^2-3$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> calculer <span class="m">$-1^2=-1$</span> à la question b. C'est <span class="m">$-1$</span> tout entier qui est mis au carré : <span class="m">$(-1)^2=1$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-1B"><summary><span class="bt"><span class="badge">MÉTHODE 1B</span><span class="t">Suivre un test</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un programme avec <code>if</code>, parfois <code>elif</code> et <code>else</code>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Que renvoie la fonction pour… ? »<br>« Quel bloc est exécuté ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule la condition du <code>if</code> : elle est vraie ou fausse.</div></li><li><span class="num">2</span><div>Vraie : exécute le bloc décalé sous le <code>if</code>.</div></li><li><span class="num">3</span><div>Fausse : passe au <code>elif</code> suivant, sinon au bloc du <code>else</code>.</div></li><li><span class="num">4</span><div>Un seul bloc est exécuté. Le programme continue ensuite après le test.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Que renvoie <code>tarif(15)</code> ?<br><code>def tarif(a):</code><br><code>    if a &lt; 12:</code><br><code>        return 5</code><br><code>    elif a &lt; 18:</code><br><code>        return 8</code><br><code>    else:</code><br><code>        return 10</code></p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$15&lt;12$</span> est faux.</div></li><li><span class="num">3</span><div>On passe au <code>elif</code> : <span class="m">$15&lt;18$</span> est vrai, donc <code>return 8</code>.</div></li><li><span class="num">4</span><div><code>tarif(15)</code> renvoie 8. Le bloc du <code>else</code> n'est pas lu.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-3">
+<h4>Exercice 1.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On donne la fonction <code>signe</code> ci-contre.
+<ol class="q"><li><div>Que renvoie <code>signe(7)</code> ?</div></li><li><div>Que renvoie <code>signe(-2)</code> ?</div></li><li><div>Que renvoie <code>signe(0)</code> ?</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><pre><code>def signe(x):
+    if x &gt; 0:
+        return 1
+    elif x == 0:
+        return 0
+    else:
+        return -1</code></pre></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.3 · méthode 1B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$7&gt;0$</span> est vrai. b) et c) <span class="m">$-2&gt;0$</span> et <span class="m">$0&gt;0$</span> sont faux.</div></li><li><span class="num">2</span><div>a) On exécute <code>return 1</code>.</div></li><li><span class="num">3</span><div>b) <span class="m">$-2=0$</span> est faux : bloc du <code>else</code>. c) <span class="m">$0=0$</span> est vrai : bloc du <code>elif</code>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 1. b) <span class="m">$-1$</span>. c) 0.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> lire les trois blocs à la suite. Un seul est exécuté.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C1.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c2"><summary><span class="badge">C2</span><span class="t">Suivre une boucle</span><span class="d">40 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C2 · DEUX BOUCLES</h4><div class="bloc-mp"><strong>Boucle</strong> <code>for</code> : le nombre de tours est connu.<span class="par"></span><code>s = 0</code><br><code>for i in range(3):</code><br><code>    s = s + 2</code><span class="par"></span><div class="defile"><table><tr><td><code>i</code></td><td>0</td><td>1</td><td>2</td></tr><tr><td><code>s</code></td><td>2</td><td>4</td><td>6</td></tr></table></div><span class="par"></span><code>range(3)</code> donne 0, 1, 2 : trois tours.</div>
+<div class="bloc-mp"><strong>Boucle</strong> <code>while</code> : on recommence tant que la condition est vraie.<span class="par"></span><code>x = 1</code><br><code>while x &lt; 20:</code><br><code>    x = 3 * x</code><span class="par"></span><div class="defile"><table><tr><td><code>x</code></td><td>1</td><td>3</td><td>9</td><td>27</td></tr><tr><td><span class="m">$x&lt;20$</span></td><td>vrai</td><td>vrai</td><td>vrai</td><td>faux</td></tr></table></div><span class="par"></span>La boucle s'arrête dès que la condition est fausse.</div></section></details><div class="couple"><details class="methode" id="methode-2A"><summary><span class="bt"><span class="badge">MÉTHODE 2A</span><span class="t">Suivre une boucle for</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une boucle <code>for i in range(...)</code>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle valeur le programme affiche-t-il ? »<br>« Combien de tours fait la boucle ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div><code>range(n)</code> : <code>i</code> prend les valeurs 0, 1, …, <span class="m">$n-1$</span>, soit <span class="m">$n$</span> tours. <code>range(a, b)</code> : de <span class="m">$a$</span> à <span class="m">$b-1$</span>.</div></li><li><span class="num">2</span><div>Note les valeurs de départ des variables.</div></li><li><span class="num">3</span><div>Fais un tableau : une colonne par tour, avec <code>i</code> et les variables.</div></li><li><span class="num">4</span><div>Lis la valeur finale.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Quelle valeur ce programme affiche-t-il ?<br><code>s = 0</code><br><code>for i in range(4):</code><br><code>    s = s + i</code><br><code>print(s)</code></p><ol class="etapes"><li><span class="num">1</span><div>4 tours : <code>i</code> vaut 0, 1, 2, puis 3.</div></li><li><span class="num">2</span><div><code>s</code> vaut 0 au départ.</div></li><li><span class="num">3</span><div><code>s</code> vaut successivement 0, 1, 3, 6.</div></li><li><span class="num">4</span><div>Le programme affiche 6.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-1">
+<h4>Exercice 2.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On donne le programme ci-contre.
+<ol class="q"><li><div>Quelle valeur affiche-t-il ?</div></li><li><div>Quelle valeur afficherait-il avec <code>range(5)</code> ?</div></li><li><div>Avec <code>range(n)</code>, quel nombre affiche-t-il ?</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><pre><code>p = 1
+for i in range(3):
+    p = p * 2
+print(p)</code></pre></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.1 · méthode 2A</p><ol class="etapes"><li><span class="num">1</span><div>3 tours.</div></li><li><span class="num">2</span><div><code>p</code> vaut 1 au départ.</div></li><li><span class="num">3</span><div><code>p</code> vaut 2, puis 4, puis 8.</div></li><li><span class="num">4</span><div>b) Deux tours de plus : 16, puis 32. c) <code>p</code> est doublé <span class="m">$n$</span> fois.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 8. b) 32. c) <span class="m">$2^n$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> compter 4 tours pour <code>range(3)</code>. Les valeurs de <code>i</code> sont 0, 1 et 2.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-2B"><summary><span class="bt"><span class="badge">MÉTHODE 2B</span><span class="t">Suivre ou compléter une boucle while</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une boucle <code>while</code>, souvent pour chercher un seuil.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle valeur le programme affiche-t-il ? »<br>« Compléter la condition. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>La boucle recommence tant que la condition est vraie. Elle est testée avant chaque tour.</div></li><li><span class="num">2</span><div>Fais un tableau : une colonne par tour.</div></li><li><span class="num">3</span><div>La boucle s'arrête dès que la condition est fausse. Pour compléter : écris le contraire de ce qu'on veut atteindre.</div></li><li><span class="num">4</span><div>Lis les variables à la sortie, puis interprète.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Quelle valeur ce programme affiche-t-il ?<br><code>u = 100</code><br><code>n = 0</code><br><code>while u &lt; 150:</code><br><code>    u = u + 20</code><br><code>    n = n + 1</code><br><code>print(n)</code></p><ol class="etapes"><li><span class="num">2</span><div><code>u</code> vaut 120, 140, puis 160. <code>n</code> vaut 1, 2, puis 3.</div></li><li><span class="num">3</span><div><span class="m">$160&lt;150$</span> est faux : la boucle s'arrête.</div></li><li><span class="num">4</span><div>Le programme affiche 3 : il faut 3 tours pour atteindre 150.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-3">
+<h4>Exercice 2.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On place 500 € à intérêts composés, au taux de <span class="m">$10\,\%$</span> par an. Le programme ci-contre suit le capital <code>c</code>.
+<ol class="q"><li><div>Donner les valeurs de <code>c</code> et de <code>n</code> après chaque tour de boucle.</div></li><li><div>Quelle valeur le programme affiche-t-il ?</div></li><li><div>Interpréter ce résultat.</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><pre><code>c = 500
+n = 0
+while c &lt; 600:
+    c = c * 1.1
+    n = n + 1
+print(n)</code></pre></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.3 · méthode 2B</p><ol class="etapes"><li><span class="num">2</span><div>Tour 1 : <code>c</code> vaut 550 et <code>n</code> vaut 1. Tour 2 : <code>c</code> vaut 605 et <code>n</code> vaut 2.</div></li><li><span class="num">3</span><div><span class="m">$605&lt;600$</span> est faux : la boucle s'arrête.</div></li><li><span class="num">4</span><div>Le capital dépasse 600 € au bout de 2 ans.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 550 et 1, puis 605 et 2. b) 2. c) Il faut 2 ans pour que le capital atteigne 600 €.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> s'arrêter à 550. <span class="m">$550&lt;600$</span> est vrai : la boucle fait encore un tour.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C2.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c3"><summary><span class="badge">C3</span><span class="t">Créer et modifier une liste</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C3 · UNE LISTE : DES CASES NUMÉROTÉES À PARTIR DE 0</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/12-synthese-c3.png" alt="Schéma ou graphique" loading="lazy" width="256" height="86"></div>
+<div class="bloc-mp"><code>L = [9, 4, 30, 7]</code><span class="par"></span><span class="num">1</span> <code>L[0]</code> vaut 9 et <code>L[2]</code> vaut 30.<span class="par"></span><span class="num">2</span> <code>len(L)</code> vaut 4. Le dernier indice est 3.<span class="par"></span><span class="num">3</span> <code>L.append(8)</code> ajoute 8 à la fin.<span class="par"></span><span class="num">4</span> <code>L[1] = 0</code> remplace le 4 par 0.</div></section></details><div class="couple"><details class="methode" id="methode-3A"><summary><span class="bt"><span class="badge">MÉTHODE 3A</span><span class="t">Lire et modifier une liste</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une liste, des indices, <code>len</code>, <code>append</code>, <code>remove</code>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Que vaut <code>L[2]</code> ? »<br>« Quelle est la liste à la fin ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Les indices commencent à 0 : <code>L[0]</code> est le premier élément.</div></li><li><span class="num">2</span><div><code>len(L)</code> est le nombre d'éléments. Le dernier a l'indice <code>len(L) - 1</code>.</div></li><li><span class="num">3</span><div><code>L[i] = v</code> remplace l'élément d'indice <code>i</code> par <code>v</code>.</div></li><li><span class="num">4</span><div><code>L.append(v)</code> ajoute <code>v</code> à la fin. <code>L.remove(v)</code> supprime la première valeur <code>v</code>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Donner <code>L[1]</code> au départ, puis la liste finale et sa longueur.<br><code>L = [4, 9, 2]</code><br><code>L[0] = 7</code><br><code>L.append(5)</code></p><ol class="etapes"><li><span class="num">1</span><div><code>L[1]</code> est le deuxième élément : 9.</div></li><li><span class="num">3</span><div>La liste devient <code>[7, 9, 2]</code>.</div></li><li><span class="num">4</span><div>Puis <code>[7, 9, 2, 5]</code>.</div></li><li><span class="num">2</span><div>Sa longueur est 4.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-1">
+<h4>Exercice 3.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">On donne la liste <code>L = [12, 5, 8, 20]</code>.
+<ol class="q"><li><div>Que valent <code>L[0]</code> et <code>L[2]</code> ?</div></li><li><div>Que vaut <code>len(L)</code> ?</div></li><li><div>Quel est l'indice du dernier élément ?</div></li><li><div>Que se passe-t-il si on demande <code>L[4]</code> ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.1 · méthode 3A</p><ol class="etapes"><li><span class="num">1</span><div>a) <code>L[0]</code> est le premier élément, <code>L[2]</code> le troisième.</div></li><li><span class="num">2</span><div>b) Quatre éléments. c) Le dernier indice est <span class="m">$4-1$</span>. d) Il n'y a pas d'élément d'indice 4.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 12 et 8. b) 4. c) 3. d) Python signale une erreur : l'indice est hors de la liste.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> répondre que <code>L[2]</code> vaut 5. L'indice 2 désigne le troisième élément.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-3B"><summary><span class="bt"><span class="badge">MÉTHODE 3B</span><span class="t">Construire une liste avec une boucle</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une liste vide, ou réduite à un élément, et une boucle avec <code>append</code>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle liste le programme affiche-t-il ? »<br>« Combien d'éléments contient-elle ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Note la liste de départ : <code>[]</code> est la liste vide.</div></li><li><span class="num">2</span><div>Compte les tours de la boucle.</div></li><li><span class="num">3</span><div>À chaque tour, calcule la valeur ajoutée et écris-la à la fin de la liste.</div></li><li><span class="num">4</span><div>Écris la liste finale : elle gagne un élément par tour.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Quelle liste ce programme affiche-t-il ?<br><code>L = []</code><br><code>for i in range(4):</code><br><code>    L.append(10 - 2*i)</code><br><code>print(L)</code></p><ol class="etapes"><li><span class="num">1</span><div>La liste est vide au départ.</div></li><li><span class="num">2</span><div>4 tours : <code>i</code> vaut 0, 1, 2, 3.</div></li><li><span class="num">3</span><div>On ajoute 10, puis 8, puis 6, puis 4.</div></li><li><span class="num">4</span><div>Le programme affiche <code>[10, 8, 6, 4]</code>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-3">
+<h4>Exercice 3.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On donne le programme ci-contre.
+<ol class="q"><li><div>Quelle liste affiche-t-il ?</div></li><li><div>Que vaut alors <code>L[3]</code> ?</div></li><li><div>Modifier une ligne pour obtenir les carrés des entiers de 1 à 5.</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><pre><code>L = []
+for i in range(5):
+    L.append(i * i)
+print(L)</code></pre></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.3 · méthode 3B</p><ol class="etapes"><li><span class="num">1</span><div>Liste vide au départ.</div></li><li><span class="num">2</span><div>5 tours : <code>i</code> va de 0 à 4.</div></li><li><span class="num">3</span><div>On ajoute 0, 1, 4, 9, puis 16.</div></li><li><span class="num">4</span><div>b) L'indice 3 désigne le quatrième élément.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <code>[0, 1, 4, 9, 16]</code>. b) 9. c) <code>for i in range(1, 6):</code></div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <code>range(1, 5)</code> à la question c. Il s'arrêterait à 4.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C3.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c4"><summary><span class="badge">C4</span><span class="t">Parcourir une liste</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C4 · PARCOURIR UNE LISTE, L'ÉCRIRE EN COMPRÉHENSION</h4><div class="bloc-mp"><strong>Parcourir</strong><span class="par"></span>Avec <code>for x in L:</code> la variable <code>x</code> prend chaque élément.<span class="par"></span>Avec <code>for i in range(len(L)):</code> la variable <code>i</code> prend chaque indice.<span class="par"></span>Avec <code>L = [9, 4, 30, 7]</code>, <code>x</code> vaut 9, 4, 30, 7 et <code>i</code> vaut 0, 1, 2, 3.</div>
+<div class="bloc-mp"><strong>En compréhension</strong><span class="par"></span><img class="fig" src="/premiere-spe-maths/img/12-synthese-c4.png" alt="Schéma ou graphique" loading="lazy" width="262" height="47"><span class="par"></span><code>[2*k for k in range(4)]</code> donne <code>[0, 2, 4, 6]</code><span class="par"></span>Avec <code>if</code> à la fin, on ne garde que les <code>k</code> qui vérifient la condition.</div></section></details><div class="couple"><details class="methode" id="methode-4A"><summary><span class="bt"><span class="badge">MÉTHODE 4A</span><span class="t">Parcourir une liste</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une boucle <code>for x in L</code> ou <code>for i in range(len(L))</code>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Que calcule ce programme ? »<br>« Quelle valeur affiche-t-il ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div><code>for x in L</code> : <code>x</code> prend tour à tour chaque élément de la liste.</div></li><li><span class="num">2</span><div><code>for i in range(len(L))</code> : <code>i</code> prend chaque indice, et l'élément est <code>L[i]</code>.</div></li><li><span class="num">3</span><div>Repère la variable mise à jour à chaque tour : une somme, un compteur, un maximum.</div></li><li><span class="num">4</span><div>Suis-la tour par tour, puis interprète.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Quelle valeur ce programme affiche-t-il ?<br><code>L = [4, 7, 1]</code><br><code>s = 0</code><br><code>for x in L:</code><br><code>    s = s + x</code><br><code>print(s)</code></p><ol class="etapes"><li><span class="num">1</span><div><code>x</code> vaut 4, puis 7, puis 1.</div></li><li><span class="num">3</span><div><code>s</code> est une somme : on lui ajoute chaque élément.</div></li><li><span class="num">4</span><div><code>s</code> vaut 4, puis 11, puis 12. Le programme affiche 12, la somme des éléments.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-1">
+<h4>Exercice 4.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On donne le programme ci-contre.
+<ol class="q"><li><div>Donner les valeurs successives de <code>s</code>.</div></li><li><div>Quel nombre le programme affiche-t-il ?</div></li><li><div>Que calcule ce programme ?</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><pre><code>L = [5, 2, 9, 4]
+s = 0
+for x in L:
+    s = s + x
+print(s / len(L))</code></pre></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.1 · méthode 4A</p><ol class="etapes"><li><span class="num">1</span><div><code>x</code> vaut 5, 2, 9, puis 4.</div></li><li><span class="num">3</span><div><code>s</code> est la somme des éléments.</div></li><li><span class="num">4</span><div><code>s</code> vaut 5, 7, 16, puis 20. Et <span class="m">$20\div 4=5$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 5, 7, 16, 20. b) 5, que Python écrit <code>5.0</code>. c) La moyenne des éléments de la liste.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> diviser à chaque tour. La division est en dehors de la boucle : elle n'est faite qu'une fois.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-4B"><summary><span class="bt"><span class="badge">MÉTHODE 4B</span><span class="t">Lire ou écrire une liste en compréhension</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une liste écrite entre crochets avec <code>for</code>, parfois avec <code>if</code>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Écrire la liste en extension. »<br>« Écrire la liste en compréhension. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Lis la fin : <code>for k in range(n)</code> donne les valeurs de <code>k</code>.</div></li><li><span class="num">2</span><div>S'il y a un <code>if</code>, ne garde que les <code>k</code> qui vérifient la condition.</div></li><li><span class="num">3</span><div>Calcule l'expression du début pour chaque <code>k</code> gardé.</div></li><li><span class="num">4</span><div>Écris la liste, dans l'ordre.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Écrire en extension les deux listes.<br><code>[3*k for k in range(4)]</code><br><code>[k for k in range(8) if k &gt; 4]</code></p><ol class="etapes"><li><span class="num">1</span><div>Première liste : <code>k</code> vaut 0, 1, 2, 3.</div></li><li><span class="num">3</span><div><span class="m">$3k$</span> vaut 0, 3, 6, 9 : <code>[0, 3, 6, 9]</code>.</div></li><li><span class="num">2</span><div>Seconde liste : <code>k</code> va de 0 à 7, on garde 5, 6 et 7.</div></li><li><span class="num">4</span><div><code>[5, 6, 7]</code></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-3">
+<h4>Exercice 4.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Écrire chaque liste en extension.
+<ol class="q"><li><div><code>[2*k + 1 for k in range(4)]</code></div></li><li><div><code>[k**3 for k in range(1, 4)]</code></div></li><li><div><code>[10 - k for k in range(3)]</code></div></li><li><div><code>[k for k in range(10) if k**2 &gt; 30]</code></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.3 · méthode 4B</p><ol class="etapes"><li><span class="num">1</span><div>a) <code>k</code> vaut 0, 1, 2, 3. b) 1, 2, 3. c) 0, 1, 2. d) De 0 à 9.</div></li><li><span class="num">2</span><div>d) <span class="m">$5^2=25$</span> et <span class="m">$6^2=36$</span> : on garde <code>k</code> à partir de 6.</div></li><li><span class="num">3</span><div>a) <span class="m">$2k+1$</span>. b) <span class="m">$k^3$</span>. c) <span class="m">$10-k$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <code>[1, 3, 5, 7]</code>. b) <code>[1, 8, 27]</code>. c) <code>[10, 9, 8]</code>. d) <code>[6, 7, 8, 9]</code>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> ajouter 64 à la question b. <code>range(1, 4)</code> s'arrête à 3.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C4.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c5"><summary><span class="badge">C5</span><span class="t">Utiliser les ensembles et les mots « et », « ou », « non »</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C5 · ENSEMBLES : « ET », « OU », « NON »</h4><img class="fig" src="/premiere-spe-maths/img/12-synthese-c5.png" alt="Schéma ou graphique" loading="lazy" width="169" height="348"><span class="par"></span><span class="m">$x\in A$</span> : <span class="m">$x$</span> est un élément de <span class="m">$A$</span>.  <span class="m">$A\subset B$</span> : tout élément de <span class="m">$A$</span> est dans <span class="m">$B$</span>.  <span class="m">$\varnothing$</span> : l'ensemble vide.  En mathématiques, « ou » veut dire « l'un, l'autre, ou les deux ».</section></details><div class="couple"><details class="methode" id="methode-5A"><summary><span class="bt"><span class="badge">MÉTHODE 5A</span><span class="t">Utiliser les symboles des ensembles</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des ensembles donnés par leurs éléments, ou par une propriété.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer <span class="m">$A\cap B$</span> et <span class="m">$A\cup B$</span>. »<br>« Vrai ou faux : <span class="m">$A\subset B$</span> ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris les éléments de chaque ensemble.</div></li><li><span class="num">2</span><div><span class="m">$A\cap B$</span> : les éléments qui sont dans <span class="m">$A$</span> <strong>et</strong> dans <span class="m">$B$</span>. <span class="m">$A\cup B$</span> : ceux qui sont dans <span class="m">$A$</span> <strong>ou</strong> dans <span class="m">$B$</span>, ou dans les deux.</div></li><li><span class="num">3</span><div><span class="m">$\overline{A}$</span> : les éléments de <span class="m">$E$</span> qui ne sont pas dans <span class="m">$A$</span>.</div></li><li><span class="num">4</span><div><span class="m">$x\in A$</span> : <span class="m">$x$</span> est un élément de <span class="m">$A$</span>. <span class="m">$A\subset B$</span> : tout élément de <span class="m">$A$</span> est dans <span class="m">$B$</span>. <span class="m">$\text{Card}(A)$</span> : le nombre d'éléments de <span class="m">$A$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$E=\{1~;2~;3~;4~;5~;6~;7~;8\}$</span>, <span class="m">$A=\{2~;4~;6~;8\}$</span> et <span class="m">$B=\{1~;2~;3~;4\}$</span>. Déterminer <span class="m">$A\cap B$</span>, <span class="m">$A\cup B$</span>, <span class="m">$\overline{A}$</span> et <span class="m">$\text{Card}(A\cup B)$</span>.</p><ol class="etapes"><li><span class="num">2</span><div><span class="m">$A\cap B=\{2~;4\}$</span> et <span class="m">$A\cup B=\{1~;2~;3~;4~;6~;8\}$</span>.</div></li><li><span class="num">3</span><div><span class="m">$\overline{A}=\{1~;3~;5~;7\}$</span></div></li><li><span class="num">4</span><div><span class="m">$\text{Card}(A\cup B)=6$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-1">
+<h4>Exercice 5.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><span class="m">$E$</span> est l'ensemble des entiers de 1 à 10. <span class="m">$A$</span> est l'ensemble des multiples de 3 qui sont dans <span class="m">$E$</span>, et <span class="m">$B$</span> l'ensemble des nombres pairs de <span class="m">$E$</span>.
+<ol class="q"><li><div>Écrire les éléments de <span class="m">$A$</span> et de <span class="m">$B$</span>.</div></li><li><div>Déterminer <span class="m">$A\cap B$</span> et <span class="m">$A\cup B$</span>.</div></li><li><div>Déterminer <span class="m">$\overline{A}$</span>.</div></li><li><div>Donner <span class="m">$\text{Card}(A\cup B)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.1 · méthode 5A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$A=\{3~;6~;9\}$</span> et <span class="m">$B=\{2~;4~;6~;8~;10\}$</span>.</div></li><li><span class="num">2</span><div>Seul 6 est dans les deux.</div></li><li><span class="num">3</span><div>On retire 3, 6 et 9 de <span class="m">$E$</span>.</div></li><li><span class="num">4</span><div>On compte les éléments de <span class="m">$A\cup B$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Voir ci-dessus. b) <span class="m">$A\cap B=\{6\}$</span> et <span class="m">$A\cup B=\{2~;3~;4~;6~;8~;9~;10\}$</span>. c) <span class="m">$\overline{A}=\{1~;2~;4~;5~;7~;8~;10\}$</span>. d) 7.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> compter 6 deux fois dans la réunion. <span class="m">$3+5=8$</span>, moins l'élément commun : 7.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-5B"><summary><span class="bt"><span class="badge">MÉTHODE 5B</span><span class="t">Traduire « et », « ou », « non »</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des conditions reliées par « et », par « ou », ou une phrase à nier.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Écrire l'ensemble avec des intervalles. »<br>« Écrire la négation. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>« et » : les deux conditions à la fois. C'est une intersection.</div></li><li><span class="num">2</span><div>« ou » : au moins une des deux, peut-être les deux. C'est une réunion.</div></li><li><span class="num">3</span><div>Négation : « non (<span class="m">$P$</span> et <span class="m">$Q$</span>) » devient « (non <span class="m">$P$</span>) ou (non <span class="m">$Q$</span>) ». « non (<span class="m">$P$</span> ou <span class="m">$Q$</span>) » devient « (non <span class="m">$P$</span>) et (non <span class="m">$Q$</span>) ».</div></li><li><span class="num">4</span><div>Le contraire de <span class="m">$x&gt;a$</span> est <span class="m">$x\leqslant a$</span>. Le contraire de <span class="m">$x\geqslant a$</span> est <span class="m">$x&lt;a$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Écrire avec un intervalle : « <span class="m">$x\geqslant 2$</span> et <span class="m">$x&lt;5$</span> ». Écrire ensuite la négation de cette phrase.</p><ol class="etapes"><li><span class="num">1</span><div>Les deux à la fois : <span class="m">$x\in[2~;5[$</span>.</div></li><li><span class="num">3</span><div>La négation est « non (<span class="m">$x\geqslant 2$</span>) ou non (<span class="m">$x&lt;5$</span>) ».</div></li><li><span class="num">4</span><div>Soit « <span class="m">$x&lt;2$</span> ou <span class="m">$x\geqslant 5$</span> ».</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-3">
+<h4>Exercice 5.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Écrire chaque ensemble de réels avec un intervalle, ou une réunion d'intervalles.
+<ol class="q"><li><div><span class="m">$x&gt;-1$</span> et <span class="m">$x\leqslant 4$</span></div></li><li><div><span class="m">$x&lt;0$</span> ou <span class="m">$x\geqslant 4$</span></div></li><li><div><span class="m">$[-2~;5]\cap[1~;8]$</span></div></li><li><div><span class="m">$[-2~;5]\cup[1~;8]$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.3 · méthode 5B</p><ol class="etapes"><li><span class="num">1</span><div>a) Les deux à la fois. c) Les réels qui sont dans les deux intervalles : de 1 à 5.</div></li><li><span class="num">2</span><div>b) L'un ou l'autre. d) Les réels qui sont dans l'un au moins : de <span class="m">$-2$</span> à 8.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$]{-}1~;4]$</span>. b) <span class="m">$]{-}\infty~;0[\,\cup\,[4~;+\infty[$</span>. c) <span class="m">$[1~;5]$</span>. d) <span class="m">$[-2~;8]$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> fermer le crochet en <span class="m">$-1$</span> à la question a. <span class="m">$x&gt;-1$</span> exclut <span class="m">$-1$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C5.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c6"><summary><span class="badge">C6</span><span class="t">Raisonner avec une implication</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C6 · L'IMPLICATION ET SES VOISINES</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/12-synthese-c6.png" alt="Schéma ou graphique" loading="lazy" width="323" height="109"></div>
+<div class="bloc-mp"><strong>Équivalence</strong> : l'implication et sa réciproque sont vraies toutes les deux.<span class="par"></span><strong>Négation</strong><span class="par"></span>« pour tout <span class="m">$x$</span>, … » devient « il existe <span class="m">$x$</span> tel que non … », et inversement.<span class="par"></span>Un contre-exemple suffit à montrer qu'une phrase « pour tout » est fausse.</div></section></details><div class="couple"><details class="methode" id="methode-6A"><summary><span class="bt"><span class="badge">MÉTHODE 6A</span><span class="t">Implication, réciproque, contraposée</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une phrase « si <span class="m">$P$</span>, alors <span class="m">$Q$</span> ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Énoncer la réciproque, la contraposée. »<br>« L'implication est-elle vraie ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère <span class="m">$P$</span>, après « si », et <span class="m">$Q$</span>, après « alors ».</div></li><li><span class="num">2</span><div>Réciproque : « si <span class="m">$Q$</span>, alors <span class="m">$P$</span> ». Elle peut être fausse même quand l'implication est vraie.</div></li><li><span class="num">3</span><div>Pour montrer qu'une implication est fausse, donne un contre-exemple : un cas où <span class="m">$P$</span> est vraie et <span class="m">$Q$</span> fausse.</div></li><li><span class="num">4</span><div>Contraposée : « si non <span class="m">$Q$</span>, alors non <span class="m">$P$</span> ». Elle est vraie exactement quand l'implication est vraie.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> « Si <span class="m">$x=3$</span>, alors <span class="m">$x^2=9$</span>. » Énoncer la réciproque et la contraposée. Sont-elles vraies ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P$</span> : « <span class="m">$x=3$</span> ». <span class="m">$Q$</span> : « <span class="m">$x^2=9$</span> ».</div></li><li><span class="num">2</span><div>Réciproque : « si <span class="m">$x^2=9$</span>, alors <span class="m">$x=3$</span> ».</div></li><li><span class="num">3</span><div>Elle est fausse : <span class="m">$-3$</span> a pour carré 9.</div></li><li><span class="num">4</span><div>Contraposée : « si <span class="m">$x^2\neq 9$</span>, alors <span class="m">$x\neq 3$</span> ». Elle est vraie, comme l'implication.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-1">
+<h4>Exercice 6.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">On considère la phrase : « Si un quadrilatère est un carré, alors il a quatre angles droits. »
+<ol class="q"><li><div>Cette implication est-elle vraie ?</div></li><li><div>Énoncer sa réciproque. Est-elle vraie ?</div></li><li><div>Énoncer sa contraposée. Est-elle vraie ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.1 · méthode 6A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$P$</span> : « c'est un carré ». <span class="m">$Q$</span> : « il a quatre angles droits ».</div></li><li><span class="num">2</span><div>b) On échange <span class="m">$P$</span> et <span class="m">$Q$</span>.</div></li><li><span class="num">3</span><div>Un rectangle qui n'est pas un carré a quatre angles droits.</div></li><li><span class="num">4</span><div>c) On nie <span class="m">$Q$</span>, puis <span class="m">$P$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Vraie. b) « Si un quadrilatère a quatre angles droits, alors c'est un carré. » Fausse. c) « Si un quadrilatère n'a pas quatre angles droits, alors ce n'est pas un carré. » Vraie.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> confondre réciproque et contraposée. La réciproque échange, la contraposée échange et nie.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-6B"><summary><span class="bt"><span class="badge">MÉTHODE 6B</span><span class="t">Utiliser « pour tout » et « il existe »</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une phrase avec « pour tout », « quel que soit » ou « il existe ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« La proposition est-elle vraie ? »<br>« Écrire sa négation. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>« Pour tout <span class="m">$x$</span>… » : un seul contre-exemple suffit à montrer qu'elle est fausse. Des exemples ne suffisent pas à montrer qu'elle est vraie.</div></li><li><span class="num">2</span><div>« Il existe <span class="m">$x$</span>… » : un seul exemple suffit à montrer qu'elle est vraie.</div></li><li><span class="num">3</span><div>Négation : « pour tout » devient « il existe », et inversement.</div></li><li><span class="num">4</span><div>Puis on nie la propriété qui suit.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> « Pour tout réel <span class="m">$x$</span>, <span class="m">$2x&gt;x$</span>. » Cette proposition est-elle vraie ? Écrire sa négation.</p><ol class="etapes"><li><span class="num">1</span><div>Avec <span class="m">$x=-1$</span> : <span class="m">$2x=-2$</span>, et <span class="m">$-2&lt;-1$</span>. La proposition est fausse.</div></li><li><span class="num">3</span><div>« Pour tout » devient « il existe ».</div></li><li><span class="num">4</span><div>Négation : « il existe un réel <span class="m">$x$</span> tel que <span class="m">$2x\leqslant x$</span> ».</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-3">
+<h4>Exercice 6.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dire si chaque proposition est vraie ou fausse. Justifier.
+<ol class="q"><li><div>« Pour tout réel <span class="m">$x$</span>, <span class="m">$x^2\geqslant 0$</span>. »</div></li><li><div>« Il existe un entier <span class="m">$n$</span> tel que <span class="m">$n^2=20$</span>. »</div></li><li><div>« Il existe un réel <span class="m">$x$</span> tel que <span class="m">$x^2=x$</span>. »</div></li><li><div>« Pour tout réel <span class="m">$x$</span>, <span class="m">$\sqrt{x^2}=x$</span>. »</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.3 · méthode 6B</p><ol class="etapes"><li><span class="num">1</span><div>a) Un carré est toujours positif : c'est une propriété, pas une liste d'exemples. d) Contre-exemple : <span class="m">$x=-2$</span>, car <span class="m">$\sqrt{4}=2$</span>.</div></li><li><span class="num">2</span><div>c) Exemple : <span class="m">$x=1$</span>, car <span class="m">$1^2=1$</span>. b) <span class="m">$4^2=16$</span> et <span class="m">$5^2=25$</span> : aucun entier n'a pour carré 20.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Vraie. b) Fausse. c) Vraie. d) Fausse.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> justifier la question a par « ça marche pour 1, 2 et 3 ». Des exemples ne prouvent pas un « pour tout ».</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C6.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="sujet-bilan"><summary><span class="badge noir">BILAN</span><span class="t">Sujet bilan, noté sur 10</span><span class="d">dans le livre</span></summary>
+<div class="dedans"><aside class="livre"><p><strong>Le sujet bilan est dans le livre.</strong> Un exercice complet de 25 minutes, où plus rien n'indique la méthode à choisir, avec son corrigé et son barème pour te noter sur 10.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="erreurs-classiques"><summary><span class="badge noir">!</span><span class="t">Les erreurs classiques</span><span class="d">à relire avant l'épreuve</span></summary>
+<div class="dedans"><section class="synth erreurs"><div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « <code>range(5)</code> va jusqu'à 5. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> il donne 0, 1, 2, 3, 4 : cinq valeurs, et il s'arrête à 4.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « Le premier élément de <code>L</code> est <code>L[1]</code>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> c'est <code>L[0]</code>. Les indices commencent à 0.</span></div>
+<div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « <code>=</code> et <code>==</code>, c'est pareil. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> <code>=</code> range une valeur dans une variable, <code>==</code> teste une égalité.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « C'est vrai pour 1, 2 et 3, donc c'est vrai pour tout entier. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> des exemples ne prouvent pas un « pour tout ». Un contre-exemple, lui, suffit à le réfuter.</span></div></section></div></details>
+<section class="fin-livre">
+<h2>Tous les exercices sont dans le livre</h2>
+<p>Ce chapitre compte 24 exercices corrigés de plus et un sujet bilan noté sur 10. Le livre réunit les 12 chapitres de première spécialité : 170 méthodes, 457 exercices corrigés, 12 sujets bilan, dans un PDF fait pour le téléphone.</p>
+<p class="actions-fin"><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a><a class="btn-extrait" href="/epreuve-anticipee-maths/#extrait-gratuit">Recevoir l'extrait gratuit</a></p>
+<p class="note">Besoin d'un coup de main en vrai ? <a href="/">Les stages de maths à Bron</a>, en petit groupe pendant les vacances.</p>
+</section>
+<p class="retour"><a href="/premiere-spe-maths/automatismes/">← Chapitre 11</a> · <a href="/premiere-spe-maths/">Tous les chapitres</a></p>
+<footer><strong style="font-family:var(--titre);font-weight:400;color:var(--noir)">STAGES MATHS</strong> · stages-maths.fr · cours et exercices gratuits, première spécialité maths.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Formules : rendues à l'ouverture de chaque menu, pour ne pas ralentir le premier affichage.
+const optionsMaths = {delimiters: [{left: '$', right: '$', display: false}], macros: {'\\f': '\\dfrac{#1}{#2}'}, throwOnError: false};
+function rendre(el) {
+  if (!window.renderMathInElement || el.dataset.maths) return;
+  el.dataset.maths = '1';
+  renderMathInElement(el, optionsMaths);
+}
+document.querySelectorAll('details.comp').forEach(d => {
+  rendre(d.querySelector('summary'));
+  if (d.open) rendre(d.querySelector('.dedans'));
+  d.addEventListener('toggle', () => { if (d.open) rendre(d.querySelector('.dedans')); });
+});
+
+</script>
+</body>
+</html>

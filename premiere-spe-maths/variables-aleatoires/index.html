@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables aléatoires : cours, méthodes et exercices corrigés · première spécialité maths</title>
+<meta name="description" content="Variables aléatoires, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<link rel="canonical" href="/premiere-spe-maths/variables-aleatoires/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/premiere-spe-maths/variables-aleatoires/">
+<meta property="og:title" content="Variables aléatoires : cours, méthodes et exercices corrigés · première spécialité maths">
+<meta property="og:description" content="Variables aléatoires, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format("woff2")}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Charte Stages Maths, un seul thème clair. Mise en page : une colonne de 760 px, une carte dépliable par compétence. */
+:root{--creme:#F6F2EA;--creme-fonce:#EBE5D8;--orange:#E8481E;--orange-fonce:#C43A12;--noir:#141414;--gris:#5F594F;--blanc:#FFFFFF;
+  --titre:"Anton","Arial Narrow",Impact,sans-serif;--texte:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--noir);font:17px/1.55 var(--texte)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+p{margin:0 0 .6em}
+:focus-visible{outline:3px solid var(--orange-fonce);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.fil{font-size:16px;color:var(--gris);margin:0 0 16px;line-height:1.9}.fil a{color:var(--noir);font-weight:600;text-underline-offset:3px;white-space:nowrap}.fil span{margin:0 6px}.retour{margin:18px 0 0}.retour a{color:var(--noir);font-weight:600}</style>
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Stages Maths</a><span>›</span><a href="/premiere-spe-maths/">Première spé maths</a><span>›</span>Variables aléatoires</nav>
+<style>
+.essai{background:var(--noir);color:var(--blanc);border-radius:10px;padding:10px 14px;font-size:16px;margin-bottom:18px}
+.entete{display:flex;gap:14px;align-items:center}
+.entete svg{flex:none}
+.sur{font-size:16px;font-weight:600;color:var(--orange-fonce);letter-spacing:.02em}
+h1{font:400 clamp(34px,9vw,52px)/1.05 var(--titre);text-transform:uppercase}
+.intro{margin:14px 0 6px}
+.chiffres{font-size:16px;color:var(--gris);margin-bottom:4px}
+.avance{font-weight:600;margin:10px 0 18px}
+</style>
+
+<header>
+<div class="entete">
+<svg width="58" height="58" viewBox="0 0 100 100" role="img" aria-label="Logo Stages Maths"><rect width="100" height="100" rx="22" fill="#E8481E"/><path d="M21.5 18v63h60.5" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 69c15-5 15-43 31-43 14 0 14 27 24 27" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/></svg>
+<div><div class="sur">PREMIÈRE SPÉCIALITÉ · MATHÉMATIQUES · CHAPITRE 10</div><h1>Variables aléatoires</h1></div>
+</div>
+<p class="intro">Ouvre une compétence, lis le cours et la méthode, fais l'exercice, puis déplie le corrigé. Chaque étape du corrigé porte le numéro de l'étape de la méthode. Tout se fait sans calculatrice, comme à l'épreuve anticipée.</p>
+<p class="chiffres">6 compétences · 13 méthodes pas à pas · 12 exercices corrigés ici, 36 dans le livre</p>
+</header>
+
+<style>
+details.comp{background:var(--blanc);border:1.5px solid var(--noir);border-radius:14px;margin:0 0 12px}
+details.comp>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer;list-style:none}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--noir);border-bottom:3px solid var(--noir);transform:rotate(45deg);margin:0 4px 4px 0}
+details.comp[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+details.comp[open]>summary{border-bottom:1.5px solid var(--creme-fonce)}
+.badge{flex:none;display:inline-block;background:var(--orange-fonce);color:var(--blanc);font:400 17px/1 var(--titre);letter-spacing:.03em;padding:6px 9px;border-radius:6px}
+.badge.noir{background:var(--noir)}
+summary .t{flex:1;font-weight:600;line-height:1.3}
+summary .d{flex:none;font-size:16px;color:var(--gris);text-align:right;max-width:38%}
+details.comp.fait>summary .badge{background:var(--noir)}
+details.comp.fait>summary .t::after{content:" ✓";color:var(--orange-fonce)}
+.dedans{padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.dedans>p{margin:0}
+h3{font:400 21px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce);margin-top:8px}
+h3.choisir{color:var(--noir);border-top:3px solid var(--noir);padding-top:12px}
+.note{font-size:16px;color:var(--gris)}
+.defile{overflow-x:auto;max-width:100%}
+img{max-width:100%;height:auto}
+img.synthese{display:block;width:100%;min-width:720px}
+img.fig{display:block;margin:10px auto}
+.par{display:block;height:.6em}
+.synth{margin-top:12px}
+.synth h4{margin-bottom:8px}
+.synth h4 .katex{text-transform:none}
+.synth .bloc-mp{margin:8px 0}
+.synth h4{font:400 21px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.formule{display:inline-block;border:2px solid var(--orange);background:var(--creme);border-radius:8px;padding:8px 12px;margin:5px 6px 5px 0;max-width:100%;overflow-x:auto;vertical-align:middle}
+.bouton{display:inline-block;background:var(--noir);color:var(--blanc);font-weight:600;border-radius:8px;padding:7px 12px}
+.faux,.juste{display:block}
+.faux strong{color:var(--orange-fonce)}
+.juste strong{color:#1B7F4B}
+ul.puces{margin:6px 0;padding-left:1.2em}
+ul.puces li{margin:3px 0}
+ul.puces li::marker{color:var(--orange)}
+details.cours,details.corr{border-radius:10px}
+details.cours>summary,details.corr>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--orange-fonce);border-radius:999px;color:var(--orange-fonce);font-weight:600;cursor:pointer;list-style:none;background:var(--blanc)}
+details.cours>summary::-webkit-details-marker,details.corr>summary::-webkit-details-marker{display:none}
+details[open].cours>summary,details[open].corr>summary{background:var(--orange-fonce);color:var(--blanc)}
+details.cours>.defile{margin-top:10px}
+details.methode{border:2.5px solid var(--orange);border-radius:14px}
+details.methode>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none}
+details.methode>summary::-webkit-details-marker{display:none}
+details.methode>summary .bt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.methode>summary .t{flex:1 1 230px;font:400 20px/1.25 var(--titre)}
+details.methode>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.methode[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.corps-m{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.couple{display:flex;flex-direction:column;gap:6px}
+details.exos{border:2px solid var(--creme-fonce);border-radius:14px}
+details.exos>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none;background:var(--creme-fonce);border-radius:12px}
+details.exos[open]>summary{border-radius:12px 12px 0 0}
+details.exos>summary::-webkit-details-marker{display:none}
+details.exos>summary .t{flex:1;font:400 19px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+details.exos.choisir{border-color:var(--noir)}
+details.exos.choisir>summary{background:var(--noir)}
+details.exos.choisir>summary .t,details.exos.choisir>summary .nb{color:var(--blanc)}
+.nb{flex:none;font-size:16px;color:var(--gris)}
+details.exos>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.exos.choisir>summary::after{border-color:var(--blanc)}
+details.exos[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.liste-exos{padding:12px;display:flex;flex-direction:column;gap:12px}
+.liste-exos>.note{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo>*{min-width:0}
+.zone{background:var(--creme);border-radius:10px;padding:10px 12px}
+.zone.exemple{background:var(--creme-fonce)}
+h5{font:400 16px/1.2 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:var(--orange-fonce);margin-bottom:5px}
+.zone p{margin:0 0 .35em}
+ol.etapes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+ol.etapes>li{display:flex;gap:9px;align-items:flex-start}
+ol.etapes>li>div{min-width:0;flex:1}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--orange-fonce);color:var(--blanc);font-weight:600;font-size:14px;line-height:1}
+.lab{flex:none;font-weight:600}
+.rappels{background:var(--creme-fonce);border-radius:12px;padding:12px 14px}
+.rappels h4{font:400 19px/1.2 var(--titre);text-transform:uppercase}
+.exo{border:1.5px solid #D9D3C6;border-radius:12px;padding:12px 14px}
+.exo h4{font:400 20px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.etoiles{font-family:var(--texte);font-size:15px;letter-spacing:2px;color:var(--orange);margin-left:6px}
+.etoiles .vide{color:#D2CCBF}
+.src{display:block;font-size:16px;font-style:italic;color:var(--orange-fonce);margin:2px 0 6px}
+.enonce{margin-bottom:10px}
+.bloc-mp+.bloc-mp{margin-top:8px}
+ol.q{list-style:none;counter-reset:q;margin:6px 0;padding:0}
+ol.q>li{counter-increment:q;display:flex;gap:8px;margin:4px 0}
+ol.q>li::before{content:counter(q,lower-alpha) ")";font-weight:600;flex:none}
+.aide{font-size:16px;color:var(--orange-fonce);margin:8px 0 0}
+details.corr[open]{background:var(--creme);padding:10px 12px;margin:0 -4px}
+details.corr[open]>summary{margin-bottom:10px}
+.meth{font-size:16px;font-weight:600;color:var(--gris);margin:8px 0 2px}
+.rep{background:#FCE9E2;border-left:4px solid var(--orange);border-radius:4px;padding:8px 10px;margin:10px 0 6px}
+.piege{font-size:16px;font-style:italic;color:var(--orange-fonce);margin:0}
+.pts{font-size:15px;color:var(--gris);white-space:nowrap}
+code,pre{font:15px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+pre{margin:8px 0;padding:10px 12px;background:#F3EFE6;border-left:4px solid var(--orange);border-radius:4px;white-space:pre}
+table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td{border:1px solid var(--noir);padding:3px 10px;text-align:right;white-space:nowrap}
+.acquis{display:flex;gap:12px;align-items:flex-start;min-height:48px;background:var(--creme-fonce);border-radius:12px;padding:12px 14px;cursor:pointer}
+.acquis input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange-fonce)}
+.bilan h4{margin-top:12px}
+.katex{font-size:1.06em}
+footer{margin-top:26px;font-size:16px;color:var(--gris)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}summary .d{display:none}}
+main :where(div,section,article,aside,li,ol,ul,details,p,table){min-width:0}
+.defile{max-width:100%;position:relative}   /* position : pour que les couches cachées de KaTeX restent dans le cadre défilant */
+table.texte{width:100%}
+table.texte td:first-child{white-space:nowrap}
+table.texte td:first-child:has(strong),table.texte tr:first-child td{white-space:normal}
+table.texte td{white-space:normal;text-align:left;vertical-align:top;padding:6px 8px;font-size:16px;line-height:1.35}
+.livre{background:#FFF1EA;border:2px solid var(--orange);border-radius:14px;padding:14px;display:grid;gap:10px}
+.livre p{margin:0}
+.btn-livre,.btn-extrait{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;line-height:1.2}
+.btn-livre{background:var(--orange-fonce);color:var(--blanc);border:2px solid var(--orange-fonce);justify-self:start}
+.btn-extrait{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+.plus{margin:12px 0 0;font-size:16px;color:var(--gris);font-weight:600}
+.fin-livre{margin:26px 0 8px;background:var(--noir);color:var(--blanc);border-radius:18px;padding:20px;display:grid;gap:12px}
+.fin-livre h2{margin:0;font:400 28px/1.15 var(--titre);text-transform:uppercase;color:var(--blanc)}
+.fin-livre p{margin:0}
+.fin-livre .note{color:#CFC9BE}.fin-livre .note a{color:var(--blanc)}
+.fin-livre .btn-extrait{color:var(--blanc);border-color:var(--blanc)}
+.actions-fin{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<details class="comp" id="avant-de-commencer"><summary><span class="badge">P</span><span class="t">Avant de commencer</span><span class="d">15 min</span></summary>
+<div class="dedans">
+<p>Lis la méthode P et les trois rappels, puis fais le test. <strong>5 ou 6 réponses justes</strong> : commence la compétence C1. <strong>Moins de 5</strong> : reprends la méthode P (questions 1 à 3) ou les rappels (questions 4 à 6).</p>
+<details class="methode" id="methode-P"><summary><span class="bt"><span class="badge">MÉTHODE P</span><span class="t">Calculer une moyenne pondérée</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des valeurs avec leurs effectifs, ou des notes avec leurs coefficients.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer la moyenne de la série. »<br>« Que doit valoir <span class="m">$x$</span> pour que la moyenne soit 15 ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Multiplie chaque valeur par son effectif, ou son coefficient.</div></li><li><span class="num">2</span><div>Additionne ces produits.</div></li><li><span class="num">3</span><div>Divise par l'effectif total, ou la somme des coefficients.</div></li><li><span class="num">4</span><div>Si la moyenne est donnée : écris l'égalité et résous l'équation.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Une série a pour valeurs 2, 5 et 10, avec les effectifs 5, 3 et 2. Calculer sa moyenne.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$2\times 5=10$</span>, <span class="m">$5\times 3=15$</span> et <span class="m">$10\times 2=20$</span>.</div></li><li><span class="num">2</span><div><span class="m">$10+15+20=45$</span></div></li><li><span class="num">3</span><div>Effectif total : <span class="m">$5+3+2=10$</span>. Moyenne : <span class="m">$\f{45}{10}=4{,}5$</span>.</div></li></ol></div></div>
+</div></details>
+<section class="rappels"><h4>Trois rappels de calcul</h4><ol class="etapes"><li><span class="num">1</span><div>La fréquence d'une valeur est son effectif divisé par l'effectif total. La somme des fréquences vaut 1.</div></li><li><span class="num">2</span><div>Un carré est toujours positif : <span class="m">$(-3)^2=9$</span>. La racine carrée défait le carré : <span class="m">$\sqrt{16}=4$</span> et <span class="m">$\sqrt{0{,}25}=0{,}5$</span>.</div></li><li><span class="num">3</span><div>Les multiplications passent avant les additions : <span class="m">$2\times 0{,}3+5\times 0{,}1=0{,}6+0{,}5=1{,}1$</span>.</div></li></ol></section>
+<h3>Test de départ · 6 questions · une seule réponse exacte</h3>
+<article class="exo"><h4>Question 1</h4><div class="enonce">On considère la série statistique suivante : 
+<div class="defile"><table><tr><td>Valeur</td><td>0</td><td>10</td><td>20</td><td>30</td><td>100</td></tr><tr><td>Effectif</td><td>3</td><td>1</td><td>2</td><td>2</td><td>2</td></tr></table></div><br>On note <span class="m">$Me$</span> sa médiane et <span class="m">$\overline{x}$</span> sa moyenne. On peut affirmer que :<br><strong>A.</strong> <span class="m">$Me=\overline{x}$</span>  <strong>B.</strong> <span class="m">$Me&gt;\overline{x}$</span>  <strong>C.</strong> <span class="m">$Me&lt;\overline{x}$</span>  <strong>D.</strong> <span class="m">$Me&gt;30$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">2</span> <span class="m">$0\times 3+10\times 1+20\times 2+30\times 2+100\times 2=310$</span>. <span class="num">3</span> Effectif total : 10, donc <span class="m">$\overline{x}=31$</span>. Les 10 valeurs rangées sont 0, 0, 0, 10, 20, 20, 30, 30, 100, 100 : la médiane est entre la cinquième et la sixième, soit 20. <span class="m">$20&lt;31$</span> : <strong>réponse C</strong>.</div></details></article><article class="exo"><h4>Question 2</h4><div class="enonce">Voici une série de notes avec les coefficients associés. 
+<div class="defile"><table><tr><td>Note</td><td>10</td><td>8</td><td>16</td></tr><tr><td>Coefficient</td><td>1</td><td>2</td><td><span class="m">$x$</span></td></tr></table></div><br>On note <span class="m">$m$</span> la moyenne de cette série. Que doit valoir <span class="m">$x$</span> pour que <span class="m">$m=15$</span> ?<br><strong>a.</strong> impossible  <strong>b.</strong> <span class="m">$x=10^{-3}$</span>  <strong>c.</strong> <span class="m">$x=3$</span>  <strong>d.</strong> <span class="m">$x=19$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">4</span> <span class="m">$\f{10+16+16x}{3+x}=15$</span> donne <span class="m">$26+16x=45+15x$</span>, donc <span class="m">$x=19$</span> : <strong>réponse d</strong>.</div></details></article><article class="exo"><h4>Question 3</h4><div class="enonce">Un élève a obtenu 12, avec le coefficient 3, et 8, avec le coefficient 1. Sa moyenne est :  <strong>a.</strong> 10  <strong>b.</strong> 11  <strong>c.</strong> 20  <strong>d.</strong> 5</div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">2</span> <span class="m">$12\times 3+8\times 1=44$</span>. <span class="num">3</span> <span class="m">$\f{44}{4}=11$</span> : <strong>réponse b</strong>. La réponse a oublie les coefficients.</div></details></article><article class="exo"><h4>Question 4</h4><div class="enonce">Sur 40 lancers d'un dé, le 6 est sorti 8 fois. La fréquence du 6 est :  <strong>a.</strong> 8  <strong>b.</strong> <span class="m">$0{,}8$</span>  <strong>c.</strong> <span class="m">$0{,}2$</span>  <strong>d.</strong> 5</div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$\f{8}{40}=\f15=0{,}2$</span> : <strong>réponse c</strong>. La réponse a est l'effectif.</div></details></article><article class="exo"><h4>Question 5</h4><div class="enonce"><span class="m">$(-3)^2\times 0{,}5$</span> est égal à :  <strong>a.</strong> <span class="m">$-4{,}5$</span>  <strong>b.</strong> <span class="m">$4{,}5$</span>  <strong>c.</strong> <span class="m">$-3$</span>  <strong>d.</strong> 3</div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$(-3)^2=9$</span> et <span class="m">$9\times 0{,}5=4{,}5$</span> : <strong>réponse b</strong>. La réponse a oublie qu'un carré est positif.</div></details></article><article class="exo"><h4>Question 6</h4><div class="enonce"><span class="m">$-2\times 0{,}4+5\times 0{,}2$</span> est égal à :  <strong>a.</strong> <span class="m">$0{,}2$</span>  <strong>b.</strong> <span class="m">$1{,}8$</span>  <strong>c.</strong> <span class="m">$0{,}6$</span>  <strong>d.</strong> <span class="m">$-0{,}2$</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$-0{,}8+1=0{,}2$</span> : <strong>réponse a</strong>. La réponse b oublie le signe moins.</div></details></article>
+</div></details>
+<details class="comp" id="competence-c1"><summary><span class="badge">C1</span><span class="t">Lire et utiliser une loi de probabilité</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C1 · LA LOI : QUELLES VALEURS, AVEC QUELLES PROBABILITÉS</h4><div class="bloc-mp">Une <strong>variable aléatoire</strong> <span class="m">$X$</span> est un nombre qui dépend du hasard. Sa <strong>loi de probabilité</strong> donne chaque valeur possible et sa probabilité.<span class="par"></span><div class="defile"><table><tr><td>Valeur <span class="m">$x_i$</span></td><td>1</td><td>2</td><td>6</td></tr><tr><td><span class="m">$P(X=x_i)$</span></td><td><span class="m">$0{,}2$</span></td><td><span class="m">$0{,}5$</span></td><td><span class="m">$0{,}3$</span></td></tr></table></div><span class="par"></span><span class="num">1</span> La somme des probabilités vaut 1.<span class="par"></span><span class="num">2</span> <span class="m">$P(X=2)$</span> se lit dans le tableau : <span class="m">$0{,}5$</span>.<span class="par"></span><span class="num">3</span> <span class="m">$P(X\leqslant 2)$</span> s'obtient en additionnant : <span class="m">$0{,}2+0{,}5=0{,}7$</span>.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/10-synthese-c1.png" alt="Schéma ou graphique" loading="lazy" width="217" height="125"></div></section></details><div class="couple"><details class="methode" id="methode-1A"><summary><span class="bt"><span class="badge">MÉTHODE 1A</span><span class="t">Lire et compléter une loi de probabilité</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Le tableau de la loi d'une variable aléatoire <span class="m">$X$</span>, parfois incomplet.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Donner <span class="m">$P(X=2)$</span>. »<br>« Calculer la probabilité manquante. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Première ligne : les valeurs que <span class="m">$X$</span> peut prendre. Seconde ligne : leurs probabilités. <span class="m">$P(X=a)$</span> se lit sous la valeur <span class="m">$a$</span>.</div></li><li><span class="num">2</span><div>Vérifie que chaque probabilité est comprise entre 0 et 1.</div></li><li><span class="num">3</span><div>La somme des probabilités vaut 1 : la probabilité manquante est 1 moins la somme des autres.</div></li><li><span class="num">4</span><div>Une valeur absente du tableau a une probabilité nulle.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$X$</span> prend les valeurs <span class="m">$-2$</span>, 0, 3 et 5 avec <span class="m">$P(X=-2)=0{,}1$</span>, <span class="m">$P(X=0)=0{,}4$</span> et <span class="m">$P(X=5)=0{,}2$</span>. Calculer <span class="m">$P(X=3)$</span>, puis donner <span class="m">$P(X=1)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>Il manque la probabilité de la valeur 3.</div></li><li><span class="num">3</span><div><span class="m">$P(X=3)=1-(0{,}1+0{,}4+0{,}2)=0{,}3$</span></div></li><li><span class="num">4</span><div>1 n'est pas une valeur de <span class="m">$X$</span> : <span class="m">$P(X=1)=0$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-1">
+<h4>Exercice 1.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">La loi de probabilité d'une variable aléatoire <span class="m">$X$</span> est donnée par le tableau ci-contre.
+<ol class="q"><li><div>Donner <span class="m">$P(X=2)$</span>.</div></li><li><div>Calculer la probabilité <span class="m">$p$</span>.</div></li><li><div>Donner <span class="m">$P(X=5)$</span>.</div></li></ol></div>
+<div class="bloc-mp"><div class="defile"><table><tr><td><span class="m">$x_i$</span></td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td><span class="m">$P(X=x_i)$</span></td><td><span class="m">$0{,}15$</span></td><td><span class="m">$0{,}35$</span></td><td><span class="m">$0{,}3$</span></td><td><span class="m">$p$</span></td></tr></table></div></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.1 · méthode 1A</p><ol class="etapes"><li><span class="num">1</span><div>a) Sous la valeur 2, on lit <span class="m">$0{,}35$</span>.</div></li><li><span class="num">3</span><div>b) <span class="m">$p=1-(0{,}15+0{,}35+0{,}3)=1-0{,}8$</span></div></li><li><span class="num">4</span><div>c) 5 n'est pas une valeur de <span class="m">$X$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$P(X=2)=0{,}35$</span>. b) <span class="m">$p=0{,}2$</span>. c) <span class="m">$P(X=5)=0$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> répondre <span class="m">$P(X=2)=2$</span>. On ne lit pas la valeur, mais la probabilité écrite sous elle.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-1B"><summary><span class="bt"><span class="badge">MÉTHODE 1B</span><span class="t">Calculer une probabilité du type <span class="m">$P(X\leqslant a)$</span></span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La loi de <span class="m">$X$</span>. Les mots « au plus », « au moins », « moins de ».</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$P(X\leqslant 1)$</span>. »<br>« Quelle est la probabilité d'avoir au moins… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Traduis : « au plus <span class="m">$a$</span> » s'écrit <span class="m">$X\leqslant a$</span>, « au moins <span class="m">$a$</span> » s'écrit <span class="m">$X\geqslant a$</span>, « moins de <span class="m">$a$</span> » s'écrit <span class="m">$X&lt;a$</span>.</div></li><li><span class="num">2</span><div>Écris la liste des valeurs de <span class="m">$X$</span> qui conviennent.</div></li><li><span class="num">3</span><div>Additionne leurs probabilités.</div></li><li><span class="num">4</span><div>Si la liste est longue, passe par le contraire : <span class="m">$P(X\geqslant 1)=1-P(X=0)$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$X$</span> prend les valeurs 0, 1, 2, 3, 4 avec les probabilités <span class="m">$0{,}1$</span> ; <span class="m">$0{,}2$</span> ; <span class="m">$0{,}4$</span> ; <span class="m">$0{,}2$</span> ; <span class="m">$0{,}1$</span>. Calculer <span class="m">$P(X\leqslant 1)$</span> et <span class="m">$P(X\geqslant 1)$</span>.</p><ol class="etapes"><li><span class="num">2</span><div><span class="m">$X\leqslant 1$</span> : valeurs 0 et 1. <span class="m">$X\geqslant 1$</span> : valeurs 1, 2, 3, 4.</div></li><li><span class="num">3</span><div><span class="m">$P(X\leqslant 1)=0{,}1+0{,}2=0{,}3$</span></div></li><li><span class="num">4</span><div><span class="m">$P(X\geqslant 1)=1-P(X=0)=1-0{,}1=0{,}9$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-3">
+<h4>Exercice 1.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La loi de <span class="m">$X$</span> est donnée par le tableau suivant.<br><div class="defile"><table><tr><td><span class="m">$x_i$</span></td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td><span class="m">$P(X=x_i)$</span></td><td><span class="m">$0{,}05$</span></td><td><span class="m">$0{,}2$</span></td><td><span class="m">$0{,}35$</span></td><td><span class="m">$0{,}3$</span></td><td><span class="m">$0{,}1$</span></td></tr></table></div>
+<ol class="q"><li><div>Calculer <span class="m">$P(X\leqslant 1)$</span>.</div></li><li><div>Calculer <span class="m">$P(X\geqslant 3)$</span>.</div></li><li><div>Calculer <span class="m">$P(1\leqslant X\leqslant 3)$</span>.</div></li><li><div>Calculer <span class="m">$P(X&gt;0)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.3 · méthode 1B</p><ol class="etapes"><li><span class="num">2</span><div>a) Valeurs 0 et 1. b) Valeurs 3 et 4. c) Valeurs 1, 2 et 3. d) Toutes sauf 0.</div></li><li><span class="num">3</span><div>a) <span class="m">$0{,}05+0{,}2$</span>. b) <span class="m">$0{,}3+0{,}1$</span>. c) <span class="m">$0{,}2+0{,}35+0{,}3$</span>.</div></li><li><span class="num">4</span><div>d) <span class="m">$1-P(X=0)=1-0{,}05$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$0{,}25$</span>. b) <span class="m">$0{,}4$</span>. c) <span class="m">$0{,}85$</span>. d) <span class="m">$0{,}95$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> oublier la valeur 3 dans <span class="m">$P(X\geqslant 3)$</span>. « Supérieur ou égal » garde la valeur 3.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C1.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c2"><summary><span class="badge">C2</span><span class="t">Déterminer la loi d'une variable aléatoire</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C2 · DE L'EXPÉRIENCE À LA LOI</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/10-synthese-c2.png" alt="Schéma ou graphique" loading="lazy" width="238" height="147"></div>
+<div class="bloc-mp">À chaque issue de l'expérience, la variable aléatoire associe <strong>un nombre</strong>. Plusieurs issues peuvent donner le même nombre.<span class="par"></span><span class="num">1</span> On cherche les valeurs possibles de <span class="m">$X$</span>.<span class="par"></span><span class="num">2</span> Pour chaque valeur, on additionne les probabilités des issues, ou des chemins de l'arbre, qui la donnent.<span class="par"></span><span class="num">3</span> On range le tout dans un tableau.<span class="par"></span>Ci-contre, avec un dé équilibré : <span class="m">$P(X=-1)=\f26$</span>, <span class="m">$P(X=0)=\f36$</span> et <span class="m">$P(X=4)=\f16$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-2A"><summary><span class="bt"><span class="badge">MÉTHODE 2A</span><span class="t">Déterminer une loi quand toutes les issues ont la même probabilité</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un dé, une urne, une roue à secteurs égaux, et une règle qui donne un nombre.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer la loi de probabilité de <span class="m">$X$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Compte les issues de l'expérience.</div></li><li><span class="num">2</span><div>Pour chaque issue, cherche la valeur de <span class="m">$X$</span>. Tu obtiens la liste des valeurs possibles.</div></li><li><span class="num">3</span><div>Pour chaque valeur <span class="m">$a$</span> : <span class="m">$P(X=a)$</span> est le nombre d'issues qui donnent <span class="m">$a$</span>, divisé par le nombre total d'issues.</div></li><li><span class="num">4</span><div>Range le tout dans un tableau et vérifie que la somme vaut 1.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> On lance un dé équilibré à 6 faces. On marque 10 points si le 6 sort, 2 points pour un 4 ou un 5, et 0 point sinon. <span class="m">$X$</span> est le nombre de points. Déterminer la loi de <span class="m">$X$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>6 issues, de même probabilité.</div></li><li><span class="num">2</span><div><span class="m">$X$</span> vaut 0 pour 1, 2, 3 ; 2 pour 4, 5 ; 10 pour 6.</div></li><li><span class="num">3</span><div><span class="m">$P(X=0)=\f36$</span>, <span class="m">$P(X=2)=\f26$</span>, <span class="m">$P(X=10)=\f16$</span>.</div></li><li><span class="num">4</span><div><span class="m">$\f36+\f26+\f16=1$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-1">
+<h4>Exercice 2.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Une urne contient 10 jetons : 5 jetons portent le numéro 0, 3 jetons portent le numéro 1 et 2 jetons portent le numéro 5. On tire un jeton au hasard. <span class="m">$X$</span> est le numéro obtenu.
+<ol class="q"><li><div>Quelles sont les valeurs possibles de <span class="m">$X$</span> ?</div></li><li><div>Déterminer la loi de probabilité de <span class="m">$X$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.1 · méthode 2A</p><ol class="etapes"><li><span class="num">1</span><div>10 jetons, tous de même probabilité.</div></li><li><span class="num">2</span><div><span class="m">$X$</span> peut valoir 0, 1 ou 5.</div></li><li><span class="num">3</span><div><span class="m">$P(X=0)=\f{5}{10}$</span>, <span class="m">$P(X=1)=\f{3}{10}$</span>, <span class="m">$P(X=5)=\f{2}{10}$</span>.</div></li><li><span class="num">4</span><div><span class="m">$0{,}5+0{,}3+0{,}2=1$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 0, 1 et 5. b) <span class="m">$P(X=0)=0{,}5$</span> ; <span class="m">$P(X=1)=0{,}3$</span> ; <span class="m">$P(X=5)=0{,}2$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire dans la première ligne du tableau le nombre de jetons, 5, 3 et 2. La première ligne porte les valeurs de <span class="m">$X$</span> : 0, 1 et 5.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-2B"><summary><span class="bt"><span class="badge">MÉTHODE 2B</span><span class="t">Déterminer une loi avec un arbre</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Deux épreuves à la suite. <span class="m">$X$</span> compte des succès, ou additionne des résultats.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer la loi de probabilité de <span class="m">$X$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Fais l'arbre et calcule la probabilité de chaque chemin (chapitre 09).</div></li><li><span class="num">2</span><div>Au bout de chaque chemin, écris la valeur de <span class="m">$X$</span>.</div></li><li><span class="num">3</span><div>Regroupe les chemins qui donnent la même valeur : additionne leurs probabilités.</div></li><li><span class="num">4</span><div>Dresse le tableau et vérifie que la somme vaut 1.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> À chaque tir, un joueur marque avec la probabilité <span class="m">$0{,}2$</span>. Il tire deux fois, de façon indépendante. <span class="m">$X$</span> est le nombre de tirs réussis. Déterminer la loi de <span class="m">$X$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>Réussi puis réussi : <span class="m">$0{,}2\times 0{,}2=0{,}04$</span>. Réussi puis raté : <span class="m">$0{,}2\times 0{,}8=0{,}16$</span>. Raté puis réussi : <span class="m">$0{,}16$</span>. Deux ratés : <span class="m">$0{,}8\times 0{,}8=0{,}64$</span>.</div></li><li><span class="num">2</span><div>Ces chemins donnent <span class="m">$X=2$</span>, 1, 1 et 0.</div></li><li><span class="num">3</span><div><span class="m">$P(X=1)=0{,}16+0{,}16=0{,}32$</span></div></li><li><span class="num">4</span><div><span class="m">$P(X=0)=0{,}64$</span>, <span class="m">$P(X=1)=0{,}32$</span>, <span class="m">$P(X=2)=0{,}04$</span>. Somme : 1.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-3">
+<h4>Exercice 2.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Une pièce est truquée : elle tombe sur pile avec la probabilité <span class="m">$0{,}7$</span>. On la lance deux fois de suite. <span class="m">$X$</span> est le nombre de piles obtenus.
+<ol class="q"><li><div>Représenter la situation par un arbre pondéré et calculer la probabilité de chaque chemin.</div></li><li><div>Déterminer la loi de probabilité de <span class="m">$X$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.3 · méthode 2B</p><ol class="etapes"><li><span class="num">1</span><div>Pile puis pile : <span class="m">$0{,}7\times 0{,}7=0{,}49$</span>. Pile puis face : <span class="m">$0{,}7\times 0{,}3=0{,}21$</span>. Face puis pile : <span class="m">$0{,}21$</span>. Face puis face : <span class="m">$0{,}3\times 0{,}3=0{,}09$</span>.</div></li><li><span class="num">2</span><div>Ces chemins donnent <span class="m">$X=2$</span>, 1, 1 et 0.</div></li><li><span class="num">3</span><div><span class="m">$P(X=1)=0{,}21+0{,}21=0{,}42$</span></div></li><li><span class="num">4</span><div><span class="m">$0{,}09+0{,}42+0{,}49=1$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> <span class="m">$P(X=0)=0{,}09$</span> ; <span class="m">$P(X=1)=0{,}42$</span> ; <span class="m">$P(X=2)=0{,}49$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> ne compter qu'un chemin pour <span class="m">$X=1$</span>. Le pile peut arriver au premier ou au second lancer.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C2.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c3"><summary><span class="badge">C3</span><span class="t">Calculer et interpréter une espérance</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C3 · L'ESPÉRANCE : CE QU'ON OBTIENT EN MOYENNE</h4><div class="bloc-mp"><span class="formule"><span class="m">$\displaystyle E(X)=x_1p_1+x_2p_2+\ldots+x_np_n$</span></span><span class="par"></span>Avec la loi du bloc C1 : <span class="m">$E(X)=1\times 0{,}2+2\times 0{,}5+6\times 0{,}3=3$</span>.<span class="par"></span>Si on répète l'expérience un très grand nombre de fois, la <strong>moyenne</strong> des valeurs obtenues est proche de <span class="m">$E(X)$</span>. Sur le dessin, c'est le point d'équilibre des bâtons.<span class="par"></span>L'espérance n'est pas la valeur la plus probable : ici, <span class="m">$X$</span> ne vaut jamais 3.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/10-synthese-c3.png" alt="Schéma ou graphique" loading="lazy" width="183" height="114"></div></section></details><div class="couple"><details class="methode" id="methode-3A"><summary><span class="bt"><span class="badge">MÉTHODE 3A</span><span class="t">Calculer une espérance</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La loi de probabilité de <span class="m">$X$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer l'espérance de <span class="m">$X$</span>. »<br>« Calculer <span class="m">$E(X)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Multiplie chaque valeur par sa probabilité.</div></li><li><span class="num">2</span><div>Additionne : <span class="m">$E(X)=x_1p_1+x_2p_2+\ldots+x_np_n$</span>.</div></li><li><span class="num">3</span><div>Contrôle : <span class="m">$E(X)$</span> est comprise entre la plus petite et la plus grande valeur de <span class="m">$X$</span>.</div></li><li><span class="num">4</span><div>Dans une situation concrète, donne l'unité.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$X$</span> prend les valeurs <span class="m">$-2$</span>, 1 et 6 avec les probabilités <span class="m">$0{,}3$</span> ; <span class="m">$0{,}5$</span> et <span class="m">$0{,}2$</span>. Calculer <span class="m">$E(X)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$-2\times 0{,}3=-0{,}6$</span> ; <span class="m">$1\times 0{,}5=0{,}5$</span> ; <span class="m">$6\times 0{,}2=1{,}2$</span>.</div></li><li><span class="num">2</span><div><span class="m">$E(X)=-0{,}6+0{,}5+1{,}2=1{,}1$</span></div></li><li><span class="num">3</span><div><span class="m">$1{,}1$</span> est bien entre <span class="m">$-2$</span> et 6.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-1">
+<h4>Exercice 3.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, calculer l'espérance de <span class="m">$X$</span>.
+<ol class="q"><li><div><span class="m">$X$</span> prend les valeurs 0, 1, 2 avec les probabilités <span class="m">$0{,}4$</span> ; <span class="m">$0{,}4$</span> ; <span class="m">$0{,}2$</span>.</div></li><li><div><span class="m">$X$</span> prend les valeurs <span class="m">$-1$</span>, 2, 10 avec les probabilités <span class="m">$0{,}5$</span> ; <span class="m">$0{,}3$</span> ; <span class="m">$0{,}2$</span>.</div></li><li><div><span class="m">$X$</span> prend les valeurs 1, 2, 6 avec les probabilités <span class="m">$\f12$</span> ; <span class="m">$\f13$</span> ; <span class="m">$\f16$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.1 · méthode 3A</p><ol class="etapes"><li><span class="num">1</span><div>a) 0 ; <span class="m">$0{,}4$</span> ; <span class="m">$0{,}4$</span>. b) <span class="m">$-0{,}5$</span> ; <span class="m">$0{,}6$</span> ; 2. c) <span class="m">$\f12$</span> ; <span class="m">$\f23$</span> ; 1.</div></li><li><span class="num">2</span><div>a) <span class="m">$0+0{,}4+0{,}4$</span>. b) <span class="m">$-0{,}5+0{,}6+2$</span>. c) <span class="m">$\f36+\f46+\f66$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$E(X)=0{,}8$</span>. b) <span class="m">$E(X)=2{,}1$</span>. c) <span class="m">$E(X)=\f{13}{6}$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> additionner les valeurs sans les multiplier par leurs probabilités. L'espérance est une moyenne pondérée.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-3B"><summary><span class="bt"><span class="badge">MÉTHODE 3B</span><span class="t">Interpréter une espérance</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La valeur de <span class="m">$E(X)$</span> et une situation : un gain, un nombre de clients.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Interpréter ce résultat. »<br>« Sur 1 000 parties, combien peut-on espérer… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div><span class="m">$E(X)$</span> est la moyenne des valeurs de <span class="m">$X$</span> quand on répète l'expérience un très grand nombre de fois.</div></li><li><span class="num">2</span><div>Fais une phrase avec « en moyenne » et l'unité.</div></li><li><span class="num">3</span><div>Pour <span class="m">$n$</span> répétitions, le total attendu est proche de <span class="m">$n\times E(X)$</span>.</div></li><li><span class="num">4</span><div>Ce n'est pas une certitude, et <span class="m">$E(X)$</span> n'est pas forcément une valeur que <span class="m">$X$</span> peut prendre.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$X$</span> est le nombre de clients qui entrent dans une boutique en une heure, et <span class="m">$E(X)=2{,}4$</span>. Interpréter. Combien de clients peut-on attendre en 10 heures ?</p><ol class="etapes"><li><span class="num">2</span><div>En moyenne, il entre <span class="m">$2{,}4$</span> clients par heure.</div></li><li><span class="num">3</span><div><span class="m">$10\times 2{,}4=24$</span> : environ 24 clients en 10 heures.</div></li><li><span class="num">4</span><div><span class="m">$2{,}4$</span> n'est pas un nombre de clients possible : c'est une moyenne.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-3">
+<h4>Exercice 3.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><span class="m">$X$</span> est le nombre d'appels reçus par un standard en une minute. <span class="m">$X$</span> prend les valeurs 0, 1, 2, 3 avec les probabilités <span class="m">$0{,}2$</span> ; <span class="m">$0{,}5$</span> ; <span class="m">$0{,}2$</span> ; <span class="m">$0{,}1$</span>.
+<ol class="q"><li><div>Calculer <span class="m">$E(X)$</span>.</div></li><li><div>Interpréter ce résultat par une phrase.</div></li><li><div>Combien d'appels peut-on attendre en une heure ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.3 · méthode 3B</p><ol class="etapes"><li class="sansnum"><div>a) <span class="m">$E(X)=0+0{,}5+0{,}4+0{,}3$</span></div></li><li><span class="num">2</span><div>b) En moyenne, le standard reçoit <span class="m">$1{,}2$</span> appel par minute.</div></li><li><span class="num">3</span><div>c) <span class="m">$60\times 1{,}2=72$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$E(X)=1{,}2$</span>. b) <span class="m">$1{,}2$</span> appel par minute en moyenne. c) Environ 72 appels en une heure.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> dire « il y a <span class="m">$1{,}2$</span> appel chaque minute ». C'est une moyenne : certaines minutes il n'y en a aucun, d'autres il y en a trois.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C3.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c4"><summary><span class="badge">C4</span><span class="t">Étudier un jeu</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C4 · LE GAIN ALGÉBRIQUE ET LE JEU ÉQUITABLE</h4>Dans un jeu, le <strong>gain algébrique</strong> <span class="m">$G$</span> est la somme reçue moins la mise. Quand on perd sa mise, il est négatif.<span class="par"></span><img class="fig" src="/premiere-spe-maths/img/10-synthese-c4.png" alt="Schéma ou graphique" loading="lazy" width="324" height="130"><span class="par"></span><span class="m">$E(G)$</span> est ce que le joueur gagne, ou perd, en moyenne par partie. Pour un jeu équitable, la mise est égale à l'espérance de la somme reçue.</section></details><div class="couple"><details class="methode" id="methode-4A"><summary><span class="bt"><span class="badge">MÉTHODE 4A</span><span class="t">Étudier un jeu avec le gain algébrique</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une mise, et les sommes que le jeu peut faire recevoir.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer la loi du gain algébrique. »<br>« Le jeu est-il favorable au joueur ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Gain algébrique : somme reçue moins la mise. Il est négatif quand on perd.</div></li><li><span class="num">2</span><div>Dresse la loi du gain algébrique <span class="m">$G$</span>.</div></li><li><span class="num">3</span><div>Calcule <span class="m">$E(G)$</span> (méthode 3A).</div></li><li><span class="num">4</span><div><span class="m">$E(G)&gt;0$</span> : jeu favorable au joueur. <span class="m">$E(G)&lt;0$</span> : défavorable. <span class="m">$E(G)=0$</span> : équitable.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> On mise 3 € et on fait tourner une roue : on reçoit 10 € avec la probabilité <span class="m">$0{,}2$</span>, 5 € avec la probabilité <span class="m">$0{,}1$</span>, et rien sinon. Le jeu est-il favorable au joueur ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$10-3=7$</span> ; <span class="m">$5-3=2$</span> ; <span class="m">$0-3=-3$</span>.</div></li><li><span class="num">2</span><div><span class="m">$G$</span> vaut 7, 2 ou <span class="m">$-3$</span> avec les probabilités <span class="m">$0{,}2$</span> ; <span class="m">$0{,}1$</span> ; <span class="m">$0{,}7$</span>.</div></li><li><span class="num">3</span><div><span class="m">$E(G)=1{,}4+0{,}2-2{,}1=-0{,}5$</span></div></li><li><span class="num">4</span><div><span class="m">$E(G)&lt;0$</span> : le jeu est défavorable. Le joueur perd en moyenne <span class="m">$0{,}50$</span> € par partie.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-1">
+<h4>Exercice 4.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">On mise 2 € et on lance un dé équilibré à 6 faces. Si le 6 sort, on reçoit 8 €. Sinon, on ne reçoit rien. <span class="m">$G$</span> est le gain algébrique.
+<ol class="q"><li><div>Quelles sont les deux valeurs possibles de <span class="m">$G$</span> ?</div></li><li><div>Donner la loi de probabilité de <span class="m">$G$</span>.</div></li><li><div>Calculer <span class="m">$E(G)$</span>. Le jeu est-il favorable au joueur ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.1 · méthode 4A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$8-2=6$</span> et <span class="m">$0-2=-2$</span>.</div></li><li><span class="num">2</span><div>b) <span class="m">$P(G=6)=\f16$</span> et <span class="m">$P(G=-2)=\f56$</span>.</div></li><li><span class="num">3</span><div>c) <span class="m">$E(G)=6\times\f16-2\times\f56=\f66-\f{10}{6}=-\f46$</span></div></li><li><span class="num">4</span><div><span class="m">$E(G)&lt;0$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 6 et <span class="m">$-2$</span>. b) <span class="m">$P(G=6)=\f16$</span> ; <span class="m">$P(G=-2)=\f56$</span>. c) <span class="m">$E(G)=-\f23$</span> : le jeu est défavorable au joueur.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> prendre 8 et 0 comme valeurs de <span class="m">$G$</span>. Ce sont les sommes reçues : il faut retirer la mise.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-4B"><summary><span class="bt"><span class="badge">MÉTHODE 4B</span><span class="t">Trouver la mise d'un jeu équitable</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Les sommes reçues et leurs probabilités. La mise <span class="m">$m$</span> est à trouver.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Quelle mise rend le jeu équitable ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule l'espérance de la somme reçue <span class="m">$R$</span>, sans t'occuper de la mise.</div></li><li><span class="num">2</span><div>Le gain algébrique est <span class="m">$G=R-m$</span>, donc <span class="m">$E(G)=E(R)-m$</span>.</div></li><li><span class="num">3</span><div>Le jeu est équitable quand <span class="m">$E(G)=0$</span>.</div></li><li><span class="num">4</span><div>Conclus : la mise équitable est <span class="m">$m=E(R)$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> À un jeu, on reçoit 20 € avec la probabilité <span class="m">$0{,}1$</span>, 5 € avec la probabilité <span class="m">$0{,}4$</span>, et rien sinon. Quelle mise rend le jeu équitable ?</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$E(R)=20\times 0{,}1+5\times 0{,}4+0=4$</span></div></li><li><span class="num">2</span><div><span class="m">$E(G)=4-m$</span></div></li><li><span class="num">3</span><div><span class="m">$4-m=0$</span></div></li><li><span class="num">4</span><div>La mise équitable est de 4 €.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-3">
+<h4>Exercice 4.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">À un stand, on fait tourner une roue. On reçoit 30 € avec la probabilité <span class="m">$0{,}1$</span>, 10 € avec la probabilité <span class="m">$0{,}2$</span>, et rien sinon.
+<ol class="q"><li><div>Calculer l'espérance de la somme reçue.</div></li><li><div>Quelle mise rend le jeu équitable ?</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.3 · méthode 4B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$E(R)=30\times 0{,}1+10\times 0{,}2+0=3+2$</span></div></li><li><span class="num">2</span><div>b) <span class="m">$E(G)=5-m$</span></div></li><li><span class="num">3</span><div><span class="m">$5-m=0$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 5 €. b) Une mise de 5 €.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> choisir pour mise la plus petite somme non nulle, 10 €. La mise équitable est l'espérance de la somme reçue.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C4.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c5"><summary><span class="badge">C5</span><span class="t">Calculer une variance et un écart type</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C5 · VARIANCE ET ÉCART TYPE : LES VALEURS SONT-ELLES DISPERSÉES ?</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/10-synthese-c5.png" alt="Schéma ou graphique" loading="lazy" width="255" height="103"><span class="par"></span>Même espérance, dispersions différentes.</div>
+<div class="bloc-mp">La <strong>variance</strong> est la moyenne des carrés des écarts à l'espérance :<span class="par"></span><span class="m">$V(X)=p_1\big(x_1-E(X)\big)^2+\ldots+p_n\big(x_n-E(X)\big)^2$</span><span class="par"></span><strong>Formule de König-Huygens</strong>, souvent plus rapide :<span class="par"></span><span class="formule"><span class="m">$\displaystyle V(X)=E(X^2)-E(X)^2$</span></span><span class="formule"><span class="m">$\displaystyle \sigma(X)=\sqrt{V(X)}$</span></span><span class="par"></span>Avec la loi du bloc C1 : <span class="m">$E(X^2)=1\times 0{,}2+4\times 0{,}5+36\times 0{,}3=13$</span>, donc <span class="m">$V(X)=13-3^2=4$</span> et <span class="m">$\sigma(X)=2$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-5A"><summary><span class="bt"><span class="badge">MÉTHODE 5A</span><span class="t">Calculer une variance avec les écarts à l'espérance</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La loi de <span class="m">$X$</span>, avec peu de valeurs, et une espérance qui tombe juste.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer la variance et l'écart type de <span class="m">$X$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule <span class="m">$E(X)$</span>.</div></li><li><span class="num">2</span><div>Pour chaque valeur, calcule l'écart <span class="m">$x_i-E(X)$</span>, puis son carré.</div></li><li><span class="num">3</span><div>Multiplie chaque carré par la probabilité, et additionne : c'est <span class="m">$V(X)$</span>.</div></li><li><span class="num">4</span><div>L'écart type est <span class="m">$\sigma(X)=\sqrt{V(X)}$</span>. Il a la même unité que <span class="m">$X$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$X$</span> prend les valeurs <span class="m">$-1$</span>, 3 et 4 avec les probabilités <span class="m">$0{,}3$</span> ; <span class="m">$0{,}5$</span> et <span class="m">$0{,}2$</span>. Calculer <span class="m">$V(X)$</span> et <span class="m">$\sigma(X)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$E(X)=-0{,}3+1{,}5+0{,}8=2$</span></div></li><li><span class="num">2</span><div>Écarts : <span class="m">$-3$</span>, 1 et 2. Carrés : 9, 1 et 4.</div></li><li><span class="num">3</span><div><span class="m">$V(X)=9\times 0{,}3+1\times 0{,}5+4\times 0{,}2=4$</span></div></li><li><span class="num">4</span><div><span class="m">$\sigma(X)=\sqrt4=2$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-1">
+<h4>Exercice 5.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><span class="m">$X$</span> prend les valeurs 0, 5 et 10 avec les probabilités <span class="m">$0{,}1$</span> ; <span class="m">$0{,}6$</span> et <span class="m">$0{,}3$</span>.
+<ol class="q"><li><div>Calculer <span class="m">$E(X)$</span>.</div></li><li><div>Calculer les trois écarts à l'espérance, puis leurs carrés.</div></li><li><div>Calculer <span class="m">$V(X)$</span>, puis <span class="m">$\sigma(X)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.1 · méthode 5A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$E(X)=0+3+3=6$</span></div></li><li><span class="num">2</span><div>b) Écarts : <span class="m">$-6$</span>, <span class="m">$-1$</span> et 4. Carrés : 36, 1 et 16.</div></li><li><span class="num">3</span><div>c) <span class="m">$V(X)=36\times 0{,}1+1\times 0{,}6+16\times 0{,}3$</span><br><span class="m">$=3{,}6+0{,}6+4{,}8=9$</span></div></li><li><span class="num">4</span><div><span class="m">$\sigma(X)=\sqrt9$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$E(X)=6$</span>. b) Écarts <span class="m">$-6$</span>, <span class="m">$-1$</span>, 4 ; carrés 36, 1, 16. c) <span class="m">$V(X)=9$</span> et <span class="m">$\sigma(X)=3$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> oublier de multiplier les carrés par les probabilités. La variance est une moyenne pondérée des carrés des écarts.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-5B"><summary><span class="bt"><span class="badge">MÉTHODE 5B</span><span class="t">Calculer une variance avec la formule de König-Huygens</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La loi de <span class="m">$X$</span>. Souvent, une espérance qui ne tombe pas juste.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$V(X)$</span>. »<br>« Calculer l'écart type de <span class="m">$X$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule <span class="m">$E(X)$</span>.</div></li><li><span class="num">2</span><div>Calcule <span class="m">$E(X^2)$</span> : mets chaque valeur au carré, multiplie par sa probabilité, additionne.</div></li><li><span class="num">3</span><div><span class="m">$V(X)=E(X^2)-E(X)^2$</span>. On retire le carré de l'espérance.</div></li><li><span class="num">4</span><div><span class="m">$\sigma(X)=\sqrt{V(X)}$</span>. Contrôle : une variance n'est jamais négative.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$X$</span> prend les valeurs 1, 5 et 6 avec les probabilités <span class="m">$0{,}3$</span> ; <span class="m">$0{,}5$</span> et <span class="m">$0{,}2$</span>. Calculer <span class="m">$V(X)$</span> et <span class="m">$\sigma(X)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$E(X)=0{,}3+2{,}5+1{,}2=4$</span></div></li><li><span class="num">2</span><div><span class="m">$E(X^2)=1\times 0{,}3+25\times 0{,}5+36\times 0{,}2=20$</span></div></li><li><span class="num">3</span><div><span class="m">$V(X)=20-4^2=4$</span></div></li><li><span class="num">4</span><div><span class="m">$\sigma(X)=2$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-3">
+<h4>Exercice 5.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Dans chaque cas, calculer <span class="m">$E(X)$</span>, <span class="m">$E(X^2)$</span>, puis la variance et l'écart type de <span class="m">$X$</span>.
+<ol class="q"><li><div><span class="m">$X$</span> prend les valeurs 1, 3 et 9 avec les probabilités <span class="m">$0{,}25$</span> ; <span class="m">$0{,}5$</span> et <span class="m">$0{,}25$</span>.</div></li><li><div><span class="m">$X$</span> prend les valeurs <span class="m">$-2$</span>, 6 et 8 avec les probabilités <span class="m">$0{,}3$</span> ; <span class="m">$0{,}5$</span> et <span class="m">$0{,}2$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.3 · méthode 5B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$E(X)=0{,}25+1{,}5+2{,}25=4$</span>. b) <span class="m">$E(X)=-0{,}6+3+1{,}6=4$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$E(X^2)=1\times 0{,}25+9\times 0{,}5+81\times 0{,}25=25$</span>. b) <span class="m">$E(X^2)=4\times 0{,}3+36\times 0{,}5+64\times 0{,}2=32$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$25-4^2$</span>. b) <span class="m">$32-4^2$</span>.</div></li><li><span class="num">4</span><div>a) <span class="m">$\sqrt9$</span>. b) <span class="m">$\sqrt{16}$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$E(X)=4$</span>, <span class="m">$E(X^2)=25$</span>, <span class="m">$V(X)=9$</span>, <span class="m">$\sigma(X)=3$</span>. b) <span class="m">$E(X)=4$</span>, <span class="m">$E(X^2)=32$</span>, <span class="m">$V(X)=16$</span>, <span class="m">$\sigma(X)=4$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <span class="m">$(-2)^2=-4$</span> dans le calcul de <span class="m">$E(X^2)$</span>. Un carré est positif : <span class="m">$(-2)^2=4$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C5.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c6"><summary><span class="badge">C6</span><span class="t">Utiliser la linéarité de l'espérance</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C6 · LA LINÉARITÉ DE L'ESPÉRANCE</h4><div class="bloc-mp">Pour tous nombres <span class="m">$a$</span> et <span class="m">$b$</span> :<span class="par"></span><span class="formule"><span class="m">$\displaystyle E(aX+b)=a\,E(X)+b$</span></span><span class="par"></span>Pour deux variables aléatoires <span class="m">$X$</span> et <span class="m">$Y$</span> :<span class="par"></span><span class="formule"><span class="m">$\displaystyle E(X+Y)=E(X)+E(Y)$</span></span></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/10-synthese-c6.png" alt="Schéma ou graphique" loading="lazy" width="306" height="49"><span class="par"></span>Si tous les gains sont doublés, puis augmentés de 1 €, le gain moyen aussi : <span class="m">$2\times 3+1=7$</span>. Inutile de refaire la loi.</div></section></details><div class="couple"><details class="methode" id="methode-6A"><summary><span class="bt"><span class="badge">MÉTHODE 6A</span><span class="t">Calculer l'espérance de <span class="m">$aX+b$</span></span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p><span class="m">$E(X)$</span>, et une variable <span class="m">$Y$</span> obtenue en multipliant <span class="m">$X$</span> par un nombre et en ajoutant un nombre.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$E(Y)$</span>. »<br>« Que devient le gain moyen si… ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris <span class="m">$Y$</span> sous la forme <span class="m">$aX+b$</span> et repère <span class="m">$a$</span> et <span class="m">$b$</span>.</div></li><li><span class="num">2</span><div>Utilise la linéarité : <span class="m">$E(aX+b)=a\,E(X)+b$</span>.</div></li><li><span class="num">3</span><div>Calcule.</div></li><li><span class="num">4</span><div>Dans une situation concrète, conclus par une phrase.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$E(X)=2{,}5$</span> et <span class="m">$Y=4X+1$</span>. Calculer <span class="m">$E(Y)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$a=4$</span> et <span class="m">$b=1$</span>.</div></li><li><span class="num">2</span><div><span class="m">$E(Y)=4\,E(X)+1$</span></div></li><li><span class="num">3</span><div><span class="m">$E(Y)=4\times 2{,}5+1=11$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-1">
+<h4>Exercice 6.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><span class="m">$X$</span> est une variable aléatoire telle que <span class="m">$E(X)=6$</span>. Calculer l'espérance de chaque variable aléatoire.
+<ol class="q"><li><div><span class="m">$2X$</span></div></li><li><div><span class="m">$X+4$</span></div></li><li><div><span class="m">$4X-3$</span></div></li><li><div><span class="m">$-X$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.1 · méthode 6A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$a=2$</span>, <span class="m">$b=0$</span>. b) <span class="m">$a=1$</span>, <span class="m">$b=4$</span>. c) <span class="m">$a=4$</span>, <span class="m">$b=-3$</span>. d) <span class="m">$a=-1$</span>, <span class="m">$b=0$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$2\times 6$</span>. b) <span class="m">$6+4$</span>. c) <span class="m">$4\times 6-3$</span>. d) <span class="m">$-1\times 6$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 12. b) 10. c) 21. d) <span class="m">$-6$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> calculer <span class="m">$4\times(6-3)$</span> à la question c. On multiplie d'abord <span class="m">$E(X)$</span> par 4, puis on retire 3.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-6B"><summary><span class="bt"><span class="badge">MÉTHODE 6B</span><span class="t">Calculer l'espérance d'une somme</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Deux variables aléatoires <span class="m">$X$</span> et <span class="m">$Y$</span> : deux jeux, deux dés, deux journées.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$E(X+Y)$</span>. »<br>« Quel total peut-on attendre en moyenne ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris le total sous la forme <span class="m">$X+Y$</span>.</div></li><li><span class="num">2</span><div>Utilise la linéarité : <span class="m">$E(X+Y)=E(X)+E(Y)$</span>. Pas besoin de connaître la loi de <span class="m">$X+Y$</span>.</div></li><li><span class="num">3</span><div>Calcule.</div></li><li><span class="num">4</span><div>Pour <span class="m">$n$</span> variables de même espérance, le total a pour espérance <span class="m">$n\times E(X)$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Un joueur fait une partie de chacun de deux jeux. Son gain algébrique est <span class="m">$X$</span> au premier, avec <span class="m">$E(X)=1{,}5$</span>, et <span class="m">$Y$</span> au second, avec <span class="m">$E(Y)=-0{,}7$</span>. Calculer l'espérance de son gain total.</p><ol class="etapes"><li><span class="num">1</span><div>Gain total : <span class="m">$X+Y$</span>.</div></li><li><span class="num">2</span><div><span class="m">$E(X+Y)=E(X)+E(Y)$</span></div></li><li><span class="num">3</span><div><span class="m">$E(X+Y)=1{,}5-0{,}7=0{,}8$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-3">
+<h4>Exercice 6.3 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><span class="m">$X$</span> et <span class="m">$Y$</span> sont deux variables aléatoires telles que <span class="m">$E(X)=2$</span> et <span class="m">$E(Y)=-0{,}5$</span>. Calculer :
+<ol class="q"><li><div><span class="m">$E(X+Y)$</span></div></li><li><div><span class="m">$E(X-Y)$</span></div></li><li><div><span class="m">$E(2X+4Y)$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.3 · méthode 6B</p><ol class="etapes"><li><span class="num">2</span><div>a) <span class="m">$E(X)+E(Y)$</span>. b) <span class="m">$E(X)-E(Y)$</span>. c) <span class="m">$2\,E(X)+4\,E(Y)$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$2-0{,}5$</span>. b) <span class="m">$2+0{,}5$</span>. c) <span class="m">$4-2$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$1{,}5$</span>. b) <span class="m">$2{,}5$</span>. c) 2.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> calculer <span class="m">$2-0{,}5$</span> à la question b. On soustrait un nombre négatif : <span class="m">$2-(-0{,}5)=2{,}5$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C6.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="sujet-bilan"><summary><span class="badge noir">BILAN</span><span class="t">Sujet bilan, noté sur 10</span><span class="d">dans le livre</span></summary>
+<div class="dedans"><aside class="livre"><p><strong>Le sujet bilan est dans le livre.</strong> Un exercice complet de 25 minutes, où plus rien n'indique la méthode à choisir, avec son corrigé et son barème pour te noter sur 10.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="erreurs-classiques"><summary><span class="badge noir">!</span><span class="t">Les erreurs classiques</span><span class="d">à relire avant l'épreuve</span></summary>
+<div class="dedans"><section class="synth erreurs"><div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « <span class="m">$P(X\leqslant 2)$</span>, c'est <span class="m">$P(X=2)$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> on additionne les probabilités de toutes les valeurs inférieures ou égales à 2.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « Je reçois 12 €, donc mon gain est 12. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> il faut retirer la mise. Avec une mise de 5 €, le gain algébrique est 7.</span></div>
+<div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « <span class="m">$V(X)=E(X^2)-E(X)$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> on retire le carré de l'espérance : <span class="m">$E(X^2)-E(X)^2$</span>.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « <span class="m">$E(X)=3$</span>, donc <span class="m">$X$</span> vaut le plus souvent 3. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> l'espérance est une moyenne sur un grand nombre de répétitions, pas la valeur la plus probable.</span></div></section></div></details>
+<section class="fin-livre">
+<h2>Tous les exercices sont dans le livre</h2>
+<p>Ce chapitre compte 24 exercices corrigés de plus et un sujet bilan noté sur 10. Le livre réunit les 12 chapitres de première spécialité : 170 méthodes, 457 exercices corrigés, 12 sujets bilan, dans un PDF fait pour le téléphone.</p>
+<p class="actions-fin"><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a><a class="btn-extrait" href="/epreuve-anticipee-maths/#extrait-gratuit">Recevoir l'extrait gratuit</a></p>
+<p class="note">Besoin d'un coup de main en vrai ? <a href="/">Les stages de maths à Bron</a>, en petit groupe pendant les vacances.</p>
+</section>
+<p class="retour"><a href="/premiere-spe-maths/probabilites-conditionnelles/">← Chapitre 09</a> · <a href="/premiere-spe-maths/">Tous les chapitres</a> · <a href="/premiere-spe-maths/automatismes/">Chapitre 11 →</a></p>
+<footer><strong style="font-family:var(--titre);font-weight:400;color:var(--noir)">STAGES MATHS</strong> · stages-maths.fr · cours et exercices gratuits, première spécialité maths.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Formules : rendues à l'ouverture de chaque menu, pour ne pas ralentir le premier affichage.
+const optionsMaths = {delimiters: [{left: '$', right: '$', display: false}], macros: {'\\f': '\\dfrac{#1}{#2}'}, throwOnError: false};
+function rendre(el) {
+  if (!window.renderMathInElement || el.dataset.maths) return;
+  el.dataset.maths = '1';
+  renderMathInElement(el, optionsMaths);
+}
+document.querySelectorAll('details.comp').forEach(d => {
+  rendre(d.querySelector('summary'));
+  if (d.open) rendre(d.querySelector('.dedans'));
+  d.addEventListener('toggle', () => { if (d.open) rendre(d.querySelector('.dedans')); });
+});
+
+</script>
+</body>
+</html>

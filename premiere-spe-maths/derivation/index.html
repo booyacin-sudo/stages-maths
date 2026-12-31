@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dérivation : cours, méthodes et exercices corrigés · première spécialité maths</title>
+<meta name="description" content="Dérivation, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<link rel="canonical" href="/premiere-spe-maths/derivation/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Stages Maths &amp; Physique Bron">
+<meta property="og:url" content="https://stages-maths.fr/premiere-spe-maths/derivation/">
+<meta property="og:title" content="Dérivation : cours, méthodes et exercices corrigés · première spécialité maths">
+<meta property="og:description" content="Dérivation, première spécialité maths : le cours, les méthodes pas à pas et des exercices corrigés pour préparer l'épreuve anticipée. Gratuit, sans inscription.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format("woff2")}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Charte Stages Maths, un seul thème clair. Mise en page : une colonne de 760 px, une carte dépliable par compétence. */
+:root{--creme:#F6F2EA;--creme-fonce:#EBE5D8;--orange:#E8481E;--orange-fonce:#C43A12;--noir:#141414;--gris:#5F594F;--blanc:#FFFFFF;
+  --titre:"Anton","Arial Narrow",Impact,sans-serif;--texte:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--noir);font:17px/1.55 var(--texte)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+p{margin:0 0 .6em}
+:focus-visible{outline:3px solid var(--orange-fonce);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.fil{font-size:16px;color:var(--gris);margin:0 0 16px;line-height:1.9}.fil a{color:var(--noir);font-weight:600;text-underline-offset:3px;white-space:nowrap}.fil span{margin:0 6px}.retour{margin:18px 0 0}.retour a{color:var(--noir);font-weight:600}</style>
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Stages Maths</a><span>›</span><a href="/premiere-spe-maths/">Première spé maths</a><span>›</span>Dérivation</nav>
+<style>
+.essai{background:var(--noir);color:var(--blanc);border-radius:10px;padding:10px 14px;font-size:16px;margin-bottom:18px}
+.entete{display:flex;gap:14px;align-items:center}
+.entete svg{flex:none}
+.sur{font-size:16px;font-weight:600;color:var(--orange-fonce);letter-spacing:.02em}
+h1{font:400 clamp(34px,9vw,52px)/1.05 var(--titre);text-transform:uppercase}
+.intro{margin:14px 0 6px}
+.chiffres{font-size:16px;color:var(--gris);margin-bottom:4px}
+.avance{font-weight:600;margin:10px 0 18px}
+</style>
+
+<header>
+<div class="entete">
+<svg width="58" height="58" viewBox="0 0 100 100" role="img" aria-label="Logo Stages Maths"><rect width="100" height="100" rx="22" fill="#E8481E"/><path d="M21.5 18v63h60.5" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 69c15-5 15-43 31-43 14 0 14 27 24 27" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/></svg>
+<div><div class="sur">PREMIÈRE SPÉCIALITÉ · MATHÉMATIQUES · CHAPITRE 03</div><h1>Dérivation</h1></div>
+</div>
+<p class="intro">Ouvre une compétence, lis le cours et la méthode, fais l'exercice, puis déplie le corrigé. Chaque étape du corrigé porte le numéro de l'étape de la méthode. Tout se fait sans calculatrice, comme à l'épreuve anticipée.</p>
+<p class="chiffres">6 compétences · 16 méthodes pas à pas · 15 exercices corrigés ici, 36 dans le livre</p>
+</header>
+
+<style>
+details.comp{background:var(--blanc);border:1.5px solid var(--noir);border-radius:14px;margin:0 0 12px}
+details.comp>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer;list-style:none}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--noir);border-bottom:3px solid var(--noir);transform:rotate(45deg);margin:0 4px 4px 0}
+details.comp[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+details.comp[open]>summary{border-bottom:1.5px solid var(--creme-fonce)}
+.badge{flex:none;display:inline-block;background:var(--orange-fonce);color:var(--blanc);font:400 17px/1 var(--titre);letter-spacing:.03em;padding:6px 9px;border-radius:6px}
+.badge.noir{background:var(--noir)}
+summary .t{flex:1;font-weight:600;line-height:1.3}
+summary .d{flex:none;font-size:16px;color:var(--gris);text-align:right;max-width:38%}
+details.comp.fait>summary .badge{background:var(--noir)}
+details.comp.fait>summary .t::after{content:" ✓";color:var(--orange-fonce)}
+.dedans{padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.dedans>p{margin:0}
+h3{font:400 21px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce);margin-top:8px}
+h3.choisir{color:var(--noir);border-top:3px solid var(--noir);padding-top:12px}
+.note{font-size:16px;color:var(--gris)}
+.defile{overflow-x:auto;max-width:100%}
+img{max-width:100%;height:auto}
+img.synthese{display:block;width:100%;min-width:720px}
+img.fig{display:block;margin:10px auto}
+.par{display:block;height:.6em}
+.synth{margin-top:12px}
+.synth h4{margin-bottom:8px}
+.synth h4 .katex{text-transform:none}
+.synth .bloc-mp{margin:8px 0}
+.synth h4{font:400 21px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.formule{display:inline-block;border:2px solid var(--orange);background:var(--creme);border-radius:8px;padding:8px 12px;margin:5px 6px 5px 0;max-width:100%;overflow-x:auto;vertical-align:middle}
+.bouton{display:inline-block;background:var(--noir);color:var(--blanc);font-weight:600;border-radius:8px;padding:7px 12px}
+.faux,.juste{display:block}
+.faux strong{color:var(--orange-fonce)}
+.juste strong{color:#1B7F4B}
+ul.puces{margin:6px 0;padding-left:1.2em}
+ul.puces li{margin:3px 0}
+ul.puces li::marker{color:var(--orange)}
+details.cours,details.corr{border-radius:10px}
+details.cours>summary,details.corr>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--orange-fonce);border-radius:999px;color:var(--orange-fonce);font-weight:600;cursor:pointer;list-style:none;background:var(--blanc)}
+details.cours>summary::-webkit-details-marker,details.corr>summary::-webkit-details-marker{display:none}
+details[open].cours>summary,details[open].corr>summary{background:var(--orange-fonce);color:var(--blanc)}
+details.cours>.defile{margin-top:10px}
+details.methode{border:2.5px solid var(--orange);border-radius:14px}
+details.methode>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none}
+details.methode>summary::-webkit-details-marker{display:none}
+details.methode>summary .bt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.methode>summary .t{flex:1 1 230px;font:400 20px/1.25 var(--titre)}
+details.methode>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.methode[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.corps-m{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.couple{display:flex;flex-direction:column;gap:6px}
+details.exos{border:2px solid var(--creme-fonce);border-radius:14px}
+details.exos>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none;background:var(--creme-fonce);border-radius:12px}
+details.exos[open]>summary{border-radius:12px 12px 0 0}
+details.exos>summary::-webkit-details-marker{display:none}
+details.exos>summary .t{flex:1;font:400 19px/1.25 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+details.exos.choisir{border-color:var(--noir)}
+details.exos.choisir>summary{background:var(--noir)}
+details.exos.choisir>summary .t,details.exos.choisir>summary .nb{color:var(--blanc)}
+.nb{flex:none;font-size:16px;color:var(--gris)}
+details.exos>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--orange-fonce);border-bottom:3px solid var(--orange-fonce);transform:rotate(45deg);margin:0 4px 4px 0}
+details.exos.choisir>summary::after{border-color:var(--blanc)}
+details.exos[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.liste-exos{padding:12px;display:flex;flex-direction:column;gap:12px}
+.liste-exos>.note{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo>*{min-width:0}
+.zone{background:var(--creme);border-radius:10px;padding:10px 12px}
+.zone.exemple{background:var(--creme-fonce)}
+h5{font:400 16px/1.2 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:var(--orange-fonce);margin-bottom:5px}
+.zone p{margin:0 0 .35em}
+ol.etapes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+ol.etapes>li{display:flex;gap:9px;align-items:flex-start}
+ol.etapes>li>div{min-width:0;flex:1}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--orange-fonce);color:var(--blanc);font-weight:600;font-size:14px;line-height:1}
+.lab{flex:none;font-weight:600}
+.rappels{background:var(--creme-fonce);border-radius:12px;padding:12px 14px}
+.rappels h4{font:400 19px/1.2 var(--titre);text-transform:uppercase}
+.exo{border:1.5px solid #D9D3C6;border-radius:12px;padding:12px 14px}
+.exo h4{font:400 20px/1.2 var(--titre);text-transform:uppercase;color:var(--orange-fonce)}
+.etoiles{font-family:var(--texte);font-size:15px;letter-spacing:2px;color:var(--orange);margin-left:6px}
+.etoiles .vide{color:#D2CCBF}
+.src{display:block;font-size:16px;font-style:italic;color:var(--orange-fonce);margin:2px 0 6px}
+.enonce{margin-bottom:10px}
+.bloc-mp+.bloc-mp{margin-top:8px}
+ol.q{list-style:none;counter-reset:q;margin:6px 0;padding:0}
+ol.q>li{counter-increment:q;display:flex;gap:8px;margin:4px 0}
+ol.q>li::before{content:counter(q,lower-alpha) ")";font-weight:600;flex:none}
+.aide{font-size:16px;color:var(--orange-fonce);margin:8px 0 0}
+details.corr[open]{background:var(--creme);padding:10px 12px;margin:0 -4px}
+details.corr[open]>summary{margin-bottom:10px}
+.meth{font-size:16px;font-weight:600;color:var(--gris);margin:8px 0 2px}
+.rep{background:#FCE9E2;border-left:4px solid var(--orange);border-radius:4px;padding:8px 10px;margin:10px 0 6px}
+.piege{font-size:16px;font-style:italic;color:var(--orange-fonce);margin:0}
+.pts{font-size:15px;color:var(--gris);white-space:nowrap}
+code,pre{font:15px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+pre{margin:8px 0;padding:10px 12px;background:#F3EFE6;border-left:4px solid var(--orange);border-radius:4px;white-space:pre}
+table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td{border:1px solid var(--noir);padding:3px 10px;text-align:right;white-space:nowrap}
+.acquis{display:flex;gap:12px;align-items:flex-start;min-height:48px;background:var(--creme-fonce);border-radius:12px;padding:12px 14px;cursor:pointer}
+.acquis input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange-fonce)}
+.bilan h4{margin-top:12px}
+.katex{font-size:1.06em}
+footer{margin-top:26px;font-size:16px;color:var(--gris)}
+@media (max-width:640px){.duo{grid-template-columns:1fr}summary .d{display:none}}
+main :where(div,section,article,aside,li,ol,ul,details,p,table){min-width:0}
+.defile{max-width:100%;position:relative}   /* position : pour que les couches cachées de KaTeX restent dans le cadre défilant */
+table.texte{width:100%}
+table.texte td:first-child{white-space:nowrap}
+table.texte td:first-child:has(strong),table.texte tr:first-child td{white-space:normal}
+table.texte td{white-space:normal;text-align:left;vertical-align:top;padding:6px 8px;font-size:16px;line-height:1.35}
+.livre{background:#FFF1EA;border:2px solid var(--orange);border-radius:14px;padding:14px;display:grid;gap:10px}
+.livre p{margin:0}
+.btn-livre,.btn-extrait{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;line-height:1.2}
+.btn-livre{background:var(--orange-fonce);color:var(--blanc);border:2px solid var(--orange-fonce);justify-self:start}
+.btn-extrait{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+.plus{margin:12px 0 0;font-size:16px;color:var(--gris);font-weight:600}
+.fin-livre{margin:26px 0 8px;background:var(--noir);color:var(--blanc);border-radius:18px;padding:20px;display:grid;gap:12px}
+.fin-livre h2{margin:0;font:400 28px/1.15 var(--titre);text-transform:uppercase;color:var(--blanc)}
+.fin-livre p{margin:0}
+.fin-livre .note{color:#CFC9BE}.fin-livre .note a{color:var(--blanc)}
+.fin-livre .btn-extrait{color:var(--blanc);border-color:var(--blanc)}
+.actions-fin{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<details class="comp" id="avant-de-commencer"><summary><span class="badge">P</span><span class="t">Avant de commencer</span><span class="d">15 min</span></summary>
+<div class="dedans">
+<p>Lis la méthode P et les trois rappels, puis fais le test. <strong>5 ou 6 réponses justes</strong> : commence la compétence C1. <strong>Moins de 5</strong> : reprends la méthode P (questions 1 à 3) ou les rappels (questions 4 à 6).</p>
+<details class="methode" id="methode-P"><summary><span class="bt"><span class="badge">MÉTHODE P</span><span class="t">Trouver le coefficient directeur d'une droite</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une droite donnée par deux de ses points, par son équation <span class="m">$y=mx+p$</span>, ou par son tracé dans un repère.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Le coefficient directeur de la droite est égal à… »<br>« Déterminer l'équation réduite de la droite. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Avec une équation <span class="m">$y=mx+p$</span> : le coefficient directeur est <span class="m">$m$</span>, le nombre placé devant <span class="m">$x$</span>.</div></li><li><span class="num">2</span><div>Avec deux points <span class="m">$A$</span> et <span class="m">$B$</span> : <span class="m">$m=\f{y_B-y_A}{x_B-x_A}$</span>. Sur un graphique, choisis deux points dont les coordonnées se lisent bien.</div></li><li><span class="num">3</span><div>Pour l'équation réduite : écris <span class="m">$y=mx+p$</span>, puis remplace <span class="m">$x$</span> et <span class="m">$y$</span> par les coordonnées d'un point pour trouver <span class="m">$p$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Une droite passe par <span class="m">$A(1\,;2)$</span> et <span class="m">$B(4\,;11)$</span>. Déterminer son coefficient directeur, puis son équation réduite.</p><ol class="etapes"><li><span class="num">2</span><div><span class="m">$m=\f{11-2}{4-1}=\f93=3$</span></div></li><li><span class="num">3</span><div><span class="m">$y=3x+p$</span> et la droite passe par <span class="m">$A$</span> : <span class="m">$2=3\times 1+p$</span>, donc <span class="m">$p=-1$</span>. L'équation réduite est <span class="m">$y=3x-1$</span>.</div></li></ol></div></div>
+</div></details>
+<section class="rappels"><h4>Trois rappels de calcul</h4><ol class="etapes"><li><span class="num">1</span><div>Développer : <span class="m">$(a+h)^2=a^2+2ah+h^2$</span> et <span class="m">$(a-b)^2=a^2-2ab+b^2$</span>.</div></li><li><span class="num">2</span><div>Puissances : <span class="m">$(x^3)^2=x^6$</span> et, pour <span class="m">$x\neq 0$</span>, <span class="m">$\f{1}{x^n}=x^{-n}$</span>.</div></li><li><span class="num">3</span><div>Simplifier une fraction : pour <span class="m">$x\neq 0$</span>, <span class="m">$\f{ax^2+bx}{x}=ax+b$</span>.</div></li></ol></section>
+<h3>Test de départ · 6 questions · une seule réponse exacte</h3>
+<article class="exo"><h4>Question 1</h4><div class="enonce">Le plan est muni d'un repère orthogonal. On note <span class="m">$d$</span> la droite passant par les points <span class="m">$A(0\,;-1)$</span> et <span class="m">$B(2\,;5)$</span>. Le coefficient directeur de la droite <span class="m">$d$</span> est égal à :<br><strong>A.</strong> <span class="m">$-\f12$</span>  <strong>B.</strong> 2  <strong>C.</strong> 3  <strong>D.</strong> <span class="m">$\f13$</span><br><span class="src">Sujet zéro B de l'épreuve anticipée (Éduscol) · première partie (QCM), question 7</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">2</span> <span class="m">$m=\f{5-(-1)}{2-0}=\f62=3$</span> : <strong>réponse C</strong>. La réponse B est l'abscisse de <span class="m">$B$</span>, D inverse le quotient, A l'inverse et se trompe de signe.</div></details></article><article class="exo"><h4>Question 2</h4><div class="enonce">La droite d'équation <span class="m">$y=-2x+7$</span> a pour coefficient directeur :<br><strong>a.</strong> 7  <strong>b.</strong> 2  <strong>c.</strong> <span class="m">$-2$</span>  <strong>d.</strong> <span class="m">$-2x$</span><br><span class="src">Question type</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">1</span> Dans <span class="m">$y=-2x+7$</span>, le nombre devant <span class="m">$x$</span> est <span class="m">$-2$</span> : <strong>réponse c</strong>. Le nombre 7 est l'ordonnée à l'origine, et le coefficient directeur ne contient pas <span class="m">$x$</span>.</div></details></article><article class="exo"><h4>Question 3</h4><div class="enonce">Une droite a pour coefficient directeur 4 et passe par le point <span class="m">$E(1\,;3)$</span>. Son équation réduite est :<br><strong>a.</strong> <span class="m">$y=4x+3$</span>  <strong>b.</strong> <span class="m">$y=4x-1$</span>  <strong>c.</strong> <span class="m">$y=3x+4$</span>  <strong>d.</strong> <span class="m">$y=4x+1$</span><br><span class="src">Question type</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="num">3</span> <span class="m">$y=4x+p$</span> et la droite passe par <span class="m">$E$</span> : <span class="m">$3=4\times 1+p$</span>, donc <span class="m">$p=-1$</span>. <strong>Réponse b</strong>. Les réponses a et d ont le bon coefficient directeur mais ne passent pas par <span class="m">$E$</span>.</div></details></article><article class="exo"><h4>Question 4</h4><div class="enonce">La forme développée de <span class="m">$(x^3-1)^2$</span> est :<br><strong>a.</strong> <span class="m">$x^6-1$</span>  <strong>b.</strong> <span class="m">$x^6-2x^3+1$</span>  <strong>c.</strong> <span class="m">$x^5-2x^3+1$</span>  <strong>d.</strong> <span class="m">$x^6+2x^3-1$</span><br><span class="src">Épreuve anticipée 2026 · Centres étrangers · première partie (QCM), question 5</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$(x^3-1)^2=(x^3)^2-2\times x^3\times 1+1^2=x^6-2x^3+1$</span> : <strong>réponse b</strong>. La réponse a oublie le double produit, c écrit <span class="m">$(x^3)^2=x^5$</span>, d se trompe de signes.</div></details></article><article class="exo"><h4>Question 5</h4><div class="enonce">L'expression <span class="m">$(2+h)^2-4$</span> est égale à :<br><strong>a.</strong> <span class="m">$h^2$</span>  <strong>b.</strong> <span class="m">$4h+h^2$</span>  <strong>c.</strong> <span class="m">$4h$</span>  <strong>d.</strong> <span class="m">$h^2+4$</span><br><span class="src">Question type</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$(2+h)^2-4=4+4h+h^2-4=4h+h^2$</span> : <strong>réponse b</strong>. Les réponses a et c oublient un terme.</div></details></article><article class="exo"><h4>Question 6</h4><div class="enonce">Pour <span class="m">$x\neq 0$</span>, l'expression <span class="m">$\f{6x^2+3x}{x}$</span> est égale à :<br><strong>a.</strong> <span class="m">$6x^2+3$</span>  <strong>b.</strong> <span class="m">$9x$</span>  <strong>c.</strong> <span class="m">$6x+3$</span>  <strong>d.</strong> <span class="m">$6x+3x$</span><br><span class="src">Question type</span></div><details class="corr"><summary>Voir la réponse</summary><div><span class="m">$\f{6x^2+3x}{x}=\f{6x^2}{x}+\f{3x}{x}=6x+3$</span> : <strong>réponse c</strong>. Chaque terme du numérateur est divisé par <span class="m">$x$</span>.</div></details></article>
+</div></details>
+<details class="comp" id="competence-c1"><summary><span class="badge">C1</span><span class="t">Calculer un taux de variation</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C1 · TAUX DE VARIATION : LA PENTE D'UNE SÉCANTE</h4><div class="bloc-mp">Entre deux nombres <span class="m">$a$</span> et <span class="m">$b$</span>, le <strong>taux de variation</strong> de <span class="m">$f$</span> est :<span class="par"></span><span class="formule"><span class="m">$\displaystyle \f{f(b)-f(a)}{b-a}$</span></span><span class="par"></span>C'est la pente de la droite <span class="m">$(AB)$</span>, appelée <strong>sécante</strong>. Pour une distance en fonction du temps, c'est une vitesse moyenne.<span class="par"></span>Entre <span class="m">$a$</span> et <span class="m">$a+h$</span>, il s'écrit <span class="m">$\f{f(a+h)-f(a)}{h}$</span>.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-synthese-c1.png" alt="Schéma ou graphique" loading="lazy" width="239" height="189"></div></section></details><div class="couple"><details class="methode" id="methode-1A"><summary><span class="bt"><span class="badge">MÉTHODE 1A</span><span class="t">Calculer un taux de variation entre deux nombres</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction <span class="m">$f$</span> et deux nombres <span class="m">$a$</span> et <span class="m">$b$</span>, ou deux points de sa courbe.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer le taux de variation de <span class="m">$f$</span> entre 1 et 4. »<br>« Quelle est la pente de la sécante <span class="m">$(AB)$</span> ? »<br>« Calculer la vitesse moyenne entre les instants… »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule les deux images <span class="m">$f(a)$</span> et <span class="m">$f(b)$</span>, ou lis-les sur le graphique.</div></li><li><span class="num">2</span><div>Écris le quotient <span class="m">$\f{f(b)-f(a)}{b-a}$</span> : l'écart des images sur l'écart des nombres, dans le même ordre.</div></li><li><span class="num">3</span><div>Calcule.</div></li><li><span class="num">4</span><div>Interprète si on te le demande : c'est la pente de la sécante <span class="m">$(AB)$</span>. Pour une distance en fonction du temps, c'est une vitesse moyenne.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=x^2+1$</span>. Calculer le taux de variation de <span class="m">$f$</span> entre 1 et 3.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f(1)=2$</span> et <span class="m">$f(3)=10$</span>.</div></li><li><span class="num">2</span><div><span class="m">$\f{f(3)-f(1)}{3-1}=\f{10-2}{3-1}$</span></div></li><li><span class="num">3</span><div><span class="m">$\f82=4$</span></div></li><li><span class="num">4</span><div>La sécante qui passe par les points d'abscisses 1 et 3 a pour pente 4.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-1">
+<h4>Exercice 1.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La fonction <span class="m">$f$</span> est définie sur <span class="m">$\mathbb{R}$</span> par <span class="m">$f(x)=x^2-3x$</span>.<br>Calculer le taux de variation de <span class="m">$f$</span> entre 1 et 4.</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.1 · méthode 1A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f(1)=1-3=-2$</span> et <span class="m">$f(4)=16-12=4$</span>.</div></li><li><span class="num">2</span><div><span class="m">$\f{f(4)-f(1)}{4-1}=\f{4-(-2)}{3}$</span></div></li><li><span class="num">3</span><div><span class="m">$\f63=2$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Le taux de variation de <span class="m">$f$</span> entre 1 et 4 est égal à 2.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <span class="m">$4-2$</span> au numérateur. On retire <span class="m">$-2$</span> : <span class="m">$4-(-2)=6$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-1B"><summary><span class="bt"><span class="badge">MÉTHODE 1B</span><span class="t">Exprimer le taux de variation entre <span class="m">$a$</span> et <span class="m">$a+h$</span></span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction <span class="m">$f$</span>, un nombre <span class="m">$a$</span> et un écart <span class="m">$h$</span> non nul.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Montrer que le taux de variation de <span class="m">$f$</span> entre 1 et <span class="m">$1+h$</span> est égal à <span class="m">$4+h$</span>. »<br>« Exprimer le taux de variation en fonction de <span class="m">$h$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule <span class="m">$f(a)$</span>.</div></li><li><span class="num">2</span><div>Calcule <span class="m">$f(a+h)$</span> : remplace <span class="m">$x$</span> par <span class="m">$(a+h)$</span>, avec des parenthèses, puis développe.</div></li><li><span class="num">3</span><div>Écris <span class="m">$\f{f(a+h)-f(a)}{h}$</span> et réduis le numérateur. Avec des fractions, mets-les d'abord au même dénominateur.</div></li><li><span class="num">4</span><div>Mets <span class="m">$h$</span> en facteur au numérateur, puis simplifie par <span class="m">$h$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=x^2$</span>. Exprimer le taux de variation de <span class="m">$f$</span> entre 3 et <span class="m">$3+h$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f(3)=9$</span></div></li><li><span class="num">2</span><div><span class="m">$f(3+h)=(3+h)^2=9+6h+h^2$</span></div></li><li><span class="num">3</span><div><span class="m">$\f{f(3+h)-f(3)}{h}=\f{9+6h+h^2-9}{h}=\f{6h+h^2}{h}$</span></div></li><li><span class="num">4</span><div><span class="m">$\f{h(6+h)}{h}=6+h$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 1B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-1-3">
+<h4>Exercice 1.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La fonction <span class="m">$f$</span> est définie sur <span class="m">$\mathbb{R}$</span> par <span class="m">$f(x)=x^2+2x$</span>. On considère un réel <span class="m">$h$</span> non nul.<br>Montrer que le taux de variation de <span class="m">$f$</span> entre 1 et <span class="m">$1+h$</span> est égal à <span class="m">$4+h$</span>.</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 1.3 · méthode 1B</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f(1)=1+2=3$</span></div></li><li><span class="num">2</span><div><span class="m">$f(1+h)=(1+h)^2+2(1+h)$</span><br><span class="m">$=1+2h+h^2+2+2h=3+4h+h^2$</span></div></li><li><span class="num">3</span><div><span class="m">$\f{f(1+h)-f(1)}{h}=\f{3+4h+h^2-3}{h}=\f{4h+h^2}{h}$</span></div></li><li><span class="num">4</span><div><span class="m">$\f{h(4+h)}{h}=4+h$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Le taux de variation de <span class="m">$f$</span> entre 1 et <span class="m">$1+h$</span> est égal à <span class="m">$4+h$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> oublier de remplacer <span class="m">$x$</span> dans <span class="m">$2x$</span>. Le terme <span class="m">$2x$</span> devient <span class="m">$2(1+h)$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C1.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c2"><summary><span class="badge">C2</span><span class="t">Déterminer un nombre dérivé</span><span class="d">40 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C2 · NOMBRE DÉRIVÉ : LA SÉCANTE DEVIENT TANGENTE</h4><div class="bloc-mp">Quand <span class="m">$h$</span> se rapproche de 0, le point <span class="m">$B$</span> glisse vers <span class="m">$A$</span> : les sécantes se rapprochent de la <strong>tangente</strong> en <span class="m">$A$</span>.<span class="par"></span>Le <strong>nombre dérivé</strong> <span class="m">$f'(a)$</span> est la limite du taux de variation quand <span class="m">$h$</span> tend vers 0. C'est la pente de la tangente au point d'abscisse <span class="m">$a$</span>.<span class="par"></span><strong>Dans une situation</strong> : vitesse instantanée, coût marginal.<span class="par"></span>La fonction valeur absolue n'est pas dérivable en 0 : sa courbe fait un angle, elle n'a pas de tangente en ce point.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-synthese-c2.png" alt="Schéma ou graphique" loading="lazy" width="234" height="189"></div></section></details><div class="couple"><details class="methode" id="methode-2A"><summary><span class="bt"><span class="badge">MÉTHODE 2A</span><span class="t">Calculer un nombre dérivé avec le taux de variation</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction <span class="m">$f$</span> et un nombre <span class="m">$a$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« En déduire que <span class="m">$f$</span> est dérivable en 1 et donner <span class="m">$f'(1)$</span>. »<br>« Calculer <span class="m">$f'(3)$</span> à partir de la définition. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Exprime le taux de variation de <span class="m">$f$</span> entre <span class="m">$a$</span> et <span class="m">$a+h$</span>, et simplifie-le (méthode 1B).</div></li><li><span class="num">2</span><div>Fais tendre <span class="m">$h$</span> vers 0 : dans l'expression simplifiée, remplace <span class="m">$h$</span> par 0.</div></li><li><span class="num">3</span><div>Conclus : le nombre obtenu est le nombre dérivé <span class="m">$f'(a)$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=x^2$</span>. Calculer <span class="m">$f'(3)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div>Le taux de variation entre 3 et <span class="m">$3+h$</span> vaut <span class="m">$6+h$</span> (exemple de la méthode 1B).</div></li><li><span class="num">2</span><div>Quand <span class="m">$h$</span> tend vers 0, <span class="m">$6+h$</span> tend vers 6.</div></li><li><span class="num">3</span><div><span class="m">$f$</span> est dérivable en 3 et <span class="m">$f'(3)=6$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-1">
+<h4>Exercice 2.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La fonction <span class="m">$f$</span> est définie sur <span class="m">$\mathbb{R}$</span> par <span class="m">$f(x)=x^2-4x$</span>. On considère un réel <span class="m">$h$</span> non nul.
+<ol class="q"><li><div>Montrer que le taux de variation de <span class="m">$f$</span> entre 3 et <span class="m">$3+h$</span> est égal à <span class="m">$2+h$</span>.</div></li><li><div>En déduire que <span class="m">$f$</span> est dérivable en 3 et donner <span class="m">$f'(3)$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.1 · méthode 2A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$f(3)=9-12=-3$</span> et <span class="m">$f(3+h)=9+6h+h^2-12-4h=-3+2h+h^2$</span>. Le taux de variation vaut <span class="m">$\f{2h+h^2}{h}=2+h$</span>.</div></li><li><span class="num">2</span><div>b) Quand <span class="m">$h$</span> tend vers 0, <span class="m">$2+h$</span> tend vers 2.</div></li><li><span class="num">3</span><div><span class="m">$f$</span> est dérivable en 3 et <span class="m">$f'(3)=2$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) Le taux de variation vaut <span class="m">$2+h$</span>. b) <span class="m">$f'(3)=2$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> répondre <span class="m">$f'(3)=2+h$</span>. Le nombre dérivé est un nombre : il ne contient plus <span class="m">$h$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-2B"><summary><span class="bt"><span class="badge">MÉTHODE 2B</span><span class="t">Lire un nombre dérivé sur un graphique</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>La courbe d'une fonction <span class="m">$f$</span> et sa tangente en un point <span class="m">$A$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer la valeur de <span class="m">$f'(1)$</span>. »<br>« Donner la valeur du nombre dérivé <span class="m">$f'(2)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la tangente au point d'abscisse <span class="m">$a$</span> : <span class="m">$f'(a)$</span> est son coefficient directeur.</div></li><li><span class="num">2</span><div>Si la tangente est horizontale : <span class="m">$f'(a)=0$</span>.</div></li><li><span class="num">3</span><div>Sinon, choisis deux points de la tangente, pas de la courbe, et calcule la pente (méthode P).</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> La tangente à la courbe de <span class="m">$f$</span> au point <span class="m">$A$</span> d'abscisse 2 passe par <span class="m">$A(2\,;1)$</span> et par <span class="m">$B(6\,;9)$</span>. Déterminer <span class="m">$f'(2)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f'(2)$</span> est le coefficient directeur de la droite <span class="m">$(AB)$</span>.</div></li><li><span class="num">3</span><div><span class="m">$\f{9-1}{6-2}=\f84=2$</span>, donc <span class="m">$f'(2)=2$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-3">
+<h4>Exercice 2.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Sujet zéro B de l'épreuve anticipée (Éduscol) · deuxième partie, exercice 2, partie B, question 1 · figure redessinée</p>
+<div class="enonce"><div class="bloc-mp">On considère la fonction <span class="m">$f$</span> définie et dérivable sur l'intervalle <span class="m">$[-5\,;3]$</span> dont on donne ci-contre la courbe représentative <span class="m">$\mathcal{C}_f$</span>.<br>La tangente <span class="m">$T$</span> à la courbe <span class="m">$\mathcal{C}_f$</span> au point <span class="m">$A$</span> d'abscisse 2 est horizontale.<br>Donner la valeur du nombre dérivé <span class="m">$f'(2)$</span>.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-exo-2-3.png" alt="Schéma ou graphique" loading="lazy" width="361" height="189"></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.3 · méthode 2B</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f'(2)$</span> est le coefficient directeur de la tangente <span class="m">$T$</span>.</div></li><li><span class="num">2</span><div><span class="m">$T$</span> est horizontale : son coefficient directeur est nul.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> <span class="m">$f'(2)=0$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> donner l'ordonnée du point <span class="m">$A$</span>, environ <span class="m">$-11$</span>. <span class="m">$f'(2)$</span> est une pente, pas une ordonnée.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-2C"><summary><span class="bt"><span class="badge">MÉTHODE 2C</span><span class="t">Interpréter un nombre dérivé</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une grandeur qui dépend d'une autre, et la valeur d'un nombre dérivé.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Interpréter ce résultat dans le contexte. »<br>« Que représente <span class="m">$d'(4)$</span> ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Dis ce que mesurent la variable et la fonction, avec leurs unités.</div></li><li><span class="num">2</span><div>Donne l'unité du nombre dérivé : unité de la fonction par unité de la variable.</div></li><li><span class="num">3</span><div>Rédige. Distance en fonction du temps : c'est la vitesse instantanée. Coût en fonction d'une quantité : c'est le coût marginal, le coût approximatif d'une unité de plus.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> Un cycliste a parcouru <span class="m">$d(t)$</span> mètres au bout de <span class="m">$t$</span> secondes. On donne <span class="m">$d'(10)=6$</span>. Interpréter.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$t$</span> est en secondes, <span class="m">$d(t)$</span> en mètres.</div></li><li><span class="num">2</span><div><span class="m">$d'(10)$</span> est en mètres par seconde.</div></li><li><span class="num">3</span><div>10 secondes après le départ, la vitesse instantanée du cycliste est 6 m/s.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 2C</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-2-5">
+<h4>Exercice 2.5 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Interpréter chaque nombre dérivé dans son contexte.
+<ol class="q"><li><div>Une voiture a parcouru <span class="m">$d(t)$</span> mètres au bout de <span class="m">$t$</span> secondes. On sait que <span class="m">$d'(4)=15$</span>.</div></li><li><div>Le coût de fabrication de <span class="m">$q$</span> objets est <span class="m">$C(q)$</span> euros. On sait que <span class="m">$C'(50)=8$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 2.5 · méthode 2C</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$t$</span> est en secondes et <span class="m">$d(t)$</span> en mètres. b) <span class="m">$q$</span> est un nombre d'objets et <span class="m">$C(q)$</span> est en euros.</div></li><li><span class="num">2</span><div>a) <span class="m">$d'(4)$</span> est en mètres par seconde. b) <span class="m">$C'(50)$</span> est en euros par objet.</div></li><li><span class="num">3</span><div>a) C'est une vitesse instantanée. b) C'est un coût marginal.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) 4 secondes après le départ, la vitesse instantanée de la voiture est 15 m/s. b) Quand on fabrique 50 objets, en fabriquer un de plus coûte environ 8 €.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire « la voiture a parcouru 15 mètres ». <span class="m">$d'(4)$</span> n'est pas une distance, c'est une vitesse.</p></details>
+</article></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C2.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c3"><summary><span class="badge">C3</span><span class="t">Utiliser une tangente</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C3 · TANGENTE ET VALEUR APPROCHÉE</h4><div class="bloc-mp">La tangente au point d'abscisse <span class="m">$a$</span> passe par <span class="m">$A(a\,;f(a))$</span> et a pour pente <span class="m">$f'(a)$</span> :<span class="par"></span><span class="formule"><span class="m">$\displaystyle y=f'(a)(x-a)+f(a)$</span></span><span class="par"></span>Exemple : <span class="m">$f(5)=3$</span> et <span class="m">$f'(5)=2$</span> donnent <span class="m">$y=2(x-5)+3$</span>, soit <span class="m">$y=2x-7$</span>.<span class="par"></span><strong>Près de <span class="m">$a$</span></strong>, la courbe reste collée à sa tangente :<span class="par"></span><span class="formule"><span class="m">$\displaystyle f(a+h)\approx f(a)+f'(a)\times h$</span></span><span class="par"></span>Exemple : <span class="m">$f(5{,}1)\approx 3+2\times 0{,}1=3{,}2$</span>.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-synthese-c3.png" alt="Schéma ou graphique" loading="lazy" width="234" height="189"></div></section></details><div class="couple"><details class="methode" id="methode-3A"><summary><span class="bt"><span class="badge">MÉTHODE 3A</span><span class="t">Écrire l'équation d'une tangente</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Un nombre <span class="m">$a$</span>, l'image <span class="m">$f(a)$</span> et le nombre dérivé <span class="m">$f'(a)$</span>, donnés, calculés ou lus.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer l'équation réduite de la tangente au point d'abscisse 2. »<br>« Justifier que la tangente a pour équation… »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Relève <span class="m">$a$</span>, <span class="m">$f(a)$</span> et <span class="m">$f'(a)$</span>.</div></li><li><span class="num">2</span><div>Écris la formule : <span class="m">$y=f'(a)(x-a)+f(a)$</span>.</div></li><li><span class="num">3</span><div>Remplace les trois nombres.</div></li><li><span class="num">4</span><div>Développe et réduis pour obtenir la forme <span class="m">$y=mx+p$</span>.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(3)=9$</span> et <span class="m">$f'(3)=6$</span>. Déterminer l'équation réduite de la tangente à la courbe de <span class="m">$f$</span> au point d'abscisse 3.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$a=3$</span>, <span class="m">$f(3)=9$</span> et <span class="m">$f'(3)=6$</span>.</div></li><li><span class="num">2</span><div><span class="m">$y=f'(3)(x-3)+f(3)$</span></div></li><li><span class="num">3</span><div><span class="m">$y=6(x-3)+9$</span></div></li><li><span class="num">4</span><div><span class="m">$y=6x-18+9$</span>, soit <span class="m">$y=6x-9$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-1">
+<h4>Exercice 3.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Une fonction <span class="m">$f$</span> est dérivable en 2. On sait que <span class="m">$f(2)=5$</span> et <span class="m">$f'(2)=-3$</span>.<br>Déterminer l'équation réduite de la tangente à la courbe de <span class="m">$f$</span> au point d'abscisse 2.</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.1 · méthode 3A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$a=2$</span>, <span class="m">$f(2)=5$</span> et <span class="m">$f'(2)=-3$</span>.</div></li><li><span class="num">2</span><div><span class="m">$y=f'(2)(x-2)+f(2)$</span></div></li><li><span class="num">3</span><div><span class="m">$y=-3(x-2)+5$</span></div></li><li><span class="num">4</span><div><span class="m">$y=-3x+6+5$</span>, soit <span class="m">$y=-3x+11$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> La tangente a pour équation réduite <span class="m">$y=-3x+11$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> écrire <span class="m">$y=-3x+5$</span>. Il ne faut pas oublier <span class="m">$(x-2)$</span> : la droite passe par le point <span class="m">$(2\,;5)$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-3B"><summary><span class="bt"><span class="badge">MÉTHODE 3B</span><span class="t">Construire une tangente</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Le point <span class="m">$A$</span> de la courbe d'abscisse <span class="m">$a$</span> et le nombre dérivé <span class="m">$f'(a)$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Tracer la tangente à la courbe au point d'abscisse 1. »<br>« Donner un second point de la tangente. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Place le point <span class="m">$A(a\,;f(a))$</span>.</div></li><li><span class="num">2</span><div>Pars de <span class="m">$A$</span> : avance de 1 unité vers la droite, puis monte de <span class="m">$f'(a)$</span>, ou descends si <span class="m">$f'(a)$</span> est négatif. Avec un nombre dérivé non entier, avance de 2 unités et monte de <span class="m">$2\times f'(a)$</span>.</div></li><li><span class="num">3</span><div>Place ce second point et trace la droite qui passe par les deux points.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(2)=1$</span> et <span class="m">$f'(2)=3$</span>. Donner un second point de la tangente à la courbe de <span class="m">$f$</span> au point d'abscisse 2.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$A(2\,;1)$</span></div></li><li><span class="num">2</span><div>On avance de 1 et on monte de 3 : on arrive au point <span class="m">$(3\,;4)$</span>.</div></li><li><span class="num">3</span><div>La tangente est la droite qui passe par <span class="m">$A(2\,;1)$</span> et par le point <span class="m">$(3\,;4)$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-3">
+<h4>Exercice 3.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce"><div class="bloc-mp">On a tracé ci-contre la courbe d'une fonction <span class="m">$f$</span>. On donne <span class="m">$f'(1)=-1{,}5$</span> et <span class="m">$f'(4)=1{,}5$</span>.
+<ol class="q"><li><div>Lire <span class="m">$f(1)$</span> et <span class="m">$f(4)$</span>.</div></li><li><div>La tangente au point <span class="m">$A$</span> d'abscisse 1 passe par un point d'abscisse 3. Donner ses coordonnées.</div></li><li><div>La tangente au point <span class="m">$B$</span> d'abscisse 4 passe par un point d'abscisse 6. Donner ses coordonnées.</div></li><li><div>Reproduire la figure et tracer ces deux tangentes.</div></li></ol></div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-exo-3-3.png" alt="Schéma ou graphique" loading="lazy" width="277" height="252"></div></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.3 · méthode 3B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$A(1\,;2)$</span> et <span class="m">$B(4\,;2)$</span> : <span class="m">$f(1)=2$</span> et <span class="m">$f(4)=2$</span>.</div></li><li><span class="num">2</span><div>b) <span class="m">$f'(1)=-1{,}5$</span> : en avançant de 2, on descend de <span class="m">$2\times 1{,}5=3$</span>. On arrive au point <span class="m">$(3\,;-1)$</span>. c) <span class="m">$f'(4)=1{,}5$</span> : en avançant de 2, on monte de 3. On arrive au point <span class="m">$(6\,;5)$</span>.</div></li><li><span class="num">3</span><div>d) On trace la droite qui passe par <span class="m">$A$</span> et <span class="m">$(3\,;-1)$</span>, puis celle qui passe par <span class="m">$B$</span> et <span class="m">$(6\,;5)$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$f(1)=2$</span> et <span class="m">$f(4)=2$</span>. b) Le point <span class="m">$(3\,;-1)$</span>. c) Le point <span class="m">$(6\,;5)$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> monter au lieu de descendre à la question b. Un nombre dérivé négatif donne une tangente qui descend.</p></details>
+</article></div></details></div><div class="couple"><details class="methode" id="methode-3C"><summary><span class="bt"><span class="badge">MÉTHODE 3C</span><span class="t">Calculer une valeur approchée de <span class="m">$f(a+h)$</span></span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>L'image <span class="m">$f(a)$</span>, le nombre dérivé <span class="m">$f'(a)$</span>, et un nombre proche de <span class="m">$a$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Donner une valeur approchée de <span class="m">$f(2{,}1)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Écris le nombre sous la forme <span class="m">$a+h$</span> : <span class="m">$h$</span> est le petit écart, positif ou négatif.</div></li><li><span class="num">2</span><div>Écris l'approximation : <span class="m">$f(a+h)\approx f(a)+f'(a)\times h$</span>.</div></li><li><span class="num">3</span><div>Calcule.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(3)=9$</span> et <span class="m">$f'(3)=6$</span>. Donner une valeur approchée de <span class="m">$f(3{,}1)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$3{,}1=3+0{,}1$</span>, donc <span class="m">$h=0{,}1$</span>.</div></li><li><span class="num">2</span><div><span class="m">$f(3{,}1)\approx f(3)+f'(3)\times 0{,}1$</span></div></li><li><span class="num">3</span><div><span class="m">$f(3{,}1)\approx 9+6\times 0{,}1=9{,}6$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 3C</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-3-4">
+<h4>Exercice 3.4 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La fonction <span class="m">$f$</span> est la fonction racine carrée : <span class="m">$f(x)=\sqrt{x}$</span>. On a <span class="m">$f(4)=2$</span> et on admet que <span class="m">$f'(4)=0{,}25$</span>.
+<ol class="q"><li><div>Donner une valeur approchée de <span class="m">$\sqrt{4{,}1}$</span>.</div></li><li><div>Donner une valeur approchée de <span class="m">$\sqrt{3{,}96}$</span>.</div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 3.4 · méthode 3C</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$4{,}1=4+0{,}1$</span>, donc <span class="m">$h=0{,}1$</span>. b) <span class="m">$3{,}96=4-0{,}04$</span>, donc <span class="m">$h=-0{,}04$</span>.</div></li><li><span class="num">2</span><div><span class="m">$f(4+h)\approx f(4)+f'(4)\times h$</span></div></li><li><span class="num">3</span><div>a) <span class="m">$2+0{,}25\times 0{,}1=2{,}025$</span>. b) <span class="m">$2+0{,}25\times(-0{,}04)=2-0{,}01=1{,}99$</span>.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$\sqrt{4{,}1}\approx 2{,}025$</span>. b) <span class="m">$\sqrt{3{,}96}\approx 1{,}99$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> prendre <span class="m">$h=0{,}04$</span> à la question b. 3,96 est avant 4 : <span class="m">$h$</span> est négatif.</p></details>
+</article></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C3.</strong> Le livre contient 3 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c4"><summary><span class="badge">C4</span><span class="t">Dériver avec les fonctions de référence</span><span class="d">30 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C4 · LES DÉRIVÉES À CONNAÎTRE</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-synthese-c4.png" alt="Schéma ou graphique" loading="lazy" width="187" height="239"></div>
+<div class="bloc-mp"><strong>Somme</strong> : on dérive terme à terme.<span class="par"></span><span class="formule"><span class="m">$\displaystyle (u+v)'=u'+v'$</span></span><span class="par"></span><strong>Nombre devant</strong> : il reste devant.<span class="par"></span><span class="formule"><span class="m">$\displaystyle (k\,u)'=k\,u'$</span></span><span class="par"></span>Exemple : <span class="m">$f(x)=2x^3+5x-1$</span> a pour dérivée <span class="m">$f'(x)=2\times 3x^2+5=6x^2+5$</span>.<span class="par"></span>La formule de <span class="m">$x^n$</span> sert aussi pour un exposant négatif : <span class="m">$\f{1}{x^2}=x^{-2}$</span> a pour dérivée <span class="m">$-2x^{-3}=-\f{2}{x^3}$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-4A"><summary><span class="bt"><span class="badge">MÉTHODE 4A</span><span class="t">Dériver une fonction polynôme</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une somme de termes de la forme <span class="m">$k\,x^n$</span>, comme <span class="m">$4x^3-5x^2+2x-7$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$f'(x)$</span>. »<br>« Déterminer la fonction dérivée de <span class="m">$f$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Dérive chaque terme séparément : la dérivée d'une somme est la somme des dérivées.</div></li><li><span class="num">2</span><div>Pour un terme <span class="m">$k\,x^n$</span> : descends l'exposant devant et baisse-le de 1. La dérivée est <span class="m">$k\times n\,x^{n-1}$</span>.</div></li><li><span class="num">3</span><div>Cas simples : la dérivée de <span class="m">$kx$</span> est <span class="m">$k$</span>, la dérivée d'un nombre seul est 0.</div></li><li><span class="num">4</span><div>Écris <span class="m">$f'(x)$</span> en rassemblant les résultats.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=4x^3-5x^2+2x-7$</span>. Calculer <span class="m">$f'(x)$</span>.</p><ol class="etapes"><li><span class="num">2</span><div><span class="m">$4x^3$</span> donne <span class="m">$4\times 3x^2=12x^2$</span> ; <span class="m">$5x^2$</span> donne <span class="m">$5\times 2x=10x$</span>.</div></li><li><span class="num">3</span><div><span class="m">$2x$</span> donne 2 ; 7 donne 0.</div></li><li><span class="num">4</span><div><span class="m">$f'(x)=12x^2-10x+2$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-1">
+<h4>Exercice 4.1 <span class="etoiles" aria-label="difficulté 1 sur 3">★<span class="vide">★★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Calculer la fonction dérivée de chacune des fonctions suivantes, définies sur <span class="m">$\mathbb{R}$</span>.
+<ol class="q"><li><div><span class="m">$f(x)=x^3+4x$</span></div></li><li><div><span class="m">$g(x)=5x^2-3x+1$</span></div></li><li><div><span class="m">$k(x)=-2x^4+x^2-9$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.1 · méthode 4A</p><ol class="etapes"><li><span class="num">2</span><div>a) <span class="m">$x^3$</span> donne <span class="m">$3x^2$</span>. b) <span class="m">$5x^2$</span> donne <span class="m">$10x$</span>. c) <span class="m">$-2x^4$</span> donne <span class="m">$-8x^3$</span> et <span class="m">$x^2$</span> donne <span class="m">$2x$</span>.</div></li><li><span class="num">3</span><div>a) <span class="m">$4x$</span> donne 4. b) <span class="m">$-3x$</span> donne <span class="m">$-3$</span> et 1 donne 0. c) <span class="m">$-9$</span> donne 0.</div></li><li><span class="num">4</span><div>On rassemble les résultats.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$f'(x)=3x^2+4$</span>. b) <span class="m">$g'(x)=10x-3$</span>. c) <span class="m">$k'(x)=-8x^3+2x$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> garder le nombre seul dans la dérivée. La dérivée d'une constante est 0.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-4B"><summary><span class="bt"><span class="badge">MÉTHODE 4B</span><span class="t">Dériver avec l'inverse, la racine carrée et les puissances négatives</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Des termes comme <span class="m">$\f{k}{x}$</span>, <span class="m">$k\sqrt{x}$</span> ou <span class="m">$\f{k}{x^n}$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$f'(x)$</span> pour tout <span class="m">$x$</span> de <span class="m">$]0\,;+\infty[$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Repère la fonction de référence dans chaque terme.</div></li><li><span class="num">2</span><div>Applique : la dérivée de <span class="m">$\f1x$</span> est <span class="m">$-\f{1}{x^2}$</span> ; celle de <span class="m">$\sqrt{x}$</span> est <span class="m">$\f{1}{2\sqrt{x}}$</span> ; celle de <span class="m">$\f{1}{x^n}$</span> est <span class="m">$-\f{n}{x^{n+1}}$</span>.</div></li><li><span class="num">3</span><div>Multiplie par le nombre placé devant, puis rassemble les résultats.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=\f3x+2\sqrt{x}$</span> sur <span class="m">$]0\,;+\infty[$</span>. Calculer <span class="m">$f'(x)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$\f3x=3\times\f1x$</span> et <span class="m">$2\sqrt{x}=2\times\sqrt{x}$</span>.</div></li><li><span class="num">2</span><div><span class="m">$3\times\left(-\f{1}{x^2}\right)=-\f{3}{x^2}$</span> et <span class="m">$2\times\f{1}{2\sqrt{x}}=\f{1}{\sqrt{x}}$</span>.</div></li><li><span class="num">3</span><div><span class="m">$f'(x)=-\f{3}{x^2}+\f{1}{\sqrt{x}}$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 4B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-4-3">
+<h4>Exercice 4.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Calculer la fonction dérivée de chacune des fonctions suivantes, définies sur <span class="m">$]0\,;+\infty[$</span>.
+<ol class="q"><li><div><span class="m">$f(x)=\f6x$</span></div></li><li><div><span class="m">$g(x)=4\sqrt{x}$</span></div></li><li><div><span class="m">$k(x)=\f{1}{x^3}$</span></div></li><li><div><span class="m">$m(x)=x^2+\f1x$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 4.3 · méthode 4B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$6\times\f1x$</span>. b) <span class="m">$4\times\sqrt{x}$</span>. c) <span class="m">$\f{1}{x^n}$</span> avec <span class="m">$n=3$</span>. d) <span class="m">$x^2$</span> et <span class="m">$\f1x$</span>.</div></li><li><span class="num">2</span><div>a) <span class="m">$6\times\left(-\f{1}{x^2}\right)$</span>. b) <span class="m">$4\times\f{1}{2\sqrt{x}}$</span>. c) <span class="m">$-\f{3}{x^4}$</span>. d) <span class="m">$2x$</span> et <span class="m">$-\f{1}{x^2}$</span>.</div></li><li><span class="num">3</span><div>On simplifie et on rassemble.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$f'(x)=-\f{6}{x^2}$</span>. b) <span class="m">$g'(x)=\f{2}{\sqrt{x}}$</span>. c) <span class="m">$k'(x)=-\f{3}{x^4}$</span>. d) <span class="m">$m'(x)=2x-\f{1}{x^2}$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> oublier le signe moins. La dérivée de <span class="m">$\f1x$</span> est <span class="m">$-\f{1}{x^2}$</span>.</p></details>
+</article></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C4.</strong> Le livre contient 3 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c5"><summary><span class="badge">C5</span><span class="t">Dériver un produit ou un quotient</span><span class="d">45 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C5 · PRODUIT, INVERSE, QUOTIENT</h4><div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-synthese-c5.png" alt="Schéma ou graphique" loading="lazy" width="125" height="94"><span class="par"></span>On croise : <span class="m">$u'$</span> avec <span class="m">$v$</span>,<br>puis <span class="m">$u$</span> avec <span class="m">$v'$</span>.</div>
+<div class="bloc-mp"><strong>Produit</strong> : <span class="formule"><span class="m">$\displaystyle (uv)'=u'v+uv'$</span></span><span class="par"></span>Exemple : <span class="m">$(x+1)(x^2+2)$</span> a pour dérivée <span class="m">$1\times(x^2+2)+(x+1)\times 2x=3x^2+2x+2$</span>.<span class="par"></span><strong>Quotient</strong> : <span class="formule"><span class="m">$\displaystyle \left(\f{u}{v}\right)'=\f{u'v-uv'}{v^2}$</span></span>  <strong>Inverse</strong> : <span class="formule"><span class="m">$\displaystyle \left(\f{1}{v}\right)'=-\f{v'}{v^2}$</span></span><span class="par"></span>Exemple : <span class="m">$\f{2x+1}{x+3}$</span> a pour dérivée <span class="m">$\f{2(x+3)-(2x+1)\times 1}{(x+3)^2}=\f{5}{(x+3)^2}$</span>.</div></section></details><div class="couple"><details class="methode" id="methode-5A"><summary><span class="bt"><span class="badge">MÉTHODE 5A</span><span class="t">Dériver un produit</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction écrite comme un produit de deux expressions : <span class="m">$f(x)=u(x)\times v(x)$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$f'(x)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Nomme les deux facteurs <span class="m">$u$</span> et <span class="m">$v$</span>.</div></li><li><span class="num">2</span><div>Dérive chacun : <span class="m">$u'$</span> et <span class="m">$v'$</span>.</div></li><li><span class="num">3</span><div>Écris la formule : <span class="m">$f'=u'v+uv'$</span>.</div></li><li><span class="num">4</span><div>Développe et réduis.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=(2x+1)(x^2-3)$</span>. Calculer <span class="m">$f'(x)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$u(x)=2x+1$</span> et <span class="m">$v(x)=x^2-3$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=2$</span> et <span class="m">$v'(x)=2x$</span>.</div></li><li><span class="num">3</span><div><span class="m">$f'(x)=2(x^2-3)+(2x+1)\times 2x$</span></div></li><li><span class="num">4</span><div><span class="m">$f'(x)=2x^2-6+4x^2+2x=6x^2+2x-6$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-1">
+<h4>Exercice 5.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Calculer la fonction dérivée de chacune des fonctions suivantes, définies sur <span class="m">$\mathbb{R}$</span>.
+<ol class="q"><li><div><span class="m">$f(x)=(x+2)(3x-1)$</span></div></li><li><div><span class="m">$g(x)=x^2(2x-5)$</span></div></li><li><div><span class="m">$k(x)=(x^2+1)(4-x)$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.1 · méthode 5A</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$u(x)=x+2$</span> et <span class="m">$v(x)=3x-1$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=1$</span> et <span class="m">$v'(x)=3$</span>.</div></li><li><span class="num">3</span><div><span class="m">$f'(x)=1\times(3x-1)+(x+2)\times 3$</span></div></li><li><span class="num">4</span><div><span class="m">$f'(x)=3x-1+3x+6=6x+5$</span></div></li></ol>
+<ol class="etapes"><li><span class="num">1</span><div>b) <span class="m">$u(x)=x^2$</span> et <span class="m">$v(x)=2x-5$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=2x$</span> et <span class="m">$v'(x)=2$</span>.</div></li><li><span class="num">3</span><div><span class="m">$g'(x)=2x(2x-5)+x^2\times 2$</span></div></li><li><span class="num">4</span><div><span class="m">$g'(x)=4x^2-10x+2x^2=6x^2-10x$</span></div></li></ol>
+<ol class="etapes"><li><span class="num">1</span><div>c) <span class="m">$u(x)=x^2+1$</span> et <span class="m">$v(x)=4-x$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=2x$</span> et <span class="m">$v'(x)=-1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$k'(x)=2x(4-x)+(x^2+1)\times(-1)$</span></div></li><li><span class="num">4</span><div><span class="m">$k'(x)=8x-2x^2-x^2-1=-3x^2+8x-1$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$f'(x)=6x+5$</span>. b) <span class="m">$g'(x)=6x^2-10x$</span>. c) <span class="m">$k'(x)=-3x^2+8x-1$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> multiplier les deux dérivées. La dérivée d'un produit n'est pas <span class="m">$u'\times v'$</span>.</p></details>
+</article></div></details></div><div class="couple"><details class="methode" id="methode-5B"><summary><span class="bt"><span class="badge">MÉTHODE 5B</span><span class="t">Dériver un inverse ou un quotient</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction écrite comme une fraction : <span class="m">$f(x)=\f{1}{v(x)}$</span> ou <span class="m">$f(x)=\f{u(x)}{v(x)}$</span>.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Calculer <span class="m">$f'(x)$</span>. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Nomme <span class="m">$u$</span> le numérateur et <span class="m">$v$</span> le dénominateur.</div></li><li><span class="num">2</span><div>Dérive chacun : <span class="m">$u'$</span> et <span class="m">$v'$</span>.</div></li><li><span class="num">3</span><div>Écris la formule : <span class="m">$f'=\f{u'v-uv'}{v^2}$</span>. Pour un inverse <span class="m">$\f1v$</span> : <span class="m">$f'=-\f{v'}{v^2}$</span>.</div></li><li><span class="num">4</span><div>Réduis le numérateur. Laisse le dénominateur au carré, sans le développer.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=\f{3x+1}{x-2}$</span> pour <span class="m">$x\neq 2$</span>. Calculer <span class="m">$f'(x)$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$u(x)=3x+1$</span> et <span class="m">$v(x)=x-2$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=3$</span> et <span class="m">$v'(x)=1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$f'(x)=\f{3(x-2)-(3x+1)\times 1}{(x-2)^2}$</span></div></li><li><span class="num">4</span><div><span class="m">$f'(x)=\f{3x-6-3x-1}{(x-2)^2}=\f{-7}{(x-2)^2}$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-2">
+<h4>Exercice 5.2 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">Calculer la fonction dérivée de chacune des fonctions suivantes, définies sur <span class="m">$]0\,;+\infty[$</span>.
+<ol class="q"><li><div><span class="m">$f(x)=\f{1}{2x+3}$</span></div></li><li><div><span class="m">$g(x)=\f{2x-1}{x+4}$</span></div></li><li><div><span class="m">$k(x)=\f{x^2+1}{x}$</span></div></li></ol></div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.2 · méthode 5B</p><ol class="etapes"><li><span class="num">1</span><div>a) <span class="m">$v(x)=2x+3$</span>.</div></li><li><span class="num">2</span><div><span class="m">$v'(x)=2$</span></div></li><li><span class="num">3</span><div><span class="m">$f'(x)=-\f{2}{(2x+3)^2}$</span></div></li></ol>
+<ol class="etapes"><li><span class="num">1</span><div>b) <span class="m">$u(x)=2x-1$</span> et <span class="m">$v(x)=x+4$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=2$</span> et <span class="m">$v'(x)=1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$g'(x)=\f{2(x+4)-(2x-1)\times 1}{(x+4)^2}$</span></div></li><li><span class="num">4</span><div><span class="m">$g'(x)=\f{2x+8-2x+1}{(x+4)^2}=\f{9}{(x+4)^2}$</span></div></li></ol>
+<ol class="etapes"><li><span class="num">1</span><div>c) <span class="m">$u(x)=x^2+1$</span> et <span class="m">$v(x)=x$</span>.</div></li><li><span class="num">2</span><div><span class="m">$u'(x)=2x$</span> et <span class="m">$v'(x)=1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$k'(x)=\f{2x\times x-(x^2+1)\times 1}{x^2}$</span></div></li><li><span class="num">4</span><div><span class="m">$k'(x)=\f{2x^2-x^2-1}{x^2}=\f{x^2-1}{x^2}$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> a) <span class="m">$f'(x)=-\f{2}{(2x+3)^2}$</span>. b) <span class="m">$g'(x)=\f{9}{(x+4)^2}$</span>. c) <span class="m">$k'(x)=\f{x^2-1}{x^2}$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> oublier les parenthèses à la question b. <span class="m">$-(2x-1)$</span> vaut <span class="m">$-2x+1$</span>.</p></details>
+</article></div></details></div><div class="couple"><details class="methode" id="methode-5C"><summary><span class="bt"><span class="badge">MÉTHODE 5C</span><span class="t">Montrer que la dérivée a la forme annoncée</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>Une fonction et une expression de sa dérivée donnée par l'énoncé, souvent factorisée.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Montrer que, pour tout réel <span class="m">$x$</span> de l'intervalle, <span class="m">$f'(x)=\dots$</span> »<br>« Démontrer que <span class="m">$f'(x)=\dots$</span> »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Dérive <span class="m">$f$</span> (méthodes 4A à 5B).</div></li><li><span class="num">2</span><div>Réduis au même dénominateur, celui de la forme annoncée.</div></li><li><span class="num">3</span><div>Factorise le numérateur : facteur commun, identité <span class="m">$a^2-b^2=(a-b)(a+b)$</span>, ou racines d'un trinôme (chapitre 02).</div></li><li><span class="num">4</span><div>Conclus : tu dois retrouver exactement l'expression de l'énoncé.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=x+\f9x$</span> sur <span class="m">$]0\,;+\infty[$</span>. Montrer que <span class="m">$f'(x)=\f{(x-3)(x+3)}{x^2}$</span>.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f'(x)=1-\f{9}{x^2}$</span></div></li><li><span class="num">2</span><div><span class="m">$f'(x)=\f{x^2}{x^2}-\f{9}{x^2}=\f{x^2-9}{x^2}$</span></div></li><li><span class="num">3</span><div><span class="m">$x^2-9=(x-3)(x+3)$</span></div></li><li><span class="num">4</span><div>Pour tout <span class="m">$x$</span> de <span class="m">$]0\,;+\infty[$</span>, <span class="m">$f'(x)=\f{(x-3)(x+3)}{x^2}$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 5C</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-5-3">
+<h4>Exercice 5.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Sujet zéro A de l'épreuve anticipée (Éduscol) · deuxième partie, exercice 2, question 2c</p>
+<div class="enonce">On considère la fonction <span class="m">$f$</span> définie pour tout réel <span class="m">$x$</span> de l'intervalle <span class="m">$[0{,}5\,;8]$</span> par <span class="m">$f(x)=x-5+\f4x$</span>.<br>On admet que la fonction <span class="m">$f$</span> est dérivable sur l'intervalle <span class="m">$[0{,}5\,;8]$</span>.<br>Montrer que pour tout réel <span class="m">$x$</span> de l'intervalle <span class="m">$[0{,}5\,;8]$</span> on a : <span class="m">$f'(x)=\f{(x-2)(x+2)}{x^2}$</span>.</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 5.3 · méthode 5C</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$x$</span> donne 1, <span class="m">$-5$</span> donne 0 et <span class="m">$\f4x$</span> donne <span class="m">$-\f{4}{x^2}$</span> : <span class="m">$f'(x)=1-\f{4}{x^2}$</span>.</div></li><li><span class="num">2</span><div><span class="m">$f'(x)=\f{x^2}{x^2}-\f{4}{x^2}=\f{x^2-4}{x^2}$</span></div></li><li><span class="num">3</span><div><span class="m">$x^2-4=(x-2)(x+2)$</span></div></li><li><span class="num">4</span><div>L'expression est bien celle de l'énoncé.</div></li></ol>
+<div class="rep"><strong>Réponse.</strong> Pour tout réel <span class="m">$x$</span> de <span class="m">$[0{,}5\,;8]$</span>, <span class="m">$f'(x)=\f{(x-2)(x+2)}{x^2}$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> dériver <span class="m">$\f4x$</span> en <span class="m">$\f{4}{x^2}$</span>. Il y a un signe moins.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C5.</strong> Le livre contient 3 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="competence-c6"><summary><span class="badge">C6</span><span class="t">Trouver une tangente avec la dérivée</span><span class="d">35 min</span></summary>
+<div class="dedans"><details class="cours"><summary>Lire le cours</summary><section class="synth"><h4>C6 · TANGENTE HORIZONTALE, TANGENTE PARALLÈLE À UNE DROITE</h4><div class="bloc-mp"><strong>Tangente horizontale</strong> : sa pente est nulle. On résout <span class="m">$f'(x)=0$</span>.<span class="par"></span><strong>Tangente parallèle à la droite</strong> <span class="m">$y=mx+p$</span> : même pente. On résout <span class="m">$f'(x)=m$</span>.<span class="par"></span>Exemple : pour <span class="m">$f(x)=x^2-10x$</span>, on a <span class="m">$f'(x)=2x-10$</span>. La tangente est horizontale quand <span class="m">$2x-10=0$</span>, donc au point d'abscisse 5.</div>
+<div class="bloc-mp"><img class="fig" src="/premiere-spe-maths/img/03-synthese-c6.png" alt="Schéma ou graphique" loading="lazy" width="266" height="189"></div></section></details><div class="couple"><details class="methode" id="methode-6A"><summary><span class="bt"><span class="badge">MÉTHODE 6A</span><span class="t">Écrire l'équation d'une tangente à partir de l'expression de <span class="m">$f$</span></span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>L'expression de <span class="m">$f(x)$</span> et l'abscisse <span class="m">$a$</span> du point de contact.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« Déterminer l'équation réduite de la tangente à la courbe de <span class="m">$f$</span> au point d'abscisse 1. »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Calcule <span class="m">$f'(x)$</span>.</div></li><li><span class="num">2</span><div>Calcule <span class="m">$f'(a)$</span>, puis <span class="m">$f(a)$</span>.</div></li><li><span class="num">3</span><div>Écris <span class="m">$y=f'(a)(x-a)+f(a)$</span> avec ces valeurs.</div></li><li><span class="num">4</span><div>Développe et réduis.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=x^3-2x$</span>. Déterminer l'équation réduite de la tangente à la courbe de <span class="m">$f$</span> au point d'abscisse 1.</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f'(x)=3x^2-2$</span></div></li><li><span class="num">2</span><div><span class="m">$f'(1)=3-2=1$</span> et <span class="m">$f(1)=1-2=-1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$y=1\times(x-1)-1$</span></div></li><li><span class="num">4</span><div><span class="m">$y=x-2$</span></div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6A</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-1">
+<h4>Exercice 6.1 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La fonction <span class="m">$f$</span> est définie sur <span class="m">$\mathbb{R}$</span> par <span class="m">$f(x)=2x^2-5x+1$</span>.<br>Déterminer l'équation réduite de la tangente à la courbe de <span class="m">$f$</span> au point d'abscisse 2.</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.1 · méthode 6A</p><ol class="etapes"><li><span class="num">1</span><div><span class="m">$f'(x)=4x-5$</span></div></li><li><span class="num">2</span><div><span class="m">$f'(2)=8-5=3$</span> et <span class="m">$f(2)=8-10+1=-1$</span>.</div></li><li><span class="num">3</span><div><span class="m">$y=3(x-2)-1$</span></div></li><li><span class="num">4</span><div><span class="m">$y=3x-7$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> La tangente a pour équation réduite <span class="m">$y=3x-7$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> remplacer <span class="m">$x$</span> par 2 dans <span class="m">$f'(x)$</span> seulement. Il faut aussi <span class="m">$f(2)$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><div class="couple"><details class="methode" id="methode-6B"><summary><span class="bt"><span class="badge">MÉTHODE 6B</span><span class="t">Trouver une tangente de pente donnée</span></span></summary>
+<div class="corps-m">
+<div class="duo"><div class="zone"><h5>Dans l'énoncé, tu as</h5><p>L'expression de <span class="m">$f(x)$</span> et une condition sur la tangente : horizontale, ou parallèle à une droite.</p></div>
+<div class="zone"><h5>On te demande</h5><p>« En quels points la tangente à la courbe est-elle horizontale ? »<br>« Existe-t-il une tangente parallèle à la droite d'équation <span class="m">$y=2x-1$</span> ? »</p></div></div>
+<div class="duo"><div><h5>La méthode pas à pas</h5><ol class="etapes"><li><span class="num">1</span><div>Traduis la condition. Tangente horizontale : <span class="m">$f'(x)=0$</span>. Tangente parallèle à la droite <span class="m">$y=mx+p$</span> : <span class="m">$f'(x)=m$</span>.</div></li><li><span class="num">2</span><div>Calcule <span class="m">$f'(x)$</span>.</div></li><li><span class="num">3</span><div>Résous l'équation. S'il n'y a pas de solution dans l'ensemble de définition, aucune tangente ne convient.</div></li><li><span class="num">4</span><div>Pour chaque solution, calcule son image : tu obtiens le point de contact.</div></li></ol></div>
+<div class="zone exemple"><h5>L'exemple rédigé, avec les mêmes étapes</h5><p><strong>Énoncé.</strong> <span class="m">$f(x)=x^2-6x+1$</span>. En quel point la tangente à la courbe de <span class="m">$f$</span> est-elle horizontale ?</p><ol class="etapes"><li><span class="num">1</span><div>On cherche <span class="m">$x$</span> tel que <span class="m">$f'(x)=0$</span>.</div></li><li><span class="num">2</span><div><span class="m">$f'(x)=2x-6$</span></div></li><li><span class="num">3</span><div><span class="m">$2x-6=0$</span> donne <span class="m">$x=3$</span>.</div></li><li><span class="num">4</span><div><span class="m">$f(3)=9-18+1=-8$</span> : la tangente est horizontale au point <span class="m">$(3\,;-8)$</span>.</div></li></ol></div></div>
+</div></details>
+<details class="exos"><summary><span class="t">À toi · un exercice de la méthode 6B</span><span class="nb">corrigé</span></summary><div class="liste-exos"><article class="exo" id="exercice-6-3">
+<h4>Exercice 6.3 <span class="etoiles" aria-label="difficulté 2 sur 3">★★<span class="vide">★</span></span></h4>
+<p class="src">Exercice type</p>
+<div class="enonce">La fonction <span class="m">$f$</span> est définie sur <span class="m">$\mathbb{R}$</span> par <span class="m">$f(x)=x^2-8x+3$</span>.<br>En quel point la tangente à la courbe de <span class="m">$f$</span> est-elle horizontale ?</div>
+<details class="corr"><summary>Voir le corrigé</summary><p class="meth">Exercice 6.3 · méthode 6B</p><ol class="etapes"><li><span class="num">1</span><div>On cherche <span class="m">$x$</span> tel que <span class="m">$f'(x)=0$</span>.</div></li><li><span class="num">2</span><div><span class="m">$f'(x)=2x-8$</span></div></li><li><span class="num">3</span><div><span class="m">$2x-8=0$</span> donne <span class="m">$x=4$</span>.</div></li><li><span class="num">4</span><div><span class="m">$f(4)=16-32+3=-13$</span></div></li></ol>
+<div class="rep"><strong>Réponse.</strong> La tangente est horizontale au point <span class="m">$(4\,;-13)$</span>.</div>
+<p class="piege"><strong>Erreur à éviter :</strong> résoudre <span class="m">$f(x)=0$</span>. Une tangente horizontale correspond à <span class="m">$f'(x)=0$</span>.</p></details>
+</article><p class="plus">Dans le livre : 1 autre exercice corrigé avec cette méthode.</p></div></details></div><aside class="livre"><p><strong>Pour aller plus loin sur C6.</strong> Le livre contient 4 exercices de plus sur cette compétence, dont 2 où c'est à toi de choisir la méthode, tous corrigés étape par étape.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="sujet-bilan"><summary><span class="badge noir">BILAN</span><span class="t">Sujet bilan, noté sur 10</span><span class="d">dans le livre</span></summary>
+<div class="dedans"><aside class="livre"><p><strong>Le sujet bilan est dans le livre.</strong> Un exercice complet de 25 minutes, où plus rien n'indique la méthode à choisir, avec son corrigé et son barème pour te noter sur 10.</p><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a></aside></div></details>
+<details class="comp" id="erreurs-classiques"><summary><span class="badge noir">!</span><span class="t">Les erreurs classiques</span><span class="d">à relire avant l'épreuve</span></summary>
+<div class="dedans"><section class="synth erreurs"><div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « La dérivée d'un produit est le produit des dérivées : <span class="m">$(uv)'=u'v'$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> <span class="m">$(uv)'=u'v+uv'$</span>. Deux termes, et un signe plus.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « La dérivée de <span class="m">$\f1x$</span> est <span class="m">$\f{1}{x^2}$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> il y a un signe moins : <span class="m">$-\f{1}{x^2}$</span>.</span></div>
+<div class="bloc-mp"><span class="faux"><strong>✗ Faux :</strong> « Sur le graphique, <span class="m">$f'(a)$</span> est l'ordonnée du point <span class="m">$A$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> l'ordonnée de <span class="m">$A$</span> est <span class="m">$f(a)$</span>. Le nombre <span class="m">$f'(a)$</span> est la pente de la tangente en <span class="m">$A$</span>.</span><span class="par"></span><span class="faux"><strong>✗ Faux :</strong> « La tangente a pour équation <span class="m">$y=f'(a)\,x+f(a)$</span>. »</span><span class="par"></span><span class="juste"><strong>✓ Juste :</strong> il manque <span class="m">$-a$</span> : <span class="m">$y=f'(a)(x-a)+f(a)$</span>.</span></div></section></div></details>
+<section class="fin-livre">
+<h2>Tous les exercices sont dans le livre</h2>
+<p>Ce chapitre compte 21 exercices corrigés de plus et un sujet bilan noté sur 10. Le livre réunit les 12 chapitres de première spécialité : 170 méthodes, 457 exercices corrigés, 12 sujets bilan, dans un PDF fait pour le téléphone.</p>
+<p class="actions-fin"><a class="btn-livre" href="/epreuve-anticipee-maths/">Voir le livre complet · 19&nbsp;€</a><a class="btn-extrait" href="/epreuve-anticipee-maths/#extrait-gratuit">Recevoir l'extrait gratuit</a></p>
+<p class="note">Besoin d'un coup de main en vrai ? <a href="/">Les stages de maths à Bron</a>, en petit groupe pendant les vacances.</p>
+</section>
+<p class="retour"><a href="/premiere-spe-maths/second-degre/">← Chapitre 02</a> · <a href="/premiere-spe-maths/">Tous les chapitres</a> · <a href="/premiere-spe-maths/variations-et-extremums/">Chapitre 04 →</a></p>
+<footer><strong style="font-family:var(--titre);font-weight:400;color:var(--noir)">STAGES MATHS</strong> · stages-maths.fr · cours et exercices gratuits, première spécialité maths.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Formules : rendues à l'ouverture de chaque menu, pour ne pas ralentir le premier affichage.
+const optionsMaths = {delimiters: [{left: '$', right: '$', display: false}], macros: {'\\f': '\\dfrac{#1}{#2}'}, throwOnError: false};
+function rendre(el) {
+  if (!window.renderMathInElement || el.dataset.maths) return;
+  el.dataset.maths = '1';
+  renderMathInElement(el, optionsMaths);
+}
+document.querySelectorAll('details.comp').forEach(d => {
+  rendre(d.querySelector('summary'));
+  if (d.open) rendre(d.querySelector('.dedans'));
+  d.addEventListener('toggle', () => { if (d.open) rendre(d.querySelector('.dedans')); });
+});
+
+</script>
+</body>
+</html>
